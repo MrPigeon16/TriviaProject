@@ -19,7 +19,7 @@ def main():
                 clinet_sock.sendall(msg.encode())    
             else:
                 print(f"I got {server_msg} and not 'Hello'")
-                
+
     except Exception as e:
         print(f"Couldn't connect to the server! - {e}")
 

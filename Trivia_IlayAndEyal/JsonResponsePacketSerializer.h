@@ -1,8 +1,10 @@
 #pragma once
+#include <fstream>
 #include "json.hpp"
 #include <iostream>
 #include <vector>
 
+using json = nlohmann::json;
 using namespace std;
 
 struct LoginResponse

@@ -2,6 +2,7 @@
 
 int SqliteDatabase::doesUserExist(std::string name)
 {
+	int rval = 0;
 	char* errMessage = nullptr;
 	string tempStr = "SELECT COUNT(*) FROM USERS WHERE NAME = '" + name + "';";
 	const char* sqlUsers = tempStr.c_str();
@@ -12,6 +13,7 @@ int SqliteDatabase::doesUserExist(std::string name)
 	if (res != SQLITE_OK)
 	{
 		cout << "BAD DoesUserExist: " << errMessage << endl;
+		return rval;
 	}
 	
 	//this is in case there are multiple users with the same name we still want to return one
@@ -22,9 +24,31 @@ int SqliteDatabase::doesUserExist(std::string name)
 	return userExist;
 }
 
-int SqliteDatabase::doesPasswordMatch(std::string password, std::string input)
+int SqliteDatabase::doesPasswordMatch(std::string name, std::string password)
 {
-    return 0;
+	int rval = 0;
+	char* errMessage = nullptr;
+	string tempStr = "SELECT PASSWORD FROM USERS WHERE NAME = '" + name + "';";
+	const char* sqlUsers = tempStr.c_str();
+
+	string userPassword = "";
+	string* passwordPtr = &userPassword;
+	int res = sqlite3_exec(dbPtr, sqlUsers, DoesPasswordMatch, passwordPtr, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD DoesPasswordMatch: " << errMessage << endl;
+		return rval;
+	}
+
+	if (userPassword == password)
+	{
+		cout << "Password is a match" << endl;
+		rval = 1;
+		return rval;
+	}
+
+	cout << "Password is not a match" << endl;
+    return rval;
 }
 
 int SqliteDatabase::addNewUser(std::string name, std::string password, std::string email)

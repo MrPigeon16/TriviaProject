@@ -16,7 +16,7 @@ public:
 	virtual ~SqliteDatabase() = default;
 
 	int doesUserExist(std::string name) override;
-	int doesPasswordMatch(std::string password, std::string input) override;
+	int doesPasswordMatch(std::string name, std::string password) override;
 	int addNewUser(std::string name, std::string password, std::string email) override;
 
 	bool open() override;

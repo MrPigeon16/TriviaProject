@@ -15,5 +15,11 @@ int main(void)
 	num = db.doesUserExist("guy");
 	cout << num << endl;
 
+	db.doesPasswordMatch("buy", "x");
+	db.doesPasswordMatch("buy", "1234");
+	db.doesPasswordMatch("guy", "x");
+	db.doesPasswordMatch("guy", "1234");
+
+
 	return 0;
 }

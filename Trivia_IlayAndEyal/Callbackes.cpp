@@ -7,3 +7,9 @@ int DoesUserExist(void* data, int argc, char** argv, char** azColName)
     return 0;
 }
 
+int DoesPasswordMatch(void* data, int argc, char** argv, char** azColName)
+{
+    string* namePtr = static_cast<string*>(data); //this is a pointer to the fourth var of the exec request
+    *namePtr = argv[0];
+    return 0;
+}

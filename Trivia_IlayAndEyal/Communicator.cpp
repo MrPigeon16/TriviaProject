@@ -77,7 +77,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		send(clientSocket, s.c_str(), s.size(), 0);  // last parameter: flag. for us will be 0.
 
 		char m[7];
-		recv(clientSocket, m, 6, 0);
+		recv(clientSocket, m, 7, 0);
 
 		std::cout << m << std::endl;
 

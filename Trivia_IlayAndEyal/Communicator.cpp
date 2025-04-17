@@ -76,8 +76,10 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		std::string s = "Hello";
 		send(clientSocket, s.c_str(), s.size(), 0);  // last parameter: flag. for us will be 0.
 
-		char m[7];
-		recv(clientSocket, m, 7, 0);
+		//hello is 5 plus 1 for the null at the end
+		char m[6];
+		recv(clientSocket, m, 5, 0);
+		m[5] = 0;
 
 		std::cout << m << std::endl;
 

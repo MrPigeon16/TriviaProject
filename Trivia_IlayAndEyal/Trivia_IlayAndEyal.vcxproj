@@ -127,6 +127,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="JsonResponsePacketSerializer.cpp" />
     <ClCompile Include="Communicator.cpp" />
     <ClCompile Include="Communicator.h" />
     <ClCompile Include="LoginRequestHandler.h" />
@@ -145,6 +146,9 @@
     <ClInclude Include="IDatabase.h" />
     <ClInclude Include="sqlite3.h" />
     <ClInclude Include="SqliteDatabase.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="JsonResponsePacketSerializer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

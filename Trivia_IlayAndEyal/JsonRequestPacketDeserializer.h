@@ -1,11 +1,10 @@
 #pragma once
 #include "json.hpp"
 #include <iostream>
-#include <vector>
 #include <ctime>
-
+#include "IRequestHandler.h"
 using json = nlohmann::json;
-using namespace std;
+
 
 
 typedef struct loginRequest
@@ -23,20 +22,9 @@ typedef struct signUpRequest
 
 }signUpRequest;
 
-typedef struct RequestInfo
-{
-	int messageCode;
-	time_t currentTime;
-	vector<unsigned char> messageContenct;
 
-}RequestInfo;
 
-typedef struct RequestResult
-{
-	vector<unsigned char> message;
-	//IRequestHandler* newNextHandler; <-- when merge with MTServer
 
-}RequestResult;
 
 
 class JsonRequestPacketDeserializer

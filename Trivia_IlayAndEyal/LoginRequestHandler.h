@@ -2,13 +2,14 @@
 #include "JsonRequestPacketDeserializer.h"
 #include "IRequestHandler.h"
 #include "JsonResponsePacketSerializer.h"
+#include "RequestHandlerFactory.h"
 
 
 
 class LoginRequestHandler  : public IRequestHandler 
 {
 public:
-	LoginRequestHandler();
+	LoginRequestHandler(RequestHandlerFactory& requestHandlerFactory);
 	~LoginRequestHandler();
 	bool isRequestRelevant(RequestInfo req) const override;
 	RequestResult handleRequest(RequestInfo info) const override;	
@@ -18,5 +19,5 @@ private:
 	RequestResult LoginHelper(RequestInfo info);
 	RequestInfo signUpHelper(RequestResult info);
 
-
+	RequestHandlerFactory& m_handlerFactory;
 };

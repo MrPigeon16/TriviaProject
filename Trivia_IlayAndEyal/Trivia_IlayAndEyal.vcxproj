@@ -130,6 +130,8 @@
     <ClCompile Include="JsonResponsePacketSerializer.cpp" />
     <ClCompile Include="Communicator.cpp" />
     <ClCompile Include="Communicator.h" />
+    <ClCompile Include="LoggedUser.cpp" />
+    <ClCompile Include="LoginManager.cpp" />
     <ClCompile Include="LoginRequestHandler.h" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Server.cpp" />
@@ -140,14 +142,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IRequestHandler.h" />
+    <ClInclude Include="LoggedUser.h" />
+    <ClInclude Include="LoginManager.h" />
     <ClInclude Include="Server.h" />
     <ClInclude Include="WSAInitializer.h" />
     <ClInclude Include="Callbackes.h" />
     <ClInclude Include="IDatabase.h" />
     <ClInclude Include="sqlite3.h" />
     <ClInclude Include="SqliteDatabase.h" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="JsonResponsePacketSerializer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

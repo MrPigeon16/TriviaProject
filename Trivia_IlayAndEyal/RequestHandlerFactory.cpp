@@ -1,0 +1,21 @@
+#include "RequestHandlerFactory.h"
+
+RequestHandlerFactory::RequestHandlerFactory()
+{
+}
+
+RequestHandlerFactory::~RequestHandlerFactory()
+{
+}
+
+//im not sure if this is the correct way to do it im just guessing because of the xml
+LoginRequestHandler* RequestHandlerFactory::creatLoginRequestHandler()
+{
+	LoginRequestHandler* newHandler = new LoginRequestHandler(*this);
+	return newHandler;
+}
+
+LoginManager& RequestHandlerFactory::getLoginManager()
+{
+	return m_loginManager;
+}

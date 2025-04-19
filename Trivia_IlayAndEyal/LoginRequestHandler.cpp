@@ -1,6 +1,7 @@
 #include "LoginRequestHandler.h"
 
-LoginRequestHandler::LoginRequestHandler()
+
+LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& requestHandlerFactory) : m_handlerFactory(requestHandlerFactory)
 {
 }
 
@@ -24,10 +25,21 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 	{
 		RequestResult reqRes;
 		LoginResponse logRes;
+
+		//here we need to parse the buffer and get the username and password
+		string password;
+		string username;
+
+		bool res = m_handlerFactory.getLoginManager().login(username, password);
+		if (!res)
+		{
+			reqRes.buffer = JsonResponsePacketSerializer::serializeLoginResponse(logRes);
+			reqRes.newNextHandler = m_handlerFactory.creatLoginRequestHandler();
+		}
 		
 		logRes.status = 1;
 		reqRes.buffer = JsonResponsePacketSerializer::serializeLoginResponse(logRes);
-		//implement nextHanlder later
+		//next handler should be MenuRequstHandler
 		
 		return reqRes;
 	}
@@ -36,9 +48,21 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 		RequestResult reqRes;
 		SignupResponse signUpRes;
 
+		//here we need to parse the buffer and get the username and password and email
+		string password;
+		string username;
+		string email;
+
+		bool res = m_handlerFactory.getLoginManager().signup(username, password, email);
+		if (!res)
+		{
+			reqRes.buffer = JsonResponsePacketSerializer::serializeSignUpResponse(signUpRes);
+			reqRes.newNextHandler = m_handlerFactory.creatLoginRequestHandler();
+		}
+
 		signUpRes.status = 1;
 		reqRes.buffer = JsonResponsePacketSerializer::serializeSignUpResponse(signUpRes);
-		//implement nextHanlder later
+		//next handler should be MenuRequstHandler
 
 		return reqRes;
 	}
@@ -49,7 +73,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 
 		errRes.errMessage = "Theres an error in handle Request";
 		reqRes.buffer = JsonResponsePacketSerializer::serializeErrorResponse(errRes);
-		//implement nextHanlder later
+		reqRes.newNextHandler = nullptr;
 		return reqRes;
 
 

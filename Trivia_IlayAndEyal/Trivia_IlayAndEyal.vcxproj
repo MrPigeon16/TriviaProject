@@ -127,12 +127,20 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Callbackes.cpp" />
+    <ClCompile Include="Communicator.cpp" />
+    <ClCompile Include="Communicator.h" />
+    <ClCompile Include="LoginRequestHandler.h" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Server.cpp" />
+    <ClCompile Include="WSAInitializer.cpp" />
+    <ClCompile Include="Callbackes.cpp" />
     <ClCompile Include="sqlite3.c" />
     <ClCompile Include="SqliteDatabase.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="IRequestHandler.h" />
+    <ClInclude Include="Server.h" />
+    <ClInclude Include="WSAInitializer.h" />
     <ClInclude Include="Callbackes.h" />
     <ClInclude Include="IDatabase.h" />
     <ClInclude Include="sqlite3.h" />

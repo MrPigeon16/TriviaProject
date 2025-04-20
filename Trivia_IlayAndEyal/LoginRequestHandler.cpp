@@ -26,11 +26,9 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 		RequestResult reqRes;
 		LoginResponse logRes;
 
-		//here we need to parse the buffer and get the username and password
-		string password;
-		string username;
+		loginRequest loginReq = JsonRequestPacketDeserializer::deserializerLoginRequest(info.messageContenct);
 
-		bool res = m_handlerFactory.getLoginManager().login(username, password);
+		bool res = m_handlerFactory.getLoginManager().login(loginReq.username, loginReq.password);
 		if (!res)
 		{
 			reqRes.buffer = JsonResponsePacketSerializer::serializeLoginResponse(logRes);
@@ -48,12 +46,9 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 		RequestResult reqRes;
 		SignupResponse signUpRes;
 
-		//here we need to parse the buffer and get the username and password and email
-		string password;
-		string username;
-		string email;
+		signUpRequest signUpReq = JsonRequestPacketDeserializer::deserializerSignupRequest(info.messageContenct);
 
-		bool res = m_handlerFactory.getLoginManager().signup(username, password, email);
+		bool res = m_handlerFactory.getLoginManager().signup(signUpReq.username, signUpReq.password, signUpReq.mail);
 		if (!res)
 		{
 			reqRes.buffer = JsonResponsePacketSerializer::serializeSignUpResponse(signUpRes);

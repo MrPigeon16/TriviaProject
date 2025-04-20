@@ -9,13 +9,13 @@ using namespace std;
 
 struct LoginResponse
 {
-	int status;
+	 unsigned int status;
 
 }typedef LoginResponse;
 
 struct SignupResponse
 {
-	int status;
+	unsigned int status;
 
 }typedef SignupResponse;
 

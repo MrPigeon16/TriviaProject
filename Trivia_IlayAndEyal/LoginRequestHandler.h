@@ -15,8 +15,5 @@ public:
 
 private:
 
-	RequestResult LoginHelper(RequestInfo info);
-	RequestInfo signUpHelper(RequestResult info);
-
 
 };

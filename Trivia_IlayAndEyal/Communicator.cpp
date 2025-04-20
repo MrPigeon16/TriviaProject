@@ -77,7 +77,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 	{
 		loginRequest logReq;
 		signUpRequest signUpReq;
-		
+		RequestInfo reqInfo;
 		time_t currentTime;
 
 		//get all socket info
@@ -87,19 +87,17 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		
 		vector<unsigned char> buff(msgContent.begin(), msgContent.end());
 
-		if (msgCode == loginCode)
-		{	
-			logReq = JsonRequestPacketDeserializer::deserializeLoginRequest(buff);
-			
-		}
-		else if (msgCode == signUpCode)
-		{
-			signUpReq = JsonRequestPacketDeserializer::deserializerSignupRequest(buff);
-		}
-		else
-		{
-			cout << "keep when have more codes" << endl;
-		}
+		// Get current time_point from system clock
+		auto now = std::chrono::system_clock::now();
+		// Convert to time_t
+		time_t now_time = std::chrono::system_clock::to_time_t(now);
+
+		//building the struct
+		reqInfo.messageCode = msgCode;
+		reqInfo.currentTime = now_time;
+		reqInfo.messageContenct = buff;
+
+		
 		
 	}
 	catch (const std::exception& e)

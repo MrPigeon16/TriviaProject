@@ -44,7 +44,7 @@ void Communicator::startHandleRequests()
 	sa.sin_addr.s_addr = INADDR_ANY;    // when there are few ip's for the machine. We will use always "INADDR_ANY"
 
 	// Connects between the socket and the configuration (port and etc..)
-	if (bind(m_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR)
+	if (bind(m_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR) // CHECK THIS ERROR
 		throw std::exception(__FUNCTION__ " - bind");
 
 	// Start listening for incoming requests of clients
@@ -69,23 +69,117 @@ void Communicator::startHandleRequests()
 	}
 }
 
+
+//Remember: after recv byte, it does't there anymore <- saying to my self :)
 void Communicator::handleNewClient(SOCKET clientSocket)
 {
 	try
 	{
-		std::string s = "Hello";
-		send(clientSocket, s.c_str(), s.size(), 0);  // last parameter: flag. for us will be 0.
+		loginRequest logReq;
+		signUpRequest signUpReq;
+		RequestInfo reqInfo;
+		time_t currentTime;
 
-		//hello is 5 plus 1 for the null at the end
-		char m[6];
-		recv(clientSocket, m, 5, 0);
-		m[5] = 0;
+		//get all socket info
+		int msgCode = getMsgCode(clientSocket);
+		int msgLength = getMsgLength(clientSocket);
+		std::string msgContent = getMsgContect(clientSocket, msgLength);
+		
+		vector<unsigned char> buff(msgContent.begin(), msgContent.end());
 
-		std::cout << m << std::endl;
+		// Get current time_point from system clock
+		auto now = std::chrono::system_clock::now();
+		// Convert to time_t
+		time_t now_time = std::chrono::system_clock::to_time_t(now);
 
+		//building the struct
+		reqInfo.messageCode = msgCode;
+		reqInfo.currentTime = now_time;
+		reqInfo.messageContenct = buff;
+
+		
+		
 	}
 	catch (const std::exception& e)
 	{
 		closesocket(clientSocket);
 	}
 }
+
+std::string Communicator::getMsgContect(SOCKET socket, const int messageLen)
+{
+	return std::string(recvInfoFromSocket(socket, messageLen));
+}
+
+
+int Communicator::getMsgCode(SOCKET soc)
+{
+	char* recvInfo = recvInfoFromSocket(soc, 1);
+	int codeNumber = static_cast<unsigned int>(*recvInfo);
+	return codeNumber;
+}
+
+
+int Communicator::getMsgLength(SOCKET soc)
+{
+	char* recvInfo = recvInfoFromSocket(soc, 4);
+	int codeNumber = static_cast<unsigned int>(*recvInfo);
+	return codeNumber;
+}
+
+
+char* Communicator::recvInfoFromSocket(SOCKET soc, int recvAmount)
+{
+	char* info = new char[recvAmount + 1];
+	int totalReceived = 0;
+	int chunkCount = 1;
+
+	// how many chunks to split the recv into
+	if (recvAmount > 20)
+	{
+		chunkCount = findLowNumber(recvAmount);
+	}
+
+	int chunkSize = recvAmount / chunkCount;
+
+	while (totalReceived < recvAmount)
+	{
+		int bytesLeft = recvAmount - totalReceived;
+		int currentChunk = (bytesLeft < chunkSize) ? bytesLeft : chunkSize;
+		int bytesGot = recv(soc, info + totalReceived, currentChunk, 0);
+
+		if (bytesGot <= 0)
+		{
+			delete[] info;
+			throw "There is a problem with the socket!";
+		}
+
+		totalReceived += bytesGot;
+	}
+
+	info[recvAmount] = '\0';
+	return info;
+}
+
+// Finds a div of number such that number / div <= 10
+int Communicator::findLowNumber(int number)
+{
+	for (int divisor = 10; divisor >= 1; --divisor)
+	{
+		if (number % divisor == 0 && (number / divisor) <= 10)
+		{
+			return divisor;
+		}
+	}
+	return 1;
+}
+
+
+
+
+
+
+
+
+
+

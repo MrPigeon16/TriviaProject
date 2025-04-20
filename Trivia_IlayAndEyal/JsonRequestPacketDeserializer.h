@@ -30,7 +30,7 @@ typedef struct signUpRequest
 class JsonRequestPacketDeserializer
 {
 public:
-	static loginRequest deserializeLoginRequest(const vector<unsigned char> buffer);
+	static loginRequest deserializerLoginRequest(const vector<unsigned char> buffer);
 	static signUpRequest deserializerSignupRequest(const vector<unsigned char> buffer);
 
 private:

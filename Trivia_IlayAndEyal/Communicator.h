@@ -1,17 +1,20 @@
 #pragma once
-#pragma comment(lib, "Ws2_32.lib")
 #include "IRequestHandler.h"
-#include "WSAInitializer.h"
+#include "RequestHandlerFactory.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 #include <iostream>
 #include <WinSock2.h>
+#include <ws2tcpip.h>
+#include "WSAInitializer.h"
 #include <map>
 #include <string>
 #include <exception>
 #include <thread>
 #include <chrono>
 #include <string>
+#pragma comment(lib, "ws2_32.lib")
+
 
 
 
@@ -36,5 +39,7 @@ private:
 	int getMsgLength(SOCKET soc);
 	int findLowNumber(int number);
 	std::string getMsgContect(SOCKET socket,const int messageLen);
+	WSAInitializer wsaInit;
+	RequestHandlerFactory& m_requestHandler;
 };
 

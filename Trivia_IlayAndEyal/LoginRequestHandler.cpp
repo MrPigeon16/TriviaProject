@@ -31,8 +31,10 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 		bool res = m_handlerFactory.getLoginManager().login(loginReq.username, loginReq.password);
 		if (!res)
 		{
+			logRes.status = 0;
 			reqRes.buffer = JsonResponsePacketSerializer::serializeLoginResponse(logRes);
 			reqRes.newNextHandler = m_handlerFactory.creatLoginRequestHandler();
+			return reqRes;
 		}
 		
 		logRes.status = 1;
@@ -51,8 +53,10 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 		bool res = m_handlerFactory.getLoginManager().signup(signUpReq.username, signUpReq.password, signUpReq.mail);
 		if (!res)
 		{
+			signUpRes.status = 0;
 			reqRes.buffer = JsonResponsePacketSerializer::serializeSignUpResponse(signUpRes);
 			reqRes.newNextHandler = m_handlerFactory.creatLoginRequestHandler();
+			return reqRes;
 		}
 
 		signUpRes.status = 1;

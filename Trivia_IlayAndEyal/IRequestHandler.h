@@ -9,6 +9,7 @@ enum triviaCodes
 	signUpCode,
 };
 
+class IRequestHandler;
 
 typedef struct RequestResult
 {

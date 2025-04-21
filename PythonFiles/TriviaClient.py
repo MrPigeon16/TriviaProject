@@ -20,14 +20,7 @@ def main():
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_sock:
             client_sock.connect((SERVER_IP, SERVER_PORT))
 
-            # Sending hello to the serverv, Part - 1.0.1
-            server_msg = client_sock.recv(MAX_BYTES).decode()
-            if server_msg == "Hello":
-                print("GOOD!, the server Send 'Hello'\n Sending back Hello to the server")
-                client_sock.sendall("Hello".encode())
-            else:
-                print(f"I got {server_msg} and not 'Hello'\n")
-                return # No point running the code no hello was recv from the server
+
             
             #Choosing what json to send to server, Part - 1.0.2
             whatToSend = int(input("Login - 1, Signup - 2: "))

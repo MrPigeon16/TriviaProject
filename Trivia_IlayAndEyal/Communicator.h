@@ -1,5 +1,6 @@
 #pragma once
 #include "IRequestHandler.h"
+//#include "LoginRequestHandler.h"
 #include "RequestHandlerFactory.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
@@ -21,7 +22,7 @@
 class Communicator
 {
 public:
-	Communicator();
+	Communicator(RequestHandlerFactory& handlerFactory);
 	~Communicator();
 
 	void startHandleRequests();

@@ -8,7 +8,8 @@ int main(void)
 {
 
 	SqliteDatabase db;
-	Server s;
+	db.open();
+	Server s(&db);
 	db.open();
 	s.run();
 

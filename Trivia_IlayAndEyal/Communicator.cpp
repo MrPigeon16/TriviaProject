@@ -1,6 +1,6 @@
 #include "Communicator.h"
 
-Communicator::Communicator()
+Communicator::Communicator(RequestHandlerFactory& handlerFactory) : m_requestHandler(handlerFactory)
 {
 	WSAInitializer wsaInit;
 	try
@@ -19,7 +19,6 @@ Communicator::Communicator()
 		std::cout << "Error occured: " << e.what() << std::endl;
 	}
 
-		
 }
 
 Communicator::~Communicator()
@@ -85,9 +84,8 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 {
 	try
 	{
-		loginRequest logReq;
-		signUpRequest signUpReq;
 		RequestInfo reqInfo;
+		RequestResult reqRes;
 		time_t currentTime;
 
 		//get all socket info
@@ -107,12 +105,19 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		reqInfo.currentTime = now_time;
 		reqInfo.messageContenct = buff;
 
+		//need to remeber to free this
+		LoginRequestHandler* logReqHandler = m_requestHandler.creatLoginRequestHandler();
 		
-		
+		reqRes = logReqHandler->handleRequest(reqInfo);
+
+		send(clientSocket, reinterpret_cast<const char*>(reqRes.buffer.data()), reqRes.buffer.size(), 0);
+		closesocket(clientSocket);
+		delete logReqHandler;
 	}
 	catch (const std::exception& e)
 	{
 		closesocket(clientSocket);
+		cout << "ERROR: " << e.what() << endl;
 	}
 }
 

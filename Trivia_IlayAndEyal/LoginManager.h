@@ -11,7 +11,7 @@ class LoginManager
 {
 
 public:
-	LoginManager();
+	LoginManager(IDatabase* database);
 	~LoginManager();
 
 	bool signup(string name, string password, string email);

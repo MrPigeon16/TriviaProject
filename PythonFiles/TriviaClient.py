@@ -44,9 +44,12 @@ def main():
             # Sending the Json format we created
             client_sock.sendall(msgToServer.encode()) 
             
-            # Print and Recv server respond
+            # Print and Recv server respond 
             server_msg = client_sock.recv(MAX_BYTES).decode() 
             print("Server:", server_msg)
+            # Part 1.0.3 start
+
+            
 
     except Exception as e:
         print(f"Couldn't connect to the server! - {e}")

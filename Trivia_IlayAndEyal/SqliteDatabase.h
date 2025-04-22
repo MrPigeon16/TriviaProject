@@ -5,6 +5,7 @@
 #include "Callbackes.h"
 
 
+
 using namespace std;
 
 
@@ -22,6 +23,13 @@ public:
 	bool open() override;
 	bool close() override;
 
+	list<Question> getQuestions(int numOfQuestions) override;
+	float getPlayerAverageAnswerTime(string name) override;
+	int getNumberOfCorrectAnswers(string name) override;
+	int getNumberOfToatlAnswers(string name) override;
+	int getNumberOfPlayerGames(string name) override;
+	int getPlayersScore(string name) override;
+	vector<string> getHighScores() override;
 
 private:
 

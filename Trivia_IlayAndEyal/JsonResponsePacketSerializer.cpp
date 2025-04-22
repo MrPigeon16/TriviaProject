@@ -4,8 +4,10 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeLoginResponse(
 {
 	json j;
 	vector<unsigned char> buffer;
-	j["status:"] = login.status;
-	buffer.push_back(j);
+	j["status"] = login.status;
+	std::string dumped = j.dump();  // Convert JSON to string
+	buffer.insert(buffer.end(), dumped.begin(), dumped.end());
+	//buffer.push_back(j);
 	return buffer;
 }
 
@@ -14,7 +16,9 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeSignUpResponse
 	json j;
 	vector<unsigned char> buffer;
 	j["status"] = signup.status;
-	buffer.push_back(j);
+	std::string dumped = j.dump();  // Convert JSON to string
+	buffer.insert(buffer.end(), dumped.begin(), dumped.end());
+	//buffer.push_back(j);
 	return buffer;
 }
 

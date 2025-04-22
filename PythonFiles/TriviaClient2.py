@@ -31,7 +31,7 @@ def main():
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_sock:
             client_sock.connect((SERVER_IP, SERVER_PORT))
-            
+            '''
             print("Please work")
             createMsg = SIGNUP % ("PIGEON", "1234","Pigeon@gmail.com") 
             #singup_json = json.loads(createMsg)
@@ -64,7 +64,7 @@ def main():
             # Input check on usernames <- no idea what to do in here
 
             #:)            
-
+            '''
             #You can comment this, if you don't want to while loop and just run what's above
             while True:
                 username = input("Enter your username: ")
@@ -76,7 +76,7 @@ def main():
                         #login_json = json.loads(createMsg)
                         sendMsgAndPrintServerRespond(client_sock, messageCreator(LOGIN_CODE,createMsg)) 
                     case 2:
-                        email = input("Enter your email")
+                        email = input("Enter your email: ")
                         createMsg = SIGNUP % (username, password, email)
                         #signup_json = json.loads(createMsg)
                         sendMsgAndPrintServerRespond(client_sock, messageCreator(SIGNUP_CODE, createMsg))

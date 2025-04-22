@@ -88,31 +88,36 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		RequestResult reqRes;
 		time_t currentTime;
 
-		//get all socket info
-		int msgCode = getMsgCode(clientSocket);
-		int msgLength = getMsgLength(clientSocket);
-		std::string msgContent = getMsgContect(clientSocket, msgLength);
+		while(true)
+		{ 
+			//get all socket info
+			int msgCode = getMsgCode(clientSocket);
+			int msgLength = getMsgLength(clientSocket);
+			std::string msgContent = getMsgContect(clientSocket, msgLength);
 		
-		vector<unsigned char> buff(msgContent.begin(), msgContent.end());
+			vector<unsigned char> buff(msgContent.begin(), msgContent.end());
 
-		// Get current time_point from system clock
-		auto now = std::chrono::system_clock::now();
-		// Convert to time_t
-		time_t now_time = std::chrono::system_clock::to_time_t(now);
+			// Get current time_point from system clock
+			auto now = std::chrono::system_clock::now();
+			// Convert to time_t
+			time_t now_time = std::chrono::system_clock::to_time_t(now);
 
-		//building the struct
-		reqInfo.messageCode = msgCode;
-		reqInfo.currentTime = now_time;
-		reqInfo.messageContenct = buff;
+			//building the struct
+			reqInfo.messageCode = msgCode;
+			reqInfo.currentTime = now_time;
+			reqInfo.messageContenct = buff;
 
-		//need to remeber to free this
-		LoginRequestHandler* logReqHandler = m_requestHandler.creatLoginRequestHandler();
+			//need to remeber to free this
+			LoginRequestHandler* logReqHandler = m_requestHandler.creatLoginRequestHandler();
 		
-		reqRes = logReqHandler->handleRequest(reqInfo);
+			reqRes = logReqHandler->handleRequest(reqInfo);
 
-		send(clientSocket, reinterpret_cast<const char*>(reqRes.buffer.data()), reqRes.buffer.size(), 0);
+			send(clientSocket, reinterpret_cast<const char*>(reqRes.buffer.data()), reqRes.buffer.size(), 0);
+			delete logReqHandler;
+		}
+
 		closesocket(clientSocket);
-		delete logReqHandler;
+		//delete logReqHandler;
 	}
 	catch (const std::exception& e)
 	{

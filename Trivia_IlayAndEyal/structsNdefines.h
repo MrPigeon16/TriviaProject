@@ -4,6 +4,7 @@
 #include <string>
 #include <ctime>
 #include "json.hpp"
+#include "IRequestHandler.h"
 
 using namespace std;
 
@@ -33,7 +34,7 @@ typedef struct RequestInfo
 
 
 
-
+//Room + RoomMagager
 typedef struct roomData
 {
 	unsigned int id;
@@ -41,6 +42,7 @@ typedef struct roomData
 	unsigned int maxPlayers;
 	unsigned int numOfQustionInGame;
 	unsigned int timePerQustion;
-	bool roomStatus; // <- Not sure about the type
+	unsigned int status;
+
 
 }roomData;

@@ -2,23 +2,22 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "Room.h"
+#include <map>
 
 using namespace std;
 
-class RoomManager
+class RoomManager :public Room
 {
 public:
 
+	void createRoom(LoggedUser, RoomData);
+	void deleteRoom(int id);
+	unsigned int getRoomState(int id);
+	vector<RoomData> getRooms();
+	Room& getRoom(int id);
 
 private:
-	
-	int roomNumber;
-	string roomName;
-	int maxPlayer;
-	int avgTimeForQustion;
-	bool roomIsActive;
-	vector<string> playerInRoom;
 
-
-
+	map<unsigned int, Room> m_rooms;
 };

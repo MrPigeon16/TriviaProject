@@ -31,11 +31,6 @@ def main():
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_sock:
             client_sock.connect((SERVER_IP, SERVER_PORT))
-            '''
-            print("Please work")
-            createMsg = SIGNUP % ("PIGEON", "1234","Pigeon@gmail.com") 
-            #singup_json = json.loads(createMsg)
-            sendMsgAndPrintServerRespond(client_sock, messageCreator(SIGNUP_CODE,createMsg))
             
             # Client have to be signed in the login 
 
@@ -58,13 +53,14 @@ def main():
             print("Client can't be connected if he alreay connected")
             createMsg = LOGIN % ("yona", "2333") 
             #login_json = json.loads(createMsg)
-            sendMsgAndPrintServerRespond(messageCreator(client_sock, LOGIN_CODE,createMsg))
-            sendMsgAndPrintServerRespond(messageCreator(client_sock, LOGIN_CODE,createMsg))
+            sendMsgAndPrintServerRespond(client_sock, messageCreator(LOGIN_CODE,createMsg))
+            createMsg = LOGIN % ("yona", "2333")
+            sendMsgAndPrintServerRespond(client_sock, messageCreator(LOGIN_CODE,createMsg))
             
             # Input check on usernames <- no idea what to do in here
 
             #:)            
-            '''
+            
             #You can comment this, if you don't want to while loop and just run what's above
             while True:
                 username = input("Enter your username: ")

@@ -55,7 +55,7 @@ int SqliteDatabase::addNewUser(std::string name, std::string password, std::stri
 {
 	int rval = 0;
 	char* errMessage = nullptr;
-	string tempStr = "INSERT INTO USERS (NAME, PASSWORD, EMAIL) VALUES('" + name + "', '" + password + "', '" + email + "');";
+	string tempStr = "INSERT INTO USERS VALUES('" + name + "', '" + password + "', '" + email + "');";
 	const char* sqlUsers = tempStr.c_str();
 
 	int res = sqlite3_exec(dbPtr, sqlUsers, nullptr, nullptr, &errMessage);
@@ -86,9 +86,8 @@ bool SqliteDatabase::open()
 	if (file_exist != 0)
 	{
 		//if the data base doesnt exist then we create it here 
-		const char* sqlUsers = R"(CREATE TABLE IF NOT EXISTS USERS(
-		ID INTEGER PRIMARY KEY AUTOINCREMENT, 
-		NAME TEXT NOT NULL,
+		const char* sqlUsers = R"(CREATE TABLE IF NOT EXISTS USERS( 
+		NAME TEXT PRIMARY KEY,
 		PASSWORD TEXT NOT NULL,
 		EMAIL TEXT);)";
 		res = sqlite3_exec(dbPtr, sqlUsers, nullptr, nullptr, &errMessage);

@@ -15,11 +15,24 @@ bool LoginManager::signup(string name, string password, string email)
 
 bool LoginManager::login(string name, string password)
 {
+	//here we check if user exist
 	bool rval = m_database->doesPasswordMatch(name, password);
 	if (rval)
 	{
-		LoggedUser newUser(name);
-		m_loggedUsers.push_back(newUser);
+		//here we make sure hes not logged in aready
+		for (auto it = m_loggedUsers.begin(); it < m_loggedUsers.end(); it++)
+		{
+			if (it->getUsername() == name)
+			{
+				rval = false;
+			}
+		}
+
+		if (rval)
+		{
+			LoggedUser newUser(name);
+			m_loggedUsers.push_back(newUser);
+		}
 	}
 	return rval;
 }

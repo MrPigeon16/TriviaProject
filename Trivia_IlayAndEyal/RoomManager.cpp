@@ -53,10 +53,17 @@ vector<RoomData> RoomManager::getRooms()
     return active_rooms;
 }
 
+Room& RoomManager::getRoom(int id)
+{
+    for (auto& room : this->m_rooms)
+    {
+        if (room.first == id)
+        {
+            return room.second;
+        }
+    }
 
-
-
-
+}
 
 /*
     Function will generate a unique room ID, and add it to the usedRoomIdVector

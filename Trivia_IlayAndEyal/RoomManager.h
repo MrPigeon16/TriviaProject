@@ -17,16 +17,15 @@ public:
 	void deleteRoom(int id);
 	unsigned int getRoomState(int id);
 	vector<RoomData> getRooms();
+	Room& getRoom(int id); 
 	
-	//Room& getRoom(int id); <- optional :)
-	
+	//Wanted to use templtes :), now you can use it for any dataStruct
+	template <typename dataContainor, typename T>
+	bool contains(const dataContainor& container, const T& value);
 
 private:
 	
 	unsigned int generateRoomID();
-	template <typename dataContainor, typename T>
-	bool contains(const dataContainor& container, const T& value);
-	
 	map<unsigned int, Room> m_rooms;
 	vector<unsigned int> usedRoomID;
 };
@@ -34,7 +33,6 @@ private:
 
 
 
-//Wanted to use templtes :), now you can use it for any dataStruct
 /*
 	Function will check if an element is inside dataStruct
 */

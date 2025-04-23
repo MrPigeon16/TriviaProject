@@ -6,6 +6,7 @@ class Room
 {
 public:
 	Room(RoomData m_metadata, LoggedUser logUser);
+	Room(const Room& room);
 
 	
 	void addUser(LoggedUser user);

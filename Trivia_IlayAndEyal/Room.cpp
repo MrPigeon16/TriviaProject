@@ -6,6 +6,11 @@ Room::Room(RoomData m_metadata, LoggedUser logUser)
 	addUser(logUser);
 }
 
+Room::Room(const Room& room)
+	:m_metadata(room.m_metadata), m_users(room.m_users)
+{
+}
+
 
 
 void Room::addUser(LoggedUser user)

@@ -8,6 +8,14 @@
 
 using namespace std;
 
+
+//Defines
+
+#define minNumberIdNumber 100
+#define maxNumberIdNumber 999
+#define ROOM_ACTIVE 1
+
+
 enum triviaCodes
 {
 	loginCode = 1,
@@ -35,7 +43,7 @@ typedef struct RequestInfo
 
 
 //Room + RoomMagager
-typedef struct roomData
+typedef struct RoomData
 {
 	unsigned int id;
 	string name;

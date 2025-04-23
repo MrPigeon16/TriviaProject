@@ -1,20 +1,16 @@
 #include "Room.h"
 
-Room::Room(RoomData m_metadata)
+Room::Room(RoomData m_metadata, LoggedUser logUser)
 	:m_metadata(m_metadata)
 {
+	addUser(logUser);
 }
 
-Room::Room(const Room& room)
-	:m_metadata(room.m_metadata), m_users(room.m_users)
-{	
-}
+
 
 void Room::addUser(LoggedUser user)
 {
 	this->m_users.push_back(user);
-	
-
 }
 
 void Room::removeUser(LoggedUser user)
@@ -39,3 +35,10 @@ vector<string> Room::getAllUsers()
 	}
 	return allUsers;
 }
+
+RoomData Room::getRoomData()
+{
+	return this->m_metadata;
+}
+
+

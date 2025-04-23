@@ -5,16 +5,17 @@
 class Room
 {
 public:
-	Room(RoomData m_metadata);
-	Room(const Room& room);
+	Room(RoomData m_metadata, LoggedUser logUser);
 
 	
 	void addUser(LoggedUser user);
 	void removeUser(LoggedUser user);
 	vector<string> getAllUsers();
+	RoomData getRoomData();
 
 
 private:	
+
 
 	RoomData m_metadata;
 	vector<LoggedUser> m_users;

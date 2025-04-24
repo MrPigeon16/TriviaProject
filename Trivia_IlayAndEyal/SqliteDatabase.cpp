@@ -9,7 +9,7 @@ int SqliteDatabase::doesUserExist(std::string name)
 
 	int userExist = -1;
 	int* userExistPtr = &userExist;
-	int res = sqlite3_exec(dbPtr, sqlUsers, DoesUserExist, userExistPtr, &errMessage);
+	int res = sqlite3_exec(dbPtr, sqlUsers, GetSingleNumber, userExistPtr, &errMessage);
 	if (res != SQLITE_OK)
 	{
 		cout << "BAD DoesUserExist: " << errMessage << endl;
@@ -96,6 +96,36 @@ bool SqliteDatabase::open()
 			cout << "BAD1: " << errMessage << endl;
 			return false;
 		}
+
+		//if the data base doesnt exist then we create it here 
+		const char* sqlQuestions = R"(CREATE TABLE IF NOT EXISTS QUESTIONS( 
+		QUESTION TEXT PRIMARY KEY,
+		ANS1 TEXT NOT NULL,
+		ANS2 TEXT NOT NULL,
+		ANS3 TEXT NOT NULL,
+		CORRECT_ANS TEXT NOT NULL);)";
+		res = sqlite3_exec(dbPtr, sqlQuestions, nullptr, nullptr, &errMessage);
+		if (res != SQLITE_OK)
+		{
+			cout << "BAD2: " << errMessage << endl;
+			return false;
+		}
+
+		//if the data base doesnt exist then we create it here 
+		const char* sqlStatistics = R"(CREATE TABLE IF NOT EXISTS STATISTICS( 
+		USER TEXT PRIMARY KEY,
+		AVG_TURN_TIME INTEGER NOT NULL,
+		CORRECT_ANS_NUM INTEGER NOT NULL,
+		TOTAL_ANS_NUM INTEGER NOT NULL,
+		GAMES_PLAYED INTEGER NOT NULL,
+		HIGH_SCORE INTEGER NOT NULL,
+		FOREIGN KEY (USER) REFERENCES USERS(NAME));)";
+		res = sqlite3_exec(dbPtr, sqlStatistics, nullptr, nullptr, &errMessage);
+		if (res != SQLITE_OK)
+		{
+			cout << "BAD3: " << errMessage << endl;
+			return false;
+		}
 	}
 
 	return true;
@@ -106,4 +136,134 @@ bool SqliteDatabase::close()
 	sqlite3_close(dbPtr);
 	dbPtr = nullptr;
     return true;
+}
+
+list<Question> SqliteDatabase::getQuestions(int numOfQuestions)
+{
+	char* errMessage = nullptr;
+	string tempStr = "SELECT * FROM QUESTIONS LIMIT " + to_string(numOfQuestions) + ";";
+	const char* sqlQuestions = tempStr.c_str();
+
+	list<Question> questionList;
+	int res = sqlite3_exec(dbPtr, sqlQuestions, GetPictureList, &questionList, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD GetPictureList: " << errMessage << endl;
+		throw std::exception("baddddd");
+	}
+
+	return questionList;
+}
+
+float SqliteDatabase::getPlayerAverageAnswerTime(string name)
+{
+	char* errMessage = nullptr;
+	string tempStr = "SELECT AVG_TURN_TIME FROM STATISTICS WHERE USER LIKE '" + name +"';";
+	cout << tempStr << endl;
+	const char* sqlStatistic = tempStr.c_str();
+
+	float turnTimeAvg = -1;
+	float* turnTimeAvgPtr = &turnTimeAvg;
+	int res = sqlite3_exec(dbPtr, sqlStatistic, GetAvgTurnTime, turnTimeAvgPtr, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD getPlayerAverageAnswerTime: " << errMessage << endl;
+		throw std::exception("baddddd");
+	}
+
+	return turnTimeAvg;
+}
+
+int SqliteDatabase::getNumberOfCorrectAnswers(string name)
+{
+	char* errMessage = nullptr;
+	string tempStr = "SELECT CORRECT_ANS_NUM FROM STATISTICS WHERE USER LIKE '" + name + "';";
+	cout << tempStr << endl;
+	const char* sqlStatistic = tempStr.c_str();
+
+	int correctAnsNum = -1;
+	int* correctAnsNumPtr = &correctAnsNum;
+	int res = sqlite3_exec(dbPtr, sqlStatistic, GetSingleNumber, correctAnsNumPtr, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD getNumberOfCorrectAnswers: " << errMessage << endl;
+		throw std::exception("baddddd");
+	}
+
+	return correctAnsNum;
+}
+
+int SqliteDatabase::getNumberOfToatlAnswers(string name)
+{
+	char* errMessage = nullptr;
+	string tempStr = "SELECT TOTAL_ANS_NUM FROM STATISTICS WHERE USER LIKE '" + name + "';";
+	cout << tempStr << endl;
+	const char* sqlStatistic = tempStr.c_str();
+
+	int totalAnsNum = -1;
+	int* totaltAnsNumPtr = &totalAnsNum;
+	int res = sqlite3_exec(dbPtr, sqlStatistic, GetSingleNumber, totaltAnsNumPtr, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD getNumberOfToatlAnswers: " << errMessage << endl;
+		throw std::exception("baddddd");
+	}
+
+	return totalAnsNum;
+}
+
+int SqliteDatabase::getNumberOfPlayerGames(string name)
+{
+	char* errMessage = nullptr;
+	string tempStr = "SELECT GAMES_PLAYED FROM STATISTICS WHERE USER LIKE '" + name + "';";
+	cout << tempStr << endl;
+	const char* sqlStatistic = tempStr.c_str();
+
+	int gamesPlayed = -1;
+	int* gamesPlayedPtr = &gamesPlayed;
+	int res = sqlite3_exec(dbPtr, sqlStatistic, GetSingleNumber, gamesPlayedPtr, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD getNumberOfPlayerGames: " << errMessage << endl;
+		throw std::exception("baddddd");
+	}
+
+	return gamesPlayed;
+}
+
+int SqliteDatabase::getPlayersScore(string name)
+{
+	char* errMessage = nullptr;
+	string tempStr = "SELECT HIGH_SCORE FROM STATISTICS WHERE USER LIKE '" + name + "';";
+	cout << tempStr << endl;
+	const char* sqlStatistic = tempStr.c_str();
+
+	int playerHighScore = -1;
+	int* playerHighScorePtr = &playerHighScore;
+	int res = sqlite3_exec(dbPtr, sqlStatistic, GetSingleNumber, playerHighScorePtr, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD getPlayersScore: " << errMessage << endl;
+		throw std::exception("baddddd");
+	}
+
+	return playerHighScore;
+}
+
+vector<string> SqliteDatabase::getHighScores()
+{
+	char* errMessage = nullptr;
+	string tempStr = "SELECT HIGH_SCORE FROM STATISTICS ORDER BY HIG_SCORE DESC LIMIT 5;";
+	cout << tempStr << endl;
+	const char* sqlStatistic = tempStr.c_str();
+
+	vector<string> highScores;
+	int res = sqlite3_exec(dbPtr, sqlStatistic, GetHighScores, &highScores, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD GetHighScores: " << errMessage << endl;
+		throw std::exception("baddddd");
+	}
+
+	return highScores;
 }

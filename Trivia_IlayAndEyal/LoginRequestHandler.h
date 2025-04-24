@@ -3,6 +3,7 @@
 #include "IRequestHandler.h"
 #include "JsonResponsePacketSerializer.h"
 #include "RequestHandlerFactory.h"
+#include "MenuRequestHandler.h"
 
 class RequestHandlerFactory;
 

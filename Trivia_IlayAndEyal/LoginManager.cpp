@@ -10,6 +10,21 @@ LoginManager::~LoginManager()
 
 bool LoginManager::signup(string name, string password, string email)
 {
+	bool val = true;
+	//here we make sure hes not logged in aready
+	for (auto it = m_loggedUsers.begin(); it < m_loggedUsers.end(); it++)
+	{
+		if (it->getUsername() == name)
+		{
+			val = false;
+		}
+	}
+
+	if (val)
+	{
+		LoggedUser newUser(name);
+		m_loggedUsers.push_back(newUser);
+	}
 	return m_database->addNewUser(name, password, email);
 }
 

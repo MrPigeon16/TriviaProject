@@ -39,7 +39,8 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 		
 		logRes.status = 1;
 		reqRes.buffer = JsonResponsePacketSerializer::serializeLoginResponse(logRes);
-		//next handler should be MenuRequstHandler
+		LoggedUser newUser(loginReq.username);
+		reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(newUser);
 		
 		return reqRes;
 	}
@@ -61,7 +62,8 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 
 		signUpRes.status = 1;
 		reqRes.buffer = JsonResponsePacketSerializer::serializeSignUpResponse(signUpRes);
-		//next handler should be MenuRequstHandler
+		LoggedUser newUser(signUpReq.username);
+		reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(newUser);
 
 		return reqRes;
 	}

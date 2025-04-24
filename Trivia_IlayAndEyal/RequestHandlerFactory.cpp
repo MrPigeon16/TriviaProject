@@ -15,6 +15,12 @@ LoginRequestHandler* RequestHandlerFactory::creatLoginRequestHandler()
 	return newHandler;
 }
 
+MenuRequestHandler* RequestHandlerFactory::creatMenuRequestHandler(LoggedUser user)
+{
+	MenuRequestHandler* newHandler = new MenuRequestHandler(*this, user);
+	return newHandler;
+}
+
 LoginManager& RequestHandlerFactory::getLoginManager()
 {
 	return m_loginManager;

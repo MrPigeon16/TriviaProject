@@ -3,6 +3,8 @@
 #include <iostream>
 #include <ctime>
 #include "IRequestHandler.h"
+#include "structsNdefines.h"
+
 using json = nlohmann::json;
 
 

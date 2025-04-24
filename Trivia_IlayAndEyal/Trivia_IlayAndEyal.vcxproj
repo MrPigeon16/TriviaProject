@@ -136,8 +136,10 @@
     <ClCompile Include="LoginRequestHandler.cpp" />
     <ClCompile Include="LoginRequestHandler.h" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Question.cpp" />
     <ClCompile Include="RequestHandlerFactory.cpp" />
     <ClCompile Include="Server.cpp" />
+    <ClCompile Include="StatisticsManager.cpp" />
     <ClCompile Include="WSAInitializer.cpp" />
     <ClCompile Include="Callbackes.cpp" />
     <ClCompile Include="sqlite3.c" />
@@ -148,8 +150,10 @@
     <ClInclude Include="JsonRequestPacketDeserializer.h" />
     <ClInclude Include="LoggedUser.h" />
     <ClInclude Include="LoginManager.h" />
+    <ClInclude Include="Question.h" />
     <ClInclude Include="RequestHandlerFactory.h" />
     <ClInclude Include="Server.h" />
+    <ClInclude Include="StatisticsManager.h" />
     <ClInclude Include="WSAInitializer.h" />
     <ClInclude Include="Callbackes.h" />
     <ClInclude Include="IDatabase.h" />

@@ -1,6 +1,6 @@
 #include "RequestHandlerFactory.h"
 
-RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_database(database), m_loginManager(database)
+RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_database(database), m_loginManager(database), m_statisticsManager(database)
 {
 }
 
@@ -24,4 +24,9 @@ MenuRequestHandler* RequestHandlerFactory::creatMenuRequestHandler(LoggedUser us
 LoginManager& RequestHandlerFactory::getLoginManager()
 {
 	return m_loginManager;
+}
+
+StatisticsManager& RequestHandlerFactory::getStatisticsManager()
+{
+	return  m_statisticsManager;
 }

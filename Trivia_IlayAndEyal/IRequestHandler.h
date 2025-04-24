@@ -1,30 +1,13 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include "structsNdefines.h"
 using namespace std;
 
-enum triviaCodes
-{
-	loginCode=1,
-	signUpCode,
-};
+
 
 class IRequestHandler;
 
-typedef struct RequestResult
-{
-	vector<unsigned char> buffer;
-	IRequestHandler* newNextHandler;
-
-}RequestResult;
-
-typedef struct RequestInfo
-{
-	int messageCode;
-	time_t currentTime;
-	vector<unsigned char> messageContenct;
-
-}RequestInfo;
 
 
 class IRequestHandler

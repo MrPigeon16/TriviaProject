@@ -3,27 +3,13 @@
 #include "json.hpp"
 #include <iostream>
 #include <vector>
+#include <algorithm>
+#include "structsNdefines.h"
 
 using json = nlohmann::json;
 using namespace std;
 
-struct LoginResponse
-{
-	 unsigned int status;
 
-}typedef LoginResponse;
-
-struct SignupResponse
-{
-	unsigned int status;
-
-}typedef SignupResponse;
-
-struct ErrorResponse
-{
-	string errMessage;
-
-}typedef ErrorResponse;
 
 
 class JsonResponsePacketSerializer
@@ -32,12 +18,21 @@ public:
 
 
 
-	static std::vector<unsigned char> serializeLoginResponse(LoginResponse login);
-	static std::vector<unsigned char> serializeSignUpResponse(SignupResponse signup);
-	static std::vector<unsigned char> serializeErrorResponse(ErrorResponse errMessage);
-		
+
+	static vector<unsigned char> serializeResponse(const LoginResponse login);
+	static vector<unsigned char> serializeResponse(const SignupResponse signup);
+	static vector<unsigned char> serializeResponse(const ErrorResponse errMessage);
+	static vector<unsigned char> serializeResponse(const LogoutResponse logoutRes);
+	static vector<unsigned char> serializeResponse(const GetRoomsResponse getRoomRes);
+	static vector<unsigned char> serializeResponse(const GetPlayersInRoomResponse getPlayersInRoomRes);
+	static vector<unsigned char> serializeResponse(const JoinRoomResponse joinRoomRes);
+	static vector<unsigned char> serializeResponse(const CreateRoomResponse  response);
+
+
 
 private:
-	//add something if needed
+	
+	static vector<unsigned char> messageCreator(const unsigned int, const string jsonMsg);
+	static vector<unsigned int> intToByte(const int num);
 
 };

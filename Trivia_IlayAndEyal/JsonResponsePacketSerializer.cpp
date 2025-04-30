@@ -3,57 +3,150 @@
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(LoginResponse login)
 {
 	json j;
-	vector<unsigned char> buffer;
 	j["status"] = login.status;
-	std::string dumped = j.dump();  // Convert JSON to string
-	buffer.insert(buffer.end(), dumped.begin(), dumped.end());
-	//buffer.push_back(j);
-	return buffer;
+	return messageCreator(LOGIN_RESPONSE_CODE, j);
 }
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(SignupResponse signup)
 {
 	json j;
-	vector<unsigned char> buffer;
 	j["status"] = signup.status;
-	std::string dumped = j.dump();  // Convert JSON to string
-	buffer.insert(buffer.end(), dumped.begin(), dumped.end());
-	//buffer.push_back(j);
-	return buffer;
+	return messageCreator(SIGNUP_RESPONSE_CODE, j);
 }
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(ErrorResponse errMessage)
 {
 	json j;
-	vector<unsigned char> buffer;
-	j["message:"] = errMessage.errMessage;
-	buffer.push_back(j);
-	return buffer;
+	j["message"] = errMessage.errMessage;
+	return messageCreator(ERROR_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LogoutResponse logoutRes)
 {
-	return 
+	json j;
+	j["status"] = logoutRes.status;
+	return messageCreator(SIGNUP_RESPONSE_CODE, j);
 }
 
-vector<unsigned char> JsonResponsePacketSerializer::messageCreator(const unsigned int resCode, string jsonMsg)
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomsResponse getRoomRes)
 {
-	std::vector<unsigned char> response_packet_bytes;
+	json j;
+	j["status"] = getRoomRes.status;
+	j["rooms"] = json::array();
+	for (RoomData roomData : getRoomRes.rooms)
+	{
+		json jsonForEachRoom;
+		jsonForEachRoom["room"]["id"] = roomData.id;
+		jsonForEachRoom["room"]["isActive"] = roomData.status;
+		jsonForEachRoom["room"]["maxPlayers"] = roomData.maxPlayers;
+		jsonForEachRoom["room"]["name"] = roomData.name;
+		jsonForEachRoom["room"]["numOfQuestionsinGame"] = roomData.numOfQustionInGame;
+		jsonForEachRoom["room"]["timePerQuestion"] = roomData.timePerQustion;
+		j["rooms"].push_back(jsonForEachRoom);;
+	}
+	return messageCreator(GET_ROOMS_RESPONSE, j);
+}
 
-	response_packet_bytes.emplace_back(static_cast<unsigned char>(resCode))	
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse getPlayersInRoomRes)
+{
+	json j;
+	json jsonResponse;
+
+	j = json::array();
+	for (string player : getPlayersInRoomRes.players)
+	{
+		json jsonRoom;
+		jsonRoom["player"] = player;
+		jsonResponse.push_back(jsonRoom);
+	}
+	return messageCreator(GET_PLAYERS_RESPONSE, j);
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetHighScoreResponse getHighScoreRes)
+{
+	json j;
+	j["status"] = getHighScoreRes.status;
+	j["userStatistics"] = json::array();
+	for (string statistic : getHighScoreRes.statistics)
+	{
+		json jsonStatistic;
+		jsonStatistic["statistic"] = statistic;
+		j["userStatistics"].push_back(jsonStatistic);
+		
+	}
+	return messageCreator(SIGNUP_RESPONSE_CODE, j);
 	
-	vector<unsigned char> bytes_of_data_len = intToByte(jsonMsg.size());
+}
 
-	response_packet_bytes.insert(response_packet_bytes.end(), bytes_of_data_len.begin(), bytes_of_data_len.end())
-	response_packet_bytes.insert(response_packet_bytes.end(), serializedData.begin(), serializedData.end());
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPersonalStatsResponse getPersonalStatsRes)
+{
+	json j;
+	j["status"] = getPersonalStatsRes.status;
+	j["userStatistics"] = json::array();
+	for (string statistic : getPersonalStatsRes.statistics)
+	{
+		json jsonStatistic;
+		jsonStatistic["statistic"] = statistic;
+		j["userStatistics"].push_back(jsonStatistic);
 
+	}
+	return messageCreator(SIGNUP_RESPONSE_CODE, j);
+	
+}
 
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const JoinRoomResponse joinRoomRes)
+{
+	json j;
+	j["status"] = joinRoomRes.status;
+	return messageCreator(SIGNUP_RESPONSE_CODE, j);
+	return vector<unsigned char>();
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const CreateRoomResponse createRoomRes)
+{
+	
+	json j;
+	j["status"] = createRoomRes.status;
+	return messageCreator(SIGNUP_RESPONSE_CODE, j);
 }
 
 
-vector<unsigned int> JsonResponsePacketSerializer::intToByte(const int num)
+/*
+Function will create full message with padding and return a vector with it
+*/
+vector<unsigned char> JsonResponsePacketSerializer::messageCreator(const int response_number, const json jsonMsg)
 {
-	unsigned int unsignedNum = static_cast<unsigned int>(num);
-	return vector<unsigned int>{unsignedNum};
+	vector<unsigned char> message;
+	//Convert the json to string
+	string jsonInString = jsonMsg.dump();
+	// Adding code to the vector
+	message.push_back(static_cast<unsigned char>(response_number));
+
+	// Adding len with padding to the message
+	paddingToLen(to_string(jsonInString.length()), message);
+	// Adding the message
+	message.insert(message.end(), jsonInString.begin(), jsonInString.end());
+
+	return message;
+}
+
+
+/*
+Function adding the len of the message with padding if needed
+*/
+void JsonResponsePacketSerializer::paddingToLen(const std::string& codeLen, std::vector<unsigned char>& x)
+{
+	std::string padded = codeLen; 
+	int paddingNeeded = CODE_LENGTH_LEN - padded.length();
+	if (paddingNeeded > 0)
+	{
+		padded = std::string(paddingNeeded, '0') + padded;
+	}
+
+	// Add characters to the vector
+	for (int i = 0; i < CODE_LENGTH_LEN; ++i)
+	{
+		x.push_back(static_cast<unsigned char>(padded[i]));
+	}
 }
 

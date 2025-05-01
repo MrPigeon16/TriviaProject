@@ -1,6 +1,6 @@
 #include "JsonRequestPacketDeserializer.h"
 
-loginRequest JsonRequestPacketDeserializer::deserializerLoginRequest(const vector<unsigned char> buffer)
+LoginResponse JsonRequestPacketDeserializer::deserializerLoginRequest(const vector<unsigned char> buffer)
 {
 	json j;
 	loginRequest logReq;

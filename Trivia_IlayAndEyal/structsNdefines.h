@@ -153,3 +153,44 @@ typedef struct CreateRoomResponse
 	unsigned int status;
 
 } CreateRoomResponse;
+
+
+
+
+//JsonRequestPacketDeserializer
+
+typedef struct loginRequest
+{
+	string username;
+	string password;
+
+}loginRequest;
+
+typedef struct signUpRequest
+{
+	string username;
+	string password;
+	string mail;
+
+}signUpRequest;
+
+
+typedef struct
+{
+	unsigned int roomId;
+} GetPlayersInRoomRequest;
+
+
+typedef struct
+{
+	unsigned int roomId;
+} JoinRoomRequest;
+
+
+typedef struct
+{
+	string roomName;
+	unsigned int maxUsers;
+	unsigned int questionCount;
+	unsigned int answerTimeOut;
+} CreateRoomRequest;

@@ -12,7 +12,7 @@ LoginRequestHandler::~LoginRequestHandler()
 bool LoginRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
-	if (code == loginCode || code == signUpCode)
+	if (code == LOGIN_RESPONSE_CODE || code == SIGNUP_RESPOSE_CODE)
 	{
 		return true;
 	}
@@ -21,7 +21,7 @@ bool LoginRequestHandler::isRequestRelevant(RequestInfo req) const
 
 RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 {
-	if (info.messageCode == loginCode)
+	if (info.messageCode == LOGIN_RESPONSE_CODE)
 	{
 		RequestResult reqRes;
 		LoginResponse logRes;
@@ -32,19 +32,19 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 		if (!res)
 		{
 			logRes.status = 0;
-			reqRes.buffer = JsonResponsePacketSerializer::serializeLoginResponse(logRes);
+			reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(logRes);
 			reqRes.newNextHandler = m_handlerFactory.creatLoginRequestHandler();
 			return reqRes;
 		}
 		
 		logRes.status = 1;
-		reqRes.buffer = JsonResponsePacketSerializer::serializeLoginResponse(logRes);
+		reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(logRes);
 		LoggedUser newUser(loginReq.username);
 		reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(newUser);
 		
 		return reqRes;
 	}
-	else if (info.messageCode == signUpCode)
+	else if (info.messageCode == SIGNUP_RESPOSE_CODE)
 	{
 		RequestResult reqRes;
 		SignupResponse signUpRes;
@@ -55,13 +55,13 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 		if (!res)
 		{
 			signUpRes.status = 0;
-			reqRes.buffer = JsonResponsePacketSerializer::serializeSignUpResponse(signUpRes);
+			reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(signUpRes);
 			reqRes.newNextHandler = m_handlerFactory.creatLoginRequestHandler();
 			return reqRes;
 		}
 
 		signUpRes.status = 1;
-		reqRes.buffer = JsonResponsePacketSerializer::serializeSignUpResponse(signUpRes);
+		reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(signUpRes);
 		LoggedUser newUser(signUpReq.username);
 		reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(newUser);
 
@@ -73,7 +73,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info) const
 		ErrorResponse errRes;
 
 		errRes.errMessage = "Theres an error in handle Request";
-		reqRes.buffer = JsonResponsePacketSerializer::serializeErrorResponse(errRes);
+		reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(errRes);
 		reqRes.newNextHandler = nullptr;
 		return reqRes;
 

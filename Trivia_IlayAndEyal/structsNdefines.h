@@ -14,12 +14,32 @@ using namespace std;
 #define minNumberIdNumber 100
 #define maxNumberIdNumber 999
 #define ROOM_ACTIVE 1
+#define CODE_LENGTH_LEN 4
 
 
-enum triviaCodes
+enum RESPONSES
 {
-	loginCode = 1,
-	signUpCode,
+	FAIL_RESPONDS,
+	SUCCESS_RESPONSE,
+	LOGIN_RESPONSE_CODE = 100,
+	SIGNUP_RESPONSE_CODE,
+	ERROR_RESPONSE_CODE,
+	LOGOUT_RESPONSE,
+	GET_ROOMS_RESPONSE,
+	GET_PLAYERS_RESPONSE,
+	GET_HIGHSCORE_RESPONSE,
+	GET_PERSONAL_STATS_RESPONSE,
+	JOIN_ROOM_RESPONSE,
+	CREATE_ROOM_RESPONSE,
+	CLOSE_ROOM_RESPONSE,
+	START_GAME_RESPONSE,
+	GET_ROOM_RESPONSE,
+	LEAVE_ROOM_RESPONSE,
+	LEAVE_GAME_RESPONSE,
+	GET_QUESTION_RESPONSE,
+	SUBMIT_ANSWER_RESPONSE,
+	GET_GAME_RESULT_RESPONSE,
+	ADD_QUESTION_RESPONSE,
 };
 
 
@@ -56,44 +76,80 @@ typedef struct RoomData
 }roomData;
 
 
-//JsonRequestPacketDeserializer
 
 
+//JsonResponsePacketSerializer structs
 
-typedef struct loginRequest
+typedef struct LoginResponse
 {
-	string username;
-	string password;
+	unsigned int status;
 
-}loginRequest;
+} LoginResponse;
 
-typedef struct signUpRequest
+
+typedef struct SignupResponse
 {
-	string username;
-	string password;
-	string mail;
+	unsigned int status;
 
-}signUpRequest;
+} SignupResponse;
 
 
-
-
-typedef struct
+typedef struct ErrorResponse
 {
-	unsigned int roomId;
-} GetPlayersInRoomRequest;
+	string errMessage;
 
+} ErrorResponse;
 
-typedef struct
+typedef struct LogoutResponse
 {
-	unsigned int roomId;
-} JoinRoomRequest;
+	unsigned int status;
+
+} LogoutResponse;
 
 
-typedef struct
+typedef struct GetRoomsResponse
 {
-	string roomName;
-	unsigned int maxUsers;
-	unsigned int questionCount;
-	unsigned int answerTimeOut;
-} CreateRoomRequest;
+	unsigned int status;
+	vector<RoomData> rooms;
+
+
+} GetRoomsResponse;
+
+
+typedef struct GetPlayersInRoomResponse
+{
+	vector<string> players;
+
+
+} GetPlayersInRoomResponse;
+
+
+typedef struct GetHighScoreResponse
+{
+	unsigned int status;
+	vector<string> statistics;
+
+} GetHighScoreResponse;
+
+
+typedef struct GetPersonalStatsResponse
+{
+	unsigned int status;
+	vector<string> statistics;
+
+} GetPersonalStatsResponse;
+
+
+typedef struct JoinRoomResponse
+{
+	unsigned int status;
+
+
+} JoinRoomResponse;
+
+
+typedef struct CreateRoomResponse
+{
+	unsigned int status;
+
+} CreateRoomResponse;

@@ -154,6 +154,7 @@
     <ClInclude Include="RequestHandlerFactory.h" />
     <ClInclude Include="Server.h" />
     <ClInclude Include="StatisticsManager.h" />
+    <ClInclude Include="structsNdefines.h" />
     <ClInclude Include="WSAInitializer.h" />
     <ClInclude Include="Callbackes.h" />
     <ClInclude Include="IDatabase.h" />

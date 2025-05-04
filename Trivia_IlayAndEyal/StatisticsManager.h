@@ -11,7 +11,7 @@ public:
 	StatisticsManager(IDatabase* database);
 	~StatisticsManager();
 
-	vector<string> getHighScorse();
+	vector<string> getHighScores();
 	vector<string> getUserStatistics(string username);
 
 

@@ -5,12 +5,18 @@ RoomManager::RoomManager()
 }
 
 
-void RoomManager::createRoom(LoggedUser user, RoomData room)
+void RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
 {
-
-    Room newRome(room, user);
+    RoomData metaData;
+    metaData.id = generateRoomID();
+    metaData.maxPlayers = createRoomReq.maxUsers;
+    metaData.name = createRoomReq.roomName;
+    metaData.numOfQustionInGame = createRoomReq.questionCount;
+    metaData.timePerQustion = createRoomReq.answerTimeOut;
+    metaData.status = ROOM_ACTIVE;
+    Room newRoom(metaData, user);
     unsigned int roomID = generateRoomID();
-    this->m_rooms.insert({ roomID,newRome });
+    this->m_rooms.insert({ roomID,newRoom });
 }
 
 void RoomManager::deleteRoom(int id)

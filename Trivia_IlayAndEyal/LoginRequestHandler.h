@@ -4,6 +4,7 @@
 #include "JsonResponsePacketSerializer.h"
 #include "RequestHandlerFactory.h"
 #include "MenuRequestHandler.h"
+#include "structsNdefines.h"
 
 class RequestHandlerFactory;
 
@@ -13,12 +14,12 @@ public:
 	LoginRequestHandler(RequestHandlerFactory& requestHandlerFactory);
 	~LoginRequestHandler();
 	bool isRequestRelevant(RequestInfo req) const override;
-	RequestResult handleRequest(RequestInfo info) const override;	
+	RequestResult handleRequest(RequestInfo info) override;	
 
 private:
 
-	RequestResult LoginHelper(RequestInfo info);
-	RequestInfo signUpHelper(RequestResult info);
+	RequestResult login(RequestInfo info) const;
+	RequestResult signup(RequestInfo info) const;
 
 	RequestHandlerFactory& m_handlerFactory;
 };

@@ -8,7 +8,7 @@ StatisticsManager::~StatisticsManager()
 {
 }
 
-vector<string> StatisticsManager::getHighScorse()
+vector<string> StatisticsManager::getHighScores()
 {
 	return m_database->getHighScores();;
 }

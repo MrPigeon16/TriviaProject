@@ -26,6 +26,11 @@ LoginManager& RequestHandlerFactory::getLoginManager()
 	return m_loginManager;
 }
 
+RoomManager& RequestHandlerFactory::getRoomManager()
+{
+	return m_roomManager;
+}
+
 StatisticsManager& RequestHandlerFactory::getStatisticsManager()
 {
 	return  m_statisticsManager;

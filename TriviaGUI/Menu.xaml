@@ -1,0 +1,35 @@
+﻿<Window x:Class="TriviaGUI.Menu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TriviaGUI"
+        mc:Ignorable="d"
+        Title="Menu" Height="520" Width="420">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Menu" 
+            FontSize="100" FontWeight="Bold" 
+            HorizontalAlignment="Center" 
+            Width="auto"/>
+
+        <Button Grid.Row="1" Content="Create room" FontSize="40" Width="300" 
+         HorizontalAlignment="Center" Margin="0,15,0,0"/>
+
+        <Button Grid.Row="2" Content="Join room" FontSize="40" Width="300" 
+         HorizontalAlignment="Center" Margin="0,15,0,0"/>
+
+        <Button Grid.Row="3" Content="Statistics" FontSize="40" Width="300" 
+         HorizontalAlignment="Center" Margin="0,15,0,0"/>
+
+        <Button Grid.Row="4" Content="Exit" FontSize="40" Width="300" 
+         HorizontalAlignment="Center" Margin="0,40,0,50"/>
+    </Grid>
+</Window>

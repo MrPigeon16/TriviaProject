@@ -1,10 +1,10 @@
 #include "JsonRequestPacketDeserializer.h"
 
-LoginResponse JsonRequestPacketDeserializer::deserializerLoginRequest(const vector<unsigned char> buffer)
+loginRequest JsonRequestPacketDeserializer::deserializerLoginRequest(const vector<unsigned char> buffer)
 {
 	json j;
 	loginRequest logReq;
-	string vectorData(buffer.begin(),buffer.end()); // geting all the data from the vector to a string
+	string vectorData(buffer.begin(), buffer.end()); // geting all the data from the vector to a string
 	json parseding = json::parse(vectorData); //create the json format to create the struct
 
 	//generate the struct

@@ -6,15 +6,11 @@ using namespace std;
 
 
 
-class IRequestHandler;
-
-
-
 class IRequestHandler
 {
 public:
 	virtual bool isRequestRelevant(RequestInfo req) const  = 0;
-	virtual RequestResult handleRequest(RequestInfo info) const = 0;
+	virtual RequestResult handleRequest(RequestInfo info) = 0;
 private:
 
 };

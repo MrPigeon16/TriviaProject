@@ -5,6 +5,7 @@
 class Room
 {
 public:
+	Room() = default;
 	Room(RoomData m_metadata, LoggedUser logUser);
 	Room(const Room& room);
 

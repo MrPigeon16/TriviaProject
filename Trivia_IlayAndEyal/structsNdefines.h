@@ -4,9 +4,12 @@
 #include <string>
 #include <ctime>
 #include "json.hpp"
-#include "IRequestHandler.h"
 
 using namespace std;
+
+
+class IRequestHandler;
+
 
 
 //Defines
@@ -175,19 +178,19 @@ typedef struct signUpRequest
 }signUpRequest;
 
 
-typedef struct
+typedef struct GetPlayersInRoomRequest
 {
 	unsigned int roomId;
 } GetPlayersInRoomRequest;
 
 
-typedef struct
+typedef struct JoinRoomRequest
 {
 	unsigned int roomId;
 } JoinRoomRequest;
 
 
-typedef struct
+typedef struct  CreateRoomRequest
 {
 	string roomName;
 	unsigned int maxUsers;

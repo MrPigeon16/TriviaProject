@@ -4,9 +4,12 @@
 #include <string>
 #include <ctime>
 #include "json.hpp"
-#include "IRequestHandler.h"
 
 using namespace std;
+
+
+class IRequestHandler;
+
 
 
 //Defines
@@ -14,12 +17,32 @@ using namespace std;
 #define minNumberIdNumber 100
 #define maxNumberIdNumber 999
 #define ROOM_ACTIVE 1
+#define CODE_LENGTH_LEN 4
 
 
-enum triviaCodes
+enum RESPONSES
 {
-	loginCode = 1,
-	signUpCode,
+	FAIL_RESPONDS,
+	SUCCESS_RESPONSE,
+	LOGIN_RESPONSE_CODE = 100,
+	SIGNUP_RESPONSE_CODE,
+	ERROR_RESPONSE_CODE,
+	LOGOUT_RESPONSE,
+	GET_ROOMS_RESPONSE,
+	GET_PLAYERS_RESPONSE,
+	GET_HIGHSCORE_RESPONSE,
+	GET_PERSONAL_STATS_RESPONSE,
+	JOIN_ROOM_RESPONSE,
+	CREATE_ROOM_RESPONSE,
+	CLOSE_ROOM_RESPONSE,
+	START_GAME_RESPONSE,
+	GET_ROOM_RESPONSE,
+	LEAVE_ROOM_RESPONSE,
+	LEAVE_GAME_RESPONSE,
+	GET_QUESTION_RESPONSE,
+	SUBMIT_ANSWER_RESPONSE,
+	GET_GAME_RESULT_RESPONSE,
+	ADD_QUESTION_RESPONSE,
 };
 
 
@@ -54,3 +77,123 @@ typedef struct RoomData
 
 
 }roomData;
+
+
+
+
+//JsonResponsePacketSerializer structs
+
+typedef struct LoginResponse
+{
+	unsigned int status;
+
+} LoginResponse;
+
+
+typedef struct SignupResponse
+{
+	unsigned int status;
+
+} SignupResponse;
+
+
+typedef struct ErrorResponse
+{
+	string errMessage;
+
+} ErrorResponse;
+
+typedef struct LogoutResponse
+{
+	unsigned int status;
+
+} LogoutResponse;
+
+
+typedef struct GetRoomsResponse
+{
+	unsigned int status;
+	vector<RoomData> rooms;
+
+
+} GetRoomsResponse;
+
+
+typedef struct GetPlayersInRoomResponse
+{
+	vector<string> players;
+
+
+} GetPlayersInRoomResponse;
+
+
+typedef struct GetHighScoreResponse
+{
+	unsigned int status;
+	vector<string> statistics;
+
+} GetHighScoreResponse;
+
+
+typedef struct GetPersonalStatsResponse
+{
+	unsigned int status;
+	vector<string> statistics;
+
+} GetPersonalStatsResponse;
+
+
+typedef struct JoinRoomResponse
+{
+	unsigned int status;
+
+
+} JoinRoomResponse;
+
+
+typedef struct CreateRoomResponse
+{
+	unsigned int status;
+
+} CreateRoomResponse;
+
+
+
+
+//JsonRequestPacketDeserializer
+
+typedef struct loginRequest
+{
+	string username;
+	string password;
+
+}loginRequest;
+
+typedef struct signUpRequest
+{
+	string username;
+	string password;
+	string mail;
+
+}signUpRequest;
+
+
+typedef struct GetPlayersInRoomRequest
+{
+	unsigned int roomId;
+} GetPlayersInRoomRequest;
+
+
+typedef struct JoinRoomRequest
+{
+	unsigned int roomId;
+} JoinRoomRequest;
+
+
+typedef struct  CreateRoomRequest
+{
+	string roomName;
+	unsigned int maxUsers;
+	unsigned int questionCount;
+	unsigned int answerTimeOut;
+} CreateRoomRequest;

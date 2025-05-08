@@ -110,6 +110,45 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Crea
 	return messageCreator(SIGNUP_RESPONSE_CODE, j);
 }
 
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const CloseRoomResponse closeRoomResponse)
+{
+	json j;
+	j["status"] = closeRoomResponse.status;
+	return messageCreator(CLOSE_ROOM_RESPONSE, j);
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const StartGameResponse startGameRespone)
+{
+	json j;
+	j["status"] = startGameRespone.status;
+	return messageCreator(START_GAME_RESPONSE, j);
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LeaveRoomResponse leaveRoomResponse)
+{
+	json j;
+	j["status"] = leaveRoomResponse.status;
+	return messageCreator(LEAVE_ROOM_RESPONSE, j);
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomStateResponse getRoomStateResponse)
+{
+	json j;
+	j["status"] = getRoomStateResponse.status;
+	j["questionCount"] = getRoomStateResponse.questionCount;
+	j["hasGameBegun"] = getRoomStateResponse.hasGameBegun;
+	//j["answerTimeout"] = getRoomStateResponse.answerTimeout;
+	j["players"] = json::array();
+	for (string player : getRoomStateResponse.players)
+	{
+		json jsonPlayer;
+		jsonPlayer["player"] = player;
+		j["players"].push_back(jsonPlayer);
+
+	}
+	return messageCreator(GET_GAME_RESULT_RESPONSE, j);
+}
+
 
 /*
 Function will create full message with padding and return a vector with it

@@ -26,6 +26,10 @@ public:
 	static vector<unsigned char> serializeResponse(const GetPersonalStatsResponse getPersonalStatsRes);
 	static vector<unsigned char> serializeResponse(const JoinRoomResponse joinRoomRes);
 	static vector<unsigned char> serializeResponse(const CreateRoomResponse  response);
+	static vector<unsigned char> serializeResponse(const CloseRoomResponse closeRoomResponse);
+	static vector<unsigned char> serializeResponse(const StartGameResponse startGameRespone);
+	static vector<unsigned char> serializeResponse(const LeaveRoomResponse leaveRoomResponse);
+	static vector<unsigned char> serializeResponse(const GetRoomStateResponse getRoomStateResponse);
 
 
 

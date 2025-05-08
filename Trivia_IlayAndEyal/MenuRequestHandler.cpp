@@ -14,7 +14,7 @@ bool MenuRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == LOGOUT_RESPONSE || code == GET_ROOMS_RESPONSE || code == GET_PLAYERS_RESPONSE || code == GET_HIGHSCORE_RESPONSE || code == GET_PERSONAL_STATS_RESPONSE || code == JOIN_ROOM_RESPONSE || code == CREATE_ROOM_RESPONSE)
+	if (code == LOGOUT_REQUEST || code == GET_ROOMS_REQUEST || code == GET_PLAYERS_REQUEST || code == GET_HIGHSCORE_REQUEST || code == GET_PERSONAL_STATS_REQUEST || code == JOIN_ROOM_REQUEST || code == CREATE_ROOM_REQUEST)
 	{
 		return true;
 	}
@@ -26,20 +26,20 @@ RequestResult MenuRequestHandler::handleRequest(RequestInfo info)
 	int code = info.messageCode;
 	switch (code)
 	{
-		case LOGOUT_RESPONSE:
+		case LOGOUT_REQUEST:
 			return Logout(info);
-		case GET_ROOMS_RESPONSE:
-			return Logout(info);
-		case GET_PLAYERS_RESPONSE:
-			return Logout(info);
-		case GET_HIGHSCORE_RESPONSE:
-			return Logout(info);
-		case GET_PERSONAL_STATS_RESPONSE:
-			return Logout(info);
-		case JOIN_ROOM_RESPONSE:
-			return Logout(info);
-		case CREATE_ROOM_RESPONSE:
-			return Logout(info);
+		case GET_ROOMS_REQUEST:
+			return getRooms(info);
+		case GET_PLAYERS_REQUEST:
+			return getPlayersInRoom(info);
+		case GET_HIGHSCORE_REQUEST:
+			return getHighScore(info);
+		case GET_PERSONAL_STATS_REQUEST:
+			return getPersonalStats(info);
+		case JOIN_ROOM_REQUEST:
+			return joinRoom(info);
+		case CREATE_ROOM_REQUEST:
+			return createRoom(info);
 		default:
 			cout << "ERROR: MenuRequestHandler::handleRequest bad code" << endl;
 	}

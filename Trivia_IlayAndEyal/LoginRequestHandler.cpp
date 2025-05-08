@@ -12,7 +12,7 @@ LoginRequestHandler::~LoginRequestHandler()
 bool LoginRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
-	if (code == LOGIN_RESPONSE_CODE || code == SIGNUP_RESPONSE_CODE)
+	if (code == LOGIN_REQUEST_CODE || code == SIGNUP_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -21,11 +21,11 @@ bool LoginRequestHandler::isRequestRelevant(RequestInfo req) const
 
 RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 {
-	if (info.messageCode == LOGIN_RESPONSE_CODE)
+	if (info.messageCode == LOGIN_REQUEST_CODE)
 	{
 		return login(info);
 	}
-	else if (info.messageCode == SIGNUP_RESPONSE_CODE)
+	else if (info.messageCode == SIGNUP_REQUEST_CODE)
 	{
 		return signup(info);
 	}

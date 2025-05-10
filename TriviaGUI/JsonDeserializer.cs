@@ -1,28 +1,72 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using Newtonsoft.Json;
-
 
 namespace TriviaGUI
 {
-    public static class JsonResponseDeserializer
+    public class JsonDeserializer
     {
-        public static LoginResponse DeserializeLoginResponse(string json)
+        public byte Code { get; set; }
+        public string JsonContent { get; set; }
+        public int Length => Encoding.UTF8.GetByteCount(JsonContent);
+
+        public JsonDeserializer() { }
+
+        public JsonDeserializer(byte code, string jsonContent)
         {
-            return JsonConvert.DeserializeObject<LoginResponse>(json);
+            Code = code;
+            JsonContent = jsonContent;
         }
 
-        public static SignupResponse DeserializeSignupResponse(string json)
+        public JsonDeserializer(byte[] data)
         {
-            return JsonConvert.DeserializeObject<SignupResponse>(json);
+            if (data.Length < 5)
+                throw new ArgumentException("Data too short to be a valid message.");
+
+            Code = data[0];
+
+            byte[] lengthBytes = new byte[4];
+            Array.Copy(data, 1, lengthBytes, 0, 4);
+            if (BitConverter.IsLittleEndian)
+                Array.Reverse(lengthBytes);
+
+            int contentLength = BitConverter.ToInt32(lengthBytes, 0);
+
+            if (data.Length < 5 + contentLength)
+                throw new ArgumentException("Content length mismatch.");
+
+            JsonContent = Encoding.UTF8.GetString(data, 5, contentLength);
         }
 
-        public static ErrorResponse DeserializeErrorResponse(string json)
+        public byte[] ToByteArray()
         {
-            return JsonConvert.DeserializeObject<ErrorResponse>(json);
+            byte[] jsonBytes = Encoding.UTF8.GetBytes(JsonContent);
+            byte[] lengthBytes = BitConverter.GetBytes(jsonBytes.Length);
+            if (BitConverter.IsLittleEndian)
+                Array.Reverse(lengthBytes);
+
+            byte[] result = new byte[1 + 4 + jsonBytes.Length];
+            result[0] = Code;
+            Array.Copy(lengthBytes, 0, result, 1, 4);
+            Array.Copy(jsonBytes, 0, result, 5, jsonBytes.Length);
+
+            return result;
+        }
+
+        public Dictionary<string, string> ToDict()
+        {
+            return JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonContent);
+        }
+
+        public Dictionary<string, object> ToMultiDict()
+        {
+            return JsonConvert.DeserializeObject<Dictionary<string, object>>(JsonContent);
+        }
+
+        public T DeserializeContent<T>()
+        {
+            return JsonConvert.DeserializeObject<T>(JsonContent);
         }
     }
 }

@@ -1,22 +1,8 @@
-﻿using System.Runtime.CompilerServices;
-using System.Text;
+﻿using System;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using Newtonsoft.Json;
 
 namespace TriviaGUI
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    
     public partial class LoginWindow : Window
     {
         private Communicator communicator;
@@ -27,32 +13,38 @@ namespace TriviaGUI
             communicator = comm;
         }
 
+        // Event handler for the login button click
         private void ClickLoginBtn(object sender, RoutedEventArgs e)
         {
             string username = UsernameBox.Text;
             string password = PasswordBox.Password;
 
+            // Create the login request object
             LoginRequest loginReq = new LoginRequest
             {
                 Username = username,
                 Password = password
             };
 
+            // Serialize login request to byte array
             byte[] loginJson = JsonSerializer.SerializeLoginRequest(loginReq);
 
+            // Send the login request
             communicator.Send(loginJson);
 
-            string serverRes = communicator.Receive();
+            // Receive response from server
+            byte[] responseBytes = communicator.Receive();
 
-            LoginResponse loginRes = JsonResponseDeserializer.DeserializeLoginResponse(serverRes);
+            // Deserialize response using JsonDeserializer
+            var deserializer = new JsonDeserializer(responseBytes);
+            LoginResponse loginRes = deserializer.DeserializeContent<LoginResponse>();
 
-            if (loginRes.Status == 1) //Login Response
+            // Check login status
+            if (loginRes.Status == 1)
             {
-
-                Menu menu = new Menu();
+                Menu menu = new Menu(); // Navigate to Menu window
                 menu.Show();
                 this.Close();
-             
             }
             else
             {

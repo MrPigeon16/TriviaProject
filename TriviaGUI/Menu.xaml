@@ -24,10 +24,10 @@
          HorizontalAlignment="Center" Margin="0,15,0,0"/>
 
         <Button Grid.Row="2" Content="Join room" FontSize="40" Width="300" 
-         HorizontalAlignment="Center" Margin="0,15,0,0"/>
+         HorizontalAlignment="Center" Margin="0,15,0,0" Click="Button_Click_1"/>
 
         <Button Grid.Row="3" Content="Statistics" FontSize="40" Width="300" 
-         HorizontalAlignment="Center" Margin="0,15,0,0"/>
+         HorizontalAlignment="Center" Margin="0,15,0,0" Click="Button_Click"/>
 
         <Button Grid.Row="4" Content="Exit" FontSize="40" Width="300" 
          HorizontalAlignment="Center" Margin="0,40,0,50"/>

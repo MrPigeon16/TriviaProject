@@ -1,0 +1,35 @@
+﻿<Window x:Class="TriviaGUI.WaitingRoomWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Waiting Room" Height="400" Width="400">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Room Title -->
+        <TextBlock x:Name="RoomTitle" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   TextAlignment="Center" 
+                   Grid.Row="0"
+                   Margin="0,0,0,20" />
+
+        <!-- List of Connected Users -->
+        <ListBox x:Name="UsersListBox" 
+                 Grid.Row="1" 
+                 Margin="0,0,0,20" 
+                 Height="200"/>
+
+        <!-- Leave Room Button -->
+        <Button Content="Leave Room" 
+                Grid.Row="2" 
+                Height="40" 
+                Background="#D9534F" 
+                Foreground="White"
+                FontWeight="Bold" 
+                Click="LeaveButton_Click"/>
+    </Grid>
+</Window>

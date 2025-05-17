@@ -5,6 +5,16 @@ using System.Net.Sockets;
 using System.Text;
 using System.Windows;
 
+
+/*
+ 1 byte for the code
+
+4 bytes for the message length
+
+N bytes for the message itself, determined by the message length
+
+ */
+
 namespace TriviaGUI
 {
     public class Communicator
@@ -52,6 +62,7 @@ namespace TriviaGUI
             }
         }
 
+
         public byte[] Receive()
         {
             try
@@ -59,20 +70,40 @@ namespace TriviaGUI
                 if (clientSocket == null || !clientSocket.Connected)
                     throw new InvalidOperationException("Client is not connected.");
 
-                const int headerSize = 5;
-                byte[] header = ReadExact(stream, headerSize);
+                // Read the message code (1 byte)
+                byte[] messageCode = new byte[1];
+                int bytesRead = stream.Read(messageCode, 0, 1);
+                if (bytesRead != 1)
+                    throw new IOException("Failed to read the message code.");
 
-                byte messageCode = header[0];
-                byte[] lengthBytes = header.Skip(1).Take(4).ToArray();
-                if (BitConverter.IsLittleEndian)
-                    Array.Reverse(lengthBytes);
+                // Read the message length (4 bytes)
+                byte[] messageLengthBuffer = new byte[4];
+                bytesRead = stream.Read(messageLengthBuffer, 0, 4);
+                if (bytesRead != 4)
+                    throw new IOException("Failed to read the message length.");
 
-                int contentLength = BitConverter.ToInt32(lengthBytes, 0);
-                byte[] content = ReadExact(stream, contentLength);
+                string str  = Encoding.UTF8.GetString(messageLengthBuffer);
+                int messageLength = int.Parse(str);
 
-                byte[] fullMessage = new byte[headerSize + contentLength];
-                Buffer.BlockCopy(header, 0, fullMessage, 0, headerSize);
-                Buffer.BlockCopy(content, 0, fullMessage, headerSize, contentLength);
+
+                // Read the message content
+                byte[] messageBuffer = new byte[messageLength];
+                int totalRead = 0;
+
+                while (totalRead < messageLength)
+                {
+                    int read = stream.Read(messageBuffer, totalRead, messageLength - totalRead);
+                    if (read <= 0)
+                        throw new IOException("Connection closed unexpectedly.");
+
+                    totalRead += read;
+                }
+
+                // Combine all code + length + message
+                byte[] fullMessage = new byte[1 + 4 + messageLength];
+                messageCode.CopyTo(fullMessage, 0);
+                messageLengthBuffer.CopyTo(fullMessage, 1);
+                messageBuffer.CopyTo(fullMessage, 5);
 
                 return fullMessage;
             }
@@ -83,20 +114,7 @@ namespace TriviaGUI
             }
         }
 
-        private byte[] ReadExact(Stream stream, int count)
-        {
-            byte[] buffer = new byte[count];
-            int offset = 0;
 
-            while (offset < count)
-            {
-                int read = stream.Read(buffer, offset, count - offset);
-                if (read == 0)
-                    throw new EndOfStreamException("Stream closed before expected number of bytes were read.");
-                offset += read;
-            }
 
-            return buffer;
-        }
     }
 }

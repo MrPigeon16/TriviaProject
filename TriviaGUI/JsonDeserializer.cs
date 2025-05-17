@@ -28,10 +28,9 @@ namespace TriviaGUI
 
             byte[] lengthBytes = new byte[4];
             Array.Copy(data, 1, lengthBytes, 0, 4);
-            if (BitConverter.IsLittleEndian)
-                Array.Reverse(lengthBytes);
 
-            int contentLength = BitConverter.ToInt32(lengthBytes, 0);
+            string str = Encoding.UTF8.GetString(lengthBytes);
+            int contentLength = int.Parse(str);
 
             if (data.Length < 5 + contentLength)
                 throw new ArgumentException("Content length mismatch.");

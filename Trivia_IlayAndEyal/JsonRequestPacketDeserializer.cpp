@@ -1,18 +1,21 @@
 #include "JsonRequestPacketDeserializer.h"
 
-loginRequest JsonRequestPacketDeserializer::deserializerLoginRequest(const vector<unsigned char> buffer)
+loginRequest JsonRequestPacketDeserializer::deserializerLoginRequest(const vector<unsigned char>& buffer)
 {
+
 	json j;
 	loginRequest logReq;
 	string vectorData(buffer.begin(), buffer.end()); // geting all the data from the vector to a string
 	json parseding = json::parse(vectorData); //create the json format to create the struct
 
 	//generate the struct
-	logReq.username = parseding["username"];
-	logReq.password = parseding["password"];
+	logReq.username = parseding["Username"];
+	logReq.password = parseding["Password"];
 
 	return logReq;
+
 }
+
 
 signUpRequest JsonRequestPacketDeserializer::deserializerSignupRequest(const vector<unsigned char> buffer)
 {
@@ -22,9 +25,9 @@ signUpRequest JsonRequestPacketDeserializer::deserializerSignupRequest(const vec
 	json parseding = json::parse(vectorData); //create the json format to create the struct
 
 	//generate the struct
-	signReq.username = parseding["username"];
-	signReq.password = parseding["password"];
-	signReq.mail = parseding["mail"];
+	signReq.username = parseding["Username"];
+	signReq.password = parseding["Password"];
+	signReq.mail = parseding["Mail"];
 
 	return signReq;
 	

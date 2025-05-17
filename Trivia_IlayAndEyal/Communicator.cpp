@@ -117,12 +117,11 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		}
 
 		closesocket(clientSocket);
-		//delete logReqHandler;
 	}
 	catch (const std::exception& e)
 	{
 		closesocket(clientSocket);
-		cout << "ERROR: " << e.what() << endl;
+		cout << "ERROR, handleNewClient: " << e.what() << endl;
 	}
 }
 

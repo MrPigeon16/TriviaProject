@@ -5,9 +5,6 @@ using System.Windows.Controls;
 
 namespace TriviaGUI
 {
-    /// <summary>
-    /// Interaction logic for Signup.xaml
-    /// </summary>
     public partial class SignupWindow : Window
     {
         private Communicator communicator;
@@ -35,6 +32,20 @@ namespace TriviaGUI
 
             communicator.Send(signupJson);
             byte[] serverRes = communicator.Receive();
+
+            var deserializer = new JsonDeserializer(serverRes);
+            SignupResponse signupRes = deserializer.DeserializeContent<SignupResponse>();
+            if (signupRes.Status == 1)
+            {
+                MessageBox.Show("Signup successful!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                Menu menu = new Menu();
+                menu.Show();
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Signup failed. Please try again.", "Signup Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
             
         }
     }

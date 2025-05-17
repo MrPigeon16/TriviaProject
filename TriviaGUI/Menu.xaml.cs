@@ -1,37 +1,61 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
 namespace TriviaGUI
 {
-    /// <summary>
-    /// Interaction logic for Menu.xaml
-    /// </summary>
     public partial class Menu : Window
     {
-        public Menu()
+        private Communicator communicator;
+        private StartScreen startScreen;
+        private string username;
+
+        public Menu(Communicator comm, StartScreen screen, string username)
         {
             InitializeComponent();
+            this.communicator = comm;
+            this.startScreen = screen;
+            this.username = username;
+            UsernameDisplay.Text = $"Welcome, {username}";
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void ClickCreateRoomBtn(object sender, RoutedEventArgs e)
         {
-
+            // Navigate to CreateRoom window
+            CreateRoom createRoom = new CreateRoom(communicator, this, username);
+            createRoom.Show();
+            this.Hide();
         }
 
-        private void Button_Click_1(object sender, RoutedEventArgs e)
+        private void ClickJoinRoomBtn(object sender, RoutedEventArgs e)
         {
+            
+            WaitingRoomWindow waitingRoom = new WaitingRoomWindow(communicator, this /*later add the rooms that are avavilable*/);
+            waitingRoom.Show();
+            this.Hide();
+        }
 
+        private void ClickMyStatusBtn(object sender, RoutedEventArgs e)
+        {
+            myStatusWindow myStatusWindow = new myStatusWindow(communicator, this);
+            myStatusWindow.Show();
+            this.Hide();
+        }
+
+        private void ClickBestScoresBtn(object sender, RoutedEventArgs e)
+        {
+            bestScores bestScoresWindow = new bestScores(communicator ,this);
+            bestScoresWindow.Show();
+            this.Hide();
+        }
+
+        private void ClickSignOutBtn(object sender, RoutedEventArgs e)
+        {
+            startScreen.Show();
+            this.Close();
+        }
+
+        private void ClickExitBtn(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
         }
     }
 }

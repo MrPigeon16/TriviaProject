@@ -5,29 +5,39 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TriviaGUI"
         mc:Ignorable="d"
-        Title="StartScreen" Height="450" Width="800">
+        Title="Terrific Trivia" Height="500" Width="900" Background="#1E1E2D">
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="2*" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Welcome to Terrific trivia" 
-               FontSize="60" FontWeight="Bold" 
-               HorizontalAlignment="Center" 
-               Width="auto" Margin="0,44,0,173" Grid.RowSpan="4"/>
+        <StackPanel Grid.Row="0" VerticalAlignment="Center">
+            <TextBlock Text="Terrific Trivia" 
+                       FontSize="64" 
+                       FontWeight="Bold" 
+                       Foreground="#FFD700" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,0,0,10"/>
+            <TextBlock Text="Presented by Eyal and Ilay" 
+                       FontSize="24" 
+                       Foreground="#A9A9A9"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
 
-        <TextBlock Text="Presented by Eyal and Ilay" 
-               FontSize="40" 
-               HorizontalAlignment="Left" 
-               Width="auto" Margin="154,126,0,0"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button x:Name="LoginBtn" Content="Login" FontSize="32" Width="250" 
+                    Height="80" Margin="0,0,15,0" Click="ClickLoginBtn"
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"/>
+            <Button x:Name="SignupBtn" Content="Signup" FontSize="32" Width="250" 
+                    Height="80" Margin="15,0,0,0" Click="ClickSignupBtn"
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"/>
+        </StackPanel>
 
-        <Button x:Name = "LoginBtn" Grid.Row="3" Content="Login" FontSize="40" Width="250" 
-            HorizontalAlignment="Left" Margin="100,70,0,70" Click="ClickLoginBtn"/>
-
-        <Button x:Name = "SignupBtn" Grid.Row="3" Content="Signup" FontSize="40" Width="250" 
-            HorizontalAlignment="Left" Margin="450,70,0,70" Click="ClickSignupBtn"/>
+        <Button x:Name="ExitBtn" Grid.Row="2" Content="Exit" FontSize="32" Width="250" 
+                Height="60" Margin="0,20,0,20" Click="ClickExitBtn"
+                Background="#D9534F" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                HorizontalAlignment="Center" />
     </Grid>
 </Window>

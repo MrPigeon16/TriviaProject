@@ -1,18 +1,17 @@
-﻿using System;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
+﻿using System.Windows;
 
 namespace TriviaGUI
 {
     public partial class SignupWindow : Window
     {
         private Communicator communicator;
+        private StartScreen startScreen;
 
-        public SignupWindow(Communicator comm)
+        public SignupWindow(Communicator comm, StartScreen startScreen)
         {
             InitializeComponent();
-            communicator = comm;
+            this.communicator = comm;
+            this.startScreen = startScreen;
         }
 
         private void ClickSignupBtn(object sender, RoutedEventArgs e)
@@ -35,10 +34,11 @@ namespace TriviaGUI
 
             var deserializer = new JsonDeserializer(serverRes);
             SignupResponse signupRes = deserializer.DeserializeContent<SignupResponse>();
+
             if (signupRes.Status == 1)
             {
                 MessageBox.Show("Signup successful!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                Menu menu = new Menu();
+                Menu menu = new Menu(communicator, startScreen,username);
                 menu.Show();
                 this.Close();
             }
@@ -46,7 +46,13 @@ namespace TriviaGUI
             {
                 MessageBox.Show("Signup failed. Please try again.", "Signup Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-            
+        }
+
+        // Back button logic
+        private void ClickBackBtn(object sender, RoutedEventArgs e)
+        {
+            startScreen.Show(); // Show the original StartScreen instance
+            this.Close();       // Close SignupWindow
         }
     }
 }

@@ -61,9 +61,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="bestScores.xaml.cs">
+      <DependentUpon>bestScores.xaml</DependentUpon>
+    </Compile>
     <Compile Include="JsonDeserializer.cs" />
     <Compile Include="jsonRoomWindow.xaml.cs">
       <DependentUpon>jsonRoomWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="myStatusWindow.xaml.cs">
+      <DependentUpon>myStatusWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="requestCodes.cs" />
     <Compile Include="respondsCodes.cs" />
@@ -77,6 +83,10 @@
     <Compile Include="WaitingRoomWindow.xaml.cs">
       <DependentUpon>WaitingRoomWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="bestScores.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="CreateRoom.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -104,6 +114,10 @@
     <Page Include="Menu.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="myStatusWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Signup.xaml">
       <Generator>MSBuild:Compile</Generator>

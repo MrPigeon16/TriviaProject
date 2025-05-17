@@ -5,10 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TriviaGUI"
         mc:Ignorable="d"
-        Title="SignupWindow" Height="450" Width="800">
+        Title="SignupWindow" Height="500" Width="800" Background="#1E1E2D">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="135" />
+            <RowDefinition Height="100" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -16,26 +17,34 @@
         </Grid.RowDefinitions>
 
         <TextBlock Text="Signup" 
-                   FontSize="90" FontWeight="Bold" 
+                   FontSize="50" FontWeight="Bold" 
                    HorizontalAlignment="Center" 
-                   Width="auto"/>
+                   Foreground="#FFD700"
+                   Margin="0,10,0,20"/>
 
         <StackPanel Grid.Row="1" Margin="20,0" Orientation="Vertical">
-            <TextBlock Text="Username:" FontSize="25"/>
-            <TextBox Name="UsernameBox" FontSize="15"/>
+            <TextBlock Text="Username:" FontSize="25" Foreground="White"/>
+            <TextBox Name="UsernameBox" FontSize="18" Background="#3A3A5A" Foreground="White"/>
         </StackPanel>
 
         <StackPanel Grid.Row="2" Margin="20,10,20,0" Orientation="Vertical">
-            <TextBlock Text="Password:" FontSize="25"/>
-            <PasswordBox Name="PasswordBox" FontSize="15"/>
+            <TextBlock Text="Password:" FontSize="25" Foreground="White"/>
+            <PasswordBox Name="PasswordBox" FontSize="18" Background="#3A3A5A" Foreground="White"/>
         </StackPanel>
 
         <StackPanel Grid.Row="3" Margin="20,10,20,0" Orientation="Vertical">
-            <TextBlock Text="Email:" FontSize="25"/>
-            <TextBox Name="EmailBox" FontSize="15"/>
+            <TextBlock Text="Email:" FontSize="25" Foreground="White"/>
+            <TextBox Name="EmailBox" FontSize="18" Background="#3A3A5A" Foreground="White"/>
         </StackPanel>
 
-        <Button x:Name="SignupBtn" Grid.Row="4" Content="Signup" FontSize="35" Width="270" 
-                HorizontalAlignment="Center" Margin="0,20,0,20" Click="ClickSignupBtn"/>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button x:Name="SignupBtn" Content="Signup" FontSize="30" Width="250" 
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                    Click="ClickSignupBtn" Margin="0,0,20,0"/>
+
+            <Button x:Name="BackBtn" Content="Back" FontSize="30" Width="250" 
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                    Click="ClickBackBtn"/>
+        </StackPanel>
     </Grid>
 </Window>

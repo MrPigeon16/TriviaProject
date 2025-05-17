@@ -5,31 +5,62 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TriviaGUI"
         mc:Ignorable="d"
-        Title="Menu" Height="520" Width="420">
+        Title="Menu" Height="600" Width="1100" Background="#1E1E2D">
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="100" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
 
+        <!-- Title -->
         <TextBlock Text="Menu" 
-            FontSize="100" FontWeight="Bold" 
-            HorizontalAlignment="Center" 
-            Width="auto"/>
+                   FontSize="50" FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Foreground="#FFD700"
+                   Margin="0,10,0,20"/>
 
-        <Button Grid.Row="1" Content="Create room" FontSize="40" Width="300" 
-         HorizontalAlignment="Center" Margin="0,15,0,0"/>
+        <!-- Username Displayed in Top-Left Corner -->
+        <TextBlock x:Name="UsernameDisplay" 
+                   FontSize="30" FontWeight="Bold" 
+                   HorizontalAlignment="Left" 
+                   VerticalAlignment="Top"
+                   Foreground="#FFD700"
+                   Margin="20,15,0,0"/>
 
-        <Button Grid.Row="2" Content="Join room" FontSize="40" Width="300" 
-         HorizontalAlignment="Center" Margin="0,15,0,0" Click="Button_Click_1"/>
+        <!-- Create Room -->
+        <Button Grid.Row="1" Content="Create Room" FontSize="30" Width="350" 
+                Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                HorizontalAlignment="Center" Margin="0,10,0,0" Click="ClickCreateRoomBtn"/>
 
-        <Button Grid.Row="3" Content="Statistics" FontSize="40" Width="300" 
-         HorizontalAlignment="Center" Margin="0,15,0,0" Click="Button_Click"/>
+        <!-- Join Room -->
+        <Button Grid.Row="2" Content="Join Room" FontSize="30" Width="350" 
+                Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                HorizontalAlignment="Center" Margin="0,10,0,0" Click="ClickJoinRoomBtn"/>
 
-        <Button Grid.Row="4" Content="Exit" FontSize="40" Width="300" 
-         HorizontalAlignment="Center" Margin="0,40,0,50"/>
+        <!-- My Status -->
+        <Button Grid.Row="3" Content="My Status" FontSize="30" Width="350" 
+                Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                HorizontalAlignment="Center" Margin="0,10,0,0" Click="ClickMyStatusBtn"/>
+
+        <!-- Best Scores -->
+        <Button Grid.Row="4" Content="Best Scores" FontSize="30" Width="350" 
+                Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                HorizontalAlignment="Center" Margin="0,10,0,0" Click="ClickBestScoresBtn"/>
+
+        <!-- Sign Out -->
+        <Button Grid.Row="5" Content="Sign Out" FontSize="30" Width="350" 
+                Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                HorizontalAlignment="Center" Margin="0,10,0,0" Click="ClickSignOutBtn"/>
+
+        <!-- Exit -->
+        <Button Grid.Row="6" Content="Exit" FontSize="30" Width="350" 
+                Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                HorizontalAlignment="Center" Margin="0,20,0,20" Click="ClickExitBtn"/>
     </Grid>
 </Window>

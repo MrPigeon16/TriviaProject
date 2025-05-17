@@ -1,28 +1,27 @@
-﻿using System.Collections.Generic;
-using System.Windows;
+﻿using System.Windows;
 
 namespace TriviaGUI
 {
     public partial class WaitingRoomWindow : Window
     {
-        private string _roomName;
-        private List<string> _connectedUsers;
+        private Communicator communicator;
+        private Menu menu;
 
-        public WaitingRoomWindow(string roomName, List<string> connectedUsers)
+        public WaitingRoomWindow(Communicator comm, Menu previousMenu)
         {
             InitializeComponent();
-            _roomName = roomName;
-            _connectedUsers = connectedUsers;
-
-            // Set the room title and populate the user list
-            RoomTitle.Text = $"Waiting Room: {_roomName}";
-            UsersListBox.ItemsSource = _connectedUsers;
+            this.communicator = comm;
+            this.menu = previousMenu;
         }
 
-        // Logic to handle leaving the room
         private void LeaveButton_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show("You have left the room.");
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            menu.Show();
             this.Close();
         }
     }

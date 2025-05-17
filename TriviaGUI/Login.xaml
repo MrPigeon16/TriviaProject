@@ -5,32 +5,44 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TriviaGUI"
         mc:Ignorable="d"
-        Title="LoginWindow" Height="450" Width="800">
+        Title="LoginWindow" Height="500" Width="800" Background="#1E1E2D">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
+            <RowDefinition Height="100" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
+        <!-- Title -->
         <TextBlock Text="Login" 
-                   FontSize="100" FontWeight="Bold" 
+                   FontSize="50" FontWeight="Bold" 
                    HorizontalAlignment="Center" 
-                   Width="auto"/>
+                   Foreground="#FFD700"
+                   Margin="0,10,0,20"/>
 
+        <!-- Username -->
         <StackPanel Grid.Row="1" Margin="20,0" Orientation="Vertical">
-            <TextBlock Text="Username:" FontSize="30"/>
-            <TextBox Name="UsernameBox" FontSize="20"/>
+            <TextBlock Text="Username:" FontSize="25" Foreground="White"/>
+            <TextBox Name="UsernameBox" FontSize="18" Background="#3A3A5A" Foreground="White"/>
         </StackPanel>
 
+        <!-- Password -->
         <StackPanel Grid.Row="2" Margin="20,10,20,0" Orientation="Vertical">
-            <TextBlock Text="Password:" FontSize="30"/>
-            <PasswordBox Name="PasswordBox" FontSize="20"/>
+            <TextBlock Text="Password:" FontSize="25" Foreground="White"/>
+            <PasswordBox Name="PasswordBox" FontSize="18" Background="#3A3A5A" Foreground="White"/>
         </StackPanel>
 
-        <Button x:Name="LoginBtn" Grid.Row="3" Content="Login" FontSize="40" Width="300" 
-                HorizontalAlignment="Center" Margin="0,30,0,40" Click="ClickLoginBtn"/>
-    </Grid>
+        <!-- Buttons -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button x:Name="LoginBtn" Content="Login" FontSize="30" Width="250" 
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                    Click="ClickLoginBtn" Margin="0,0,20,0"/>
 
+            <Button x:Name="BackBtn" Content="Back" FontSize="30" Width="250" 
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                    Click="ClickBackBtn"/>
+        </StackPanel>
+    </Grid>
 </Window>

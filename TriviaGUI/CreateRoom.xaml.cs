@@ -1,27 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
 namespace TriviaGUI
 {
-    /// <summary>
-    /// Interaction logic for CreateRoom.xaml
-    /// </summary>
     public partial class CreateRoom : Window
     {
-        public CreateRoom()
+        private Communicator communicator;
+        private Menu menu;
+        private string username;
+
+        public CreateRoom(Communicator comm, Menu menuWindow, string user)
         {
             InitializeComponent();
+            this.communicator = comm;
+            this.menu = menuWindow;
+            this.username = user;
+        }
+
+        private void ClickCreateBtn(object sender, RoutedEventArgs e)
+        {
+            // Logic for creating a room (to be added)
+            MessageBox.Show("Room Created!");
+        }
+
+        private void ClickBackBtn(object sender, RoutedEventArgs e)
+        {
+            menu.Show();
+            this.Close();
         }
     }
 }

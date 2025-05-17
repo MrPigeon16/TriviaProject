@@ -1,48 +1,42 @@
-﻿using System;
-using System.Windows;
+﻿using System.Windows;
 
 namespace TriviaGUI
 {
     public partial class LoginWindow : Window
     {
         private Communicator communicator;
+        private StartScreen startScreen;
 
-        public LoginWindow(Communicator comm)
+        // Accept the existing Communicator and StartScreen
+        public LoginWindow(Communicator comm, StartScreen startScreen)
         {
             InitializeComponent();
-            communicator = comm;
+            this.communicator = comm;
+            this.startScreen = startScreen;
         }
 
-        // Event handler for the login button click
         private void ClickLoginBtn(object sender, RoutedEventArgs e)
         {
             string username = UsernameBox.Text;
             string password = PasswordBox.Password;
 
-            // Create the login request object
             LoginRequest loginReq = new LoginRequest
             {
                 Username = username,
                 Password = password
             };
 
-            // Serialize login request to byte array
             byte[] loginJson = JsonSerializer.SerializeLoginRequest(loginReq);
-
-            // Send the login request
             communicator.Send(loginJson);
 
-            // Receive response from server
             byte[] responseBytes = communicator.Receive();
-
-            // Deserialize response using JsonDeserializer
             var deserializer = new JsonDeserializer(responseBytes);
             LoginResponse loginRes = deserializer.DeserializeContent<LoginResponse>();
 
-            // Check login status
             if (loginRes.Status == 1)
             {
-                Menu menu = new Menu(); // Navigate to Menu window
+                MessageBox.Show("Login successful!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                Menu menu = new Menu(communicator, startScreen,username);
                 menu.Show();
                 this.Close();
             }
@@ -50,6 +44,13 @@ namespace TriviaGUI
             {
                 MessageBox.Show("Login failed. Please check your username or password.", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        // Back button logic
+        private void ClickBackBtn(object sender, RoutedEventArgs e)
+        {
+            startScreen.Show(); // Show the original StartScreen
+            this.Close();       // Close LoginWindow
         }
     }
 }

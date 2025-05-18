@@ -1,6 +1,6 @@
 #include "RequestHandlerFactory.h"
 
-RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_database(database), m_loginManager(database)
+RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_database(database), m_loginManager(database), m_statisticsManager(database)
 {
 }
 
@@ -15,7 +15,35 @@ LoginRequestHandler* RequestHandlerFactory::creatLoginRequestHandler()
 	return newHandler;
 }
 
+MenuRequestHandler* RequestHandlerFactory::creatMenuRequestHandler(LoggedUser user)
+{
+	MenuRequestHandler* newHandler = new MenuRequestHandler(*this, user);
+	return newHandler;
+}
+
+RoomAdminRequestHandler* RequestHandlerFactory::createRoomAdminRequestHandler(LoggedUser user, Room room)
+{
+	RoomAdminRequestHandler* newHandler = new RoomAdminRequestHandler(*this, m_roomManager, user, room);
+	return newHandler;
+}
+
+RoomMemberRequestHandler* RequestHandlerFactory::createRoomMemberRequestHandler(LoggedUser user, Room room)
+{
+	RoomMemberRequestHandler* newHandler = new RoomMemberRequestHandler(*this, m_roomManager, user, room);
+	return newHandler;
+}
+
 LoginManager& RequestHandlerFactory::getLoginManager()
 {
 	return m_loginManager;
+}
+
+RoomManager& RequestHandlerFactory::getRoomManager()
+{
+	return m_roomManager;
+}
+
+StatisticsManager& RequestHandlerFactory::getStatisticsManager()
+{
+	return  m_statisticsManager;
 }

@@ -27,47 +27,47 @@ namespace TriviaGUI
         // Serialize specific requests
         public static byte[] SerializeLoginRequest(LoginRequest login)
         {
-            return SerializeMessage((byte)Codes.LOGIN_RESPONSE_CODE, login);
+            return SerializeMessage((byte)requestCodes.reqCodes.LOGIN_REQUEST_CODE, login);
         }
 
         public static byte[] SerializeSignupRequest(SignupRequest signup)
         {
-            return SerializeMessage((byte)Codes.SIGNUP_RESPONSE_CODE, signup);
+            return SerializeMessage((byte)requestCodes.reqCodes.SIGN_UP_REQUEST_CODE, signup);
         }
 
         public static byte[] SerializeCreateRoomRequest(CreateRoomRequest createRoom)
         {
-            return SerializeMessage((byte)Codes.CREATE_ROOM_RESPONSE, createRoom);
+            return SerializeMessage((byte)requestCodes.reqCodes.CREATE_ROOM_REQUEST_CODE, createRoom);
         }
 
         public static byte[] SerializeJoinRoomRequest(JoinRoomRequest joinRoom)
         {
-            return SerializeMessage((byte)Codes.JOIN_ROOM_RESPONSE, joinRoom);
+            return SerializeMessage((byte)requestCodes.reqCodes.JOIN_ROOM_REQUEST_CODE, joinRoom);
         }
 
-        public static byte[] SerializeGetRoomsResponse(GetRoomsResponse getRooms)
+        public static byte[] SerializeGetRoomsResponse(CreateRoomRequest roomReq)
         {
-            return SerializeMessage((byte)Codes.GET_ROOMS_RESPONSE, getRooms);
+            return SerializeMessage((byte)requestCodes.reqCodes.GET_ROOMS_REQUEST_CODE, roomReq);
         }
 
-        public static byte[] SerializeGetPlayersInRoomResponse(GetPlayersInRoomResponse playersInRoom)
+        public static byte[] SerializeGetPlayersInRoomResponse(GetPlayersInRoomRequest playersInRoom)
         {
-            return SerializeMessage((byte)Codes.GET_PLAYERS_RESPONSE, playersInRoom);
+            return SerializeMessage((byte)requestCodes.reqCodes.GET_USERS_IN_ROOM_REQUEST_CODE, playersInRoom);
         }
 
-        public static byte[] SerializeGetHighScoreResponse(GetHighScoreResponse highScore)
-        {
-            return SerializeMessage((byte)Codes.GET_HIGHSCORE_RESPONSE, highScore);
-        }
+        //public static byte[] SerializeGetHighScoreResponse(GetHighScoreResponse highScore)
+        //{
+        //    return SerializeMessage((byte)Codes.GET_HIGHSCORE_RESPONSE, highScore);
+        //}
 
-        public static byte[] SerializeGetPersonalStatsResponse(GetPersonalStatsResponse personalStats)
-        {
-            return SerializeMessage((byte)Codes.GET_PERSONAL_STATS_RESPONSE, personalStats);
-        }
+        //public static byte[] SerializeGetPersonalStatsResponse(GetPersonalStatsResponse personalStats)
+        //{
+        //    return SerializeMessage((byte)Codes.GET_PERSONAL_STATS_RESPONSE, personalStats);
+        //}
 
-        public static byte[] SerializeErrorResponse(ErrorResponse error)
-        {
-            return SerializeMessage((byte)Codes.ERROR_RESPONSE_CODE, error);
-        }
+        //public static byte[] SerializeErrorResponse(ErrorResponse error)
+        //{
+        //    return SerializeMessage((byte)Codes.ERROR_RESPONSE_CODE, error);
+        //}
     }
 }

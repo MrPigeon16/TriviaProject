@@ -14,8 +14,9 @@
 #include <thread>
 #include <chrono>
 #include <string>
-#pragma comment(lib, "ws2_32.lib")
 
+#pragma comment(lib, "ws2_32.lib")
+#define SERVER_PORT 1234
 
 
 
@@ -28,7 +29,7 @@ public:
 	void startHandleRequests();
 	void handleNewClient(SOCKET clientSocket);
 	//i dont lnow what this is for :)
-	void bindAndListen();
+	void bindAndListen(int port);
 
 private:
 	std::map<SOCKET, IRequestHandler*> m_clients;

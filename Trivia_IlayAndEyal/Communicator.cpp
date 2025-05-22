@@ -35,31 +35,7 @@ Communicator::~Communicator()
 void Communicator::startHandleRequests()
 {
 	
-
-	struct sockaddr_in sa = { 0 };
-
-	sa.sin_port = htons(m_port); // port that server will listen for
-	sa.sin_family = AF_INET;   // must be AF_INET
-	sa.sin_addr.s_addr = INADDR_ANY;    // when there are few ip's for the machine. We will use always "INADDR_ANY"
-
-	try
-	{
-		// Connects between the socket and the configuration (port and etc..)
-		if (::bind(m_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR)
-			throw std::exception(__FUNCTION__ " - bind");
-
-		// Start listening for incoming requests of clients
-		if (listen(m_serverSocket, SOMAXCONN) == SOCKET_ERROR)
-			throw std::exception(__FUNCTION__ " - listen");
-		std::cout << "Listening on port " << m_port << std::endl;
-		
-	}
-	catch (const std::exception& e)
-	{
-		cout << e.what() << endl;
-	}
-
-
+	bindAndListen(SERVER_PORT);
 
 	while (true)
 	{
@@ -124,6 +100,26 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		cout << "ERROR, handleNewClient: " << e.what() << endl;
 	}
 }
+
+
+void Communicator::bindAndListen(int port)
+{
+
+	struct sockaddr_in sa = { 0 };
+	sa.sin_port = htons(SERVER_PORT);
+	sa.sin_family = AF_INET;
+	sa.sin_addr.s_addr = 0;
+
+	if (::bind(m_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR)
+		throw exception(__FUNCTION__ " - bind");
+	cout << "[INFO] Binded on port: " << SERVER_PORT << endl;
+
+	if (::listen(m_serverSocket, SOMAXCONN) == SOCKET_ERROR)
+		throw exception(__FUNCTION__ " - listen");
+	cout << "[INFO] Listening..." << endl;
+}
+
+
 
 std::string Communicator::getMsgContect(SOCKET socket, const int messageLen)
 {

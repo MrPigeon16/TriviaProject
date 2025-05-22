@@ -16,13 +16,9 @@ namespace TriviaGUI
 
         private void LeaveButton_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("You have left the room.");
-        }
-
-        private void BackButton_Click(object sender, RoutedEventArgs e)
-        {
             menu.Show();
             this.Close();
         }
+
     }
 }

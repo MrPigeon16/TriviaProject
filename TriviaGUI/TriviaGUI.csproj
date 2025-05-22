@@ -64,6 +64,9 @@
     <Compile Include="bestScores.xaml.cs">
       <DependentUpon>bestScores.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CreatorWaitingRoomWindow.xaml.cs">
+      <DependentUpon>CreatorWaitingRoomWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="JsonDeserializer.cs" />
     <Compile Include="jsonRoomWindow.xaml.cs">
       <DependentUpon>jsonRoomWindow.xaml</DependentUpon>
@@ -90,6 +93,10 @@
     <Page Include="CreateRoom.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CreatorWaitingRoomWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="jsonRoomWindow.xaml">
       <SubType>Designer</SubType>

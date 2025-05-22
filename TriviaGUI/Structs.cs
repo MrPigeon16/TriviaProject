@@ -3,30 +3,30 @@ using System.Collections.Generic;
 
 namespace TriviaGUI
 {
-    public enum Codes
-    {
-        FAIL_RESPONDS,
-        SUCCESS_RESPONSE,
-        LOGIN_RESPONSE_CODE = 100,
-        SIGNUP_RESPONSE_CODE,
-        ERROR_RESPONSE_CODE,
-        LOGOUT_RESPONSE,
-        GET_ROOMS_RESPONSE,
-        GET_PLAYERS_RESPONSE,
-        GET_HIGHSCORE_RESPONSE,
-        GET_PERSONAL_STATS_RESPONSE,
-        JOIN_ROOM_RESPONSE,
-        CREATE_ROOM_RESPONSE,
-        CLOSE_ROOM_RESPONSE,
-        START_GAME_RESPONSE,
-        GET_ROOM_RESPONSE,
-        LEAVE_ROOM_RESPONSE,
-        LEAVE_GAME_RESPONSE,
-        GET_QUESTION_RESPONSE,
-        SUBMIT_ANSWER_RESPONSE,
-        GET_GAME_RESULT_RESPONSE,
-        ADD_QUESTION_RESPONSE
-    }
+    //public enum Codes
+    //{
+    //    FAIL_RESPONDS,
+    //    SUCCESS_RESPONSE,
+    //    LOGIN_RESPONSE_CODE = 100,
+    //    SIGNUP_RESPONSE_CODE,
+    //    ERROR_RESPONSE_CODE,
+    //    LOGOUT_RESPONSE,
+    //    GET_ROOMS_RESPONSE,
+    //    GET_PLAYERS_RESPONSE,
+    //    GET_HIGHSCORE_RESPONSE,
+    //    GET_PERSONAL_STATS_RESPONSE,
+    //    JOIN_ROOM_RESPONSE,
+    //    CREATE_ROOM_RESPONSE,
+    //    CLOSE_ROOM_RESPONSE,
+    //    START_GAME_RESPONSE,
+    //    GET_ROOM_RESPONSE,
+    //    LEAVE_ROOM_RESPONSE,
+    //    LEAVE_GAME_RESPONSE,
+    //    GET_QUESTION_RESPONSE,
+    //    SUBMIT_ANSWER_RESPONSE,
+    //    GET_GAME_RESULT_RESPONSE,
+    //    ADD_QUESTION_RESPONSE
+    //}
 
     public class Message
     {
@@ -56,26 +56,26 @@ namespace TriviaGUI
 
     public class JoinRoomRequest
     {
-        public uint RoomId { get; set; }
+        public int RoomId { get; set; }
     }
 
     public class CreateRoomRequest
     {
         public string RoomName { get; set; }
-        public uint MaxUsers { get; set; }
-        public uint QuestionCount { get; set; }
-        public uint AnswerTimeOut { get; set; }
+        public int MaxUsers { get; set; }
+        public int QuestionCount { get; set; }
+        public int AnswerTimeOut { get; set; }
     }
 
     // Response Models
     public class LoginResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
     }
 
     public class SignupResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
     }
 
     public class ErrorResponse
@@ -85,17 +85,17 @@ namespace TriviaGUI
 
     public class LogoutResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
     }
 
     public class RoomData
     {
-        public uint Id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
-        public uint MaxPlayers { get; set; }
-        public uint NumOfQustionInGame { get; set; }
-        public uint TimePerQustion { get; set; }
-        public uint Status { get; set; }
+        public int MaxPlayers { get; set; }
+        public int NumOfQustionInGame { get; set; }
+        public int TimePerQustion { get; set; }
+        public int Status { get; set; }
     }
 
     public class GetRoomsResponse

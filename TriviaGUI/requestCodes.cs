@@ -11,25 +11,25 @@ namespace TriviaGUI
 
         public enum reqCodes
         {
-            LOGIN = 100, 
-            SIGN_UP,
-            CREATE_ROOM,
-            GET_ROOMS,
-            GET_USERS_IN_ROOM,
-            JOIN_ROOM,
-            GET_PERSONAL_STATISTICS,
-            GET_HIGH_SCORE_STATISTICS,
-            LOGOUT,
-            CLOSE_ROOM,
-            START_GAME,
-            GET_ROOM_STATE,
-            LEAVE_ROOM,
-            LEAVE_GAME,
-            GET_QUESTION,
-            SUBMIT_ANSWER,
-            GET_GAME_RESULT,
-            ADD_QUESTION,
-            EXIT_CLIENT
+            LOGIN_REQUEST_CODE = 100,
+            SIGN_UP_REQUEST_CODE,
+            CREATE_ROOM_REQUEST_CODE,
+            GET_ROOMS_REQUEST_CODE,
+            GET_USERS_IN_ROOM_REQUEST_CODE,
+            JOIN_ROOM_REQUEST_CODE,
+            GET_PERSONAL_STATISTICS_REQUEST_CODE,
+            GET_HIGH_SCORE_STATISTICS_REQUEST_CODE,
+            LOGOUT_REQUEST_CODE,
+            CLOSE_ROOM_REQUEST_CODE,
+            START_GAME_REQUEST_CODE,
+            GET_ROOM_STATE_REQUEST_CODE,
+            LEAVE_ROOM_REQUEST_CODE,
+            LEAVE_GAME_REQUEST_CODE,
+            GET_QUESTION_REQUEST_CODE,
+            SUBMIT_ANSWER_REQUEST_CODE,
+            GET_GAME_RESULT_REQUEST_CODE,
+            ADD_QUESTION_REQUEST_CODE,
+            EXIT_CLIENT_REQUEST_CODE
         }
     }
 }

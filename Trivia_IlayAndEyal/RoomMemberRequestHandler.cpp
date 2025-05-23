@@ -1,6 +1,6 @@
 #include "RoomMemberRequestHandler.h"
 
-RoomMemberRequestHandler::RoomMemberRequestHandler(RequestHandlerFactory& requestHandlerFactory, RoomManager& roomManager, LoggedUser user, Room room)
+RoomMemberRequestHandler::RoomMemberRequestHandler(RequestHandlerFactory& requestHandlerFactory, RoomManager& roomManager, LoggedUser user, Room& room)
 	: m_handlerFactory(requestHandlerFactory), m_roomManager(roomManager), m_user(user), m_room(room)
 {
 }

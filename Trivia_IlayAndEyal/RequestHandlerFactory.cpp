@@ -1,6 +1,6 @@
 #include "RequestHandlerFactory.h"
 
-RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_database(database), m_loginManager(database), m_statisticsManager(database)
+RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_database(database), m_loginManager(database), m_statisticsManager(database), m_gameManager(database)
 {
 }
 
@@ -41,6 +41,11 @@ LoginManager& RequestHandlerFactory::getLoginManager()
 RoomManager& RequestHandlerFactory::getRoomManager()
 {
 	return m_roomManager;
+}
+
+GameManager& RequestHandlerFactory::getGameManager()
+{
+	return m_gameManager;
 }
 
 StatisticsManager& RequestHandlerFactory::getStatisticsManager()

@@ -11,7 +11,7 @@ class RequestHandlerFactory;
 class RoomAdminRequestHandler : public IRequestHandler
 {
 public:
-	RoomAdminRequestHandler(RequestHandlerFactory& requestHandlerFactory, RoomManager& m_roomManager, LoggedUser user, Room room);
+	RoomAdminRequestHandler(RequestHandlerFactory& requestHandlerFactory, RoomManager& m_roomManager, LoggedUser user, Room& room);
 	~RoomAdminRequestHandler();
 	bool isRequestRelevant(RequestInfo req) const override;
 	RequestResult handleRequest(RequestInfo info) override;
@@ -24,7 +24,7 @@ private:
 
 	//fields
 	RequestHandlerFactory& m_handlerFactory;
-	Room m_room;
+	Room& m_room;
 	LoggedUser m_user;
-	RoomManager m_roomManager;
+	RoomManager& m_roomManager;
 };

@@ -4,11 +4,14 @@
 #include <string>
 #include <ctime>
 #include "json.hpp"
+#include "Question.h"
+
 
 using namespace std;
 
 
 class IRequestHandler;
+class Question;
 
 
 
@@ -102,7 +105,20 @@ typedef struct RoomData
 	unsigned int status;
 
 
-}roomData;
+}RoomData;
+
+
+
+//Game + GameMagager
+typedef struct GameData
+{
+	Question currentQuestion;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	unsigned int avgAnswerTime;
+
+
+}GameData;
 
 
 

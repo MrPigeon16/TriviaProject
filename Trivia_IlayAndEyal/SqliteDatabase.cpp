@@ -126,6 +126,16 @@ bool SqliteDatabase::open()
 			cout << "BAD3: " << errMessage << endl;
 			return false;
 		}
+
+		//if the data base doesnt exist then we create it here 
+		const char* sqlGame = R"(CREATE TABLE IF NOT EXISTS GAMES( 
+		GAME_ID INT PRIMARY KEY;)";//might need to add more fields here i dont know
+		res = sqlite3_exec(dbPtr, sqlGame, nullptr, nullptr, &errMessage);
+		if (res != SQLITE_OK)
+		{
+			cout << "BAD4: " << errMessage << endl;
+			return false;
+		}
 	}
 
 	return true;
@@ -141,7 +151,7 @@ bool SqliteDatabase::close()
 list<Question> SqliteDatabase::getQuestions(int numOfQuestions)
 {
 	char* errMessage = nullptr;
-	string tempStr = "SELECT * FROM QUESTIONS LIMIT " + to_string(numOfQuestions) + ";";
+	string tempStr = "SELECT * FROM QUESTIONS ORDER BY RANDOM() LIMIT " + to_string(numOfQuestions) + ";";
 	const char* sqlQuestions = tempStr.c_str();
 
 	list<Question> questionList;
@@ -267,3 +277,45 @@ vector<string> SqliteDatabase::getHighScores()
 
 	return highScores;
 }
+
+int SqliteDatabase::submitGameStatistics(GameData metadata)
+{
+	return 0;
+}
+
+//dont delete this for now
+
+/*
+vector<int> SqliteDatabase::getGameIds()
+{
+	char* errMessage = nullptr;
+	string tempStr = "SELECT GAME_ID FROM GAMES;";
+	cout << tempStr << endl;
+	const char* sqlGameId = tempStr.c_str();
+
+	vector<int> gameIds;
+	int res = sqlite3_exec(dbPtr, sqlGameId, GetGameIds, &gameIds, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD GetGameIds: " << errMessage << endl;
+		throw std::exception("baddddd");
+	}
+
+	return gameIds;
+}
+
+void SqliteDatabase::removeGame(int gameId)
+{
+	char* errMessage = nullptr;
+	string tempStr = "DELETE FROM GAMES WHERE GAME_ID = " + to_string(gameId) + ";";
+	cout << tempStr << endl;
+	const char* sqlGameId = tempStr.c_str();
+
+	int res = sqlite3_exec(dbPtr, sqlGameId, nullptr, nullptr, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD removeGame: " << errMessage << endl;
+		throw std::exception("baddddd");
+	}
+}
+*/

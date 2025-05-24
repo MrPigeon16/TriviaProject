@@ -57,7 +57,6 @@ void Communicator::startHandleRequests()
 }
 
 
-//Remember: after recv byte, it does't there anymore <- saying to my self :)
 void Communicator::handleNewClient(SOCKET clientSocket)
 {
 	try
@@ -76,6 +75,8 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			std::string msgContent = getMsgContect(clientSocket, msgLength);
 			vector<unsigned char> buff(msgContent.begin(), msgContent.end());
 
+
+
 			// Get current time_point from system clock
 			auto now = std::chrono::system_clock::now();
 			// Convert to time_t
@@ -85,6 +86,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			reqInfo.messageCode = msgCode;
 			reqInfo.currentTime = now_time;
 			reqInfo.messageContenct = buff;
+			
 			
 
 			reqRes = this->m_clients[clientSocket]->handleRequest(reqInfo);

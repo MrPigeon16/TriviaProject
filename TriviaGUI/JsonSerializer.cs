@@ -53,6 +53,11 @@ namespace TriviaGUI
         public static byte[] SerializeGetPlayersInRoomResponse(GetPlayersInRoomRequest playersInRoom)
         {
             return SerializeMessage((byte)requestCodes.reqCodes.GET_USERS_IN_ROOM_REQUEST_CODE, playersInRoom);
+        }        
+        
+        public static byte[] SerializeLogoutResponse(LogoutResponse logout)
+        {
+            return SerializeMessage((byte)requestCodes.reqCodes.LOGOUT_REQUEST_CODE, logout);
         }
 
         //public static byte[] SerializeGetHighScoreResponse(GetHighScoreResponse highScore)

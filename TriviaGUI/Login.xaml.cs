@@ -35,7 +35,6 @@ namespace TriviaGUI
 
             if (loginRes.Status == 1)
             {
-                MessageBox.Show("Login successful!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 Menu menu = new Menu(communicator, startScreen, username);
                 menu.Show();
                 this.Close();

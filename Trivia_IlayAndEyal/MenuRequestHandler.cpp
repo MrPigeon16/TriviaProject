@@ -62,12 +62,11 @@ RequestResult MenuRequestHandler::Logout(RequestInfo info)
 	RequestResult reqRes;
 	LogoutResponse logoutRes;
 
-
+	logoutRes.status = 1;
 	m_handlerFactory.getLoginManager().logout(m_user.getUsername());
 
-	logoutRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(logoutRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = m_handlerFactory.creatLoginRequestHandler();
 
 
 	return reqRes;

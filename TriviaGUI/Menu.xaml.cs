@@ -49,8 +49,28 @@ namespace TriviaGUI
 
         private void ClickSignOutBtn(object sender, RoutedEventArgs e)
         {
-            startScreen.Show();
-            this.Close();
+            LogoutResponse logoutResponse = new LogoutResponse
+            {
+                Status = 1
+            };
+            byte[] logoutJson = JsonSerializer.SerializeLogoutResponse(logoutResponse);
+            communicator.Send(logoutJson);
+            
+            byte[] responseBytes = communicator.Receive();
+            var deserializer = new JsonDeserializer(responseBytes);
+            LogoutResponse loginRes = deserializer.DeserializeContent<LogoutResponse>();
+
+            if (loginRes.Status == 1)
+            {
+                startScreen.Show();
+                this.Close();
+
+            }
+            else
+            {
+                MessageBox.Show("Login failed. Please check your username or password.", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
         }
 
         private void ClickExitBtn(object sender, RoutedEventArgs e)

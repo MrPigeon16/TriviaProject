@@ -1,5 +1,17 @@
 #include "JsonRequestPacketDeserializer.h"
 
+ErrorResponse JsonRequestPacketDeserializer::deserializerErrorRequest(const vector<unsigned char> buffer)
+{
+	json j;
+	ErrorResponse error;
+	string vectorData(buffer.begin(), buffer.end()); // geting all the data from the vector to a string
+	json parseding = json::parse(vectorData); //create the json format to create the struct
+
+	error.errMessage = parseding["Error"];
+
+	return error;
+}
+
 loginRequest JsonRequestPacketDeserializer::deserializerLoginRequest(const vector<unsigned char>& buffer)
 {
 
@@ -65,11 +77,14 @@ CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(co
 	CreateRoomRequest createRoomReq;
 	string vectorData(buffer.begin(), buffer.end());
 	json parseding = json::parse(vectorData); //create the json format to create the struct
-	createRoomReq.answerTimeOut= parseding["answerTimeOut"];
-	createRoomReq.maxUsers = parseding["maxUsers"];
-	createRoomReq.questionCount = parseding["questionCount"];
-	createRoomReq.roomName = parseding["roomName"];
+
+
+	createRoomReq.answerTimeOut= parseding["AnswerTimeOut"];
+	createRoomReq.maxUsers = parseding["MaxUsers"];
+	createRoomReq.questionCount = parseding["QuestionCount"];
+	createRoomReq.roomName = parseding["RoomName"];
 
 	return createRoomReq;
 
 }
+

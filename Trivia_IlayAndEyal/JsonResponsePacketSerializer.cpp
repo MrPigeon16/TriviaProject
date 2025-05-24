@@ -18,7 +18,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(Error
 {
 	json j;
 	j["message"] = errMessage.errMessage;
-	return messageCreator(ERROR_RESPONSE_CODE, j);
+	return messageCreator(ERROER_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LogoutResponse logoutRes)
@@ -44,7 +44,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetR
 		jsonForEachRoom["room"]["timePerQuestion"] = roomData.timePerQustion;
 		j["rooms"].push_back(jsonForEachRoom);;
 	}
-	return messageCreator(GET_ROOMS_RESPONSE, j);
+	return messageCreator(GET_ROOMS_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse getPlayersInRoomRes)
@@ -59,7 +59,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetP
 		jsonRoom["player"] = player;
 		jsonResponse.push_back(jsonRoom);
 	}
-	return messageCreator(GET_PLAYERS_RESPONSE, j);
+	return messageCreator(GET_PLAYERS_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetHighScoreResponse getHighScoreRes)

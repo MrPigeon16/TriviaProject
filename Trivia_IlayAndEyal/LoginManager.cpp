@@ -62,3 +62,5 @@ void LoginManager::logout(string name)
 		}
 	}
 }
+
+

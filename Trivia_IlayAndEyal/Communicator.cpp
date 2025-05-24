@@ -49,6 +49,8 @@ void Communicator::startHandleRequests()
 		}
 		std::cout << "Client accepted. Server and client can speak" << std::endl;
 
+		this->m_clients[cs] = (IRequestHandler*) new LoginRequestHandler(this->m_requestHandler, this->m_requestHandler.getLoginManager());
+		
 		std::thread t(&Communicator::handleNewClient, this, cs);
 		t.detach();
 	}
@@ -60,8 +62,10 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 {
 	try
 	{
+		IRequestHandler* hand;
 		RequestInfo reqInfo;
 		RequestResult reqRes;
+		
 		time_t currentTime;
 
 		while(true)
@@ -70,7 +74,6 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			int msgCode = getMsgCode(clientSocket);
 			int msgLength = getMsgLength(clientSocket);
 			std::string msgContent = getMsgContect(clientSocket, msgLength);
-		
 			vector<unsigned char> buff(msgContent.begin(), msgContent.end());
 
 			// Get current time_point from system clock
@@ -82,14 +85,15 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			reqInfo.messageCode = msgCode;
 			reqInfo.currentTime = now_time;
 			reqInfo.messageContenct = buff;
+			
 
-			//need to remeber to free this
-			LoginRequestHandler* logReqHandler = m_requestHandler.creatLoginRequestHandler();
-		
-			reqRes = logReqHandler->handleRequest(reqInfo);
+			reqRes = this->m_clients[clientSocket]->handleRequest(reqInfo);
+
 
 			send(clientSocket, reinterpret_cast<const char*>(reqRes.buffer.data()), reqRes.buffer.size(), 0);
-			delete logReqHandler;
+			
+			delete this->m_clients[clientSocket];
+			this->m_clients[clientSocket] = reqRes.newNextHandler;
 		}
 
 		closesocket(clientSocket);
@@ -117,6 +121,8 @@ void Communicator::bindAndListen(int port)
 	if (::listen(m_serverSocket, SOMAXCONN) == SOCKET_ERROR)
 		throw exception(__FUNCTION__ " - listen");
 	cout << "[INFO] Listening..." << endl;
+
+	
 }
 
 

@@ -14,7 +14,7 @@ bool MenuRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == LOGOUT_REQUEST || code == GET_ROOMS_REQUEST || code == GET_PLAYERS_REQUEST || code == GET_HIGHSCORE_REQUEST || code == GET_PERSONAL_STATS_REQUEST || code == JOIN_ROOM_REQUEST || code == CREATE_ROOM_REQUEST)
+	if (code == LOGOUT_REQUEST_CODE || code == GET_ROOMS_REQUEST_CODE|| code == GET_PLAYERS_RESPONSE_CODE|| code == GET_HIGHSCORE_RESPONSE_CODE|| code == GET_PERSONAL_STATISTICS_REQUEST_CODE|| code == JOIN_ROOM_REQUEST_CODE|| code == CREATE_ROOM_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -24,25 +24,35 @@ bool MenuRequestHandler::isRequestRelevant(RequestInfo req) const
 RequestResult MenuRequestHandler::handleRequest(RequestInfo info)
 {
 	int code = info.messageCode;
-	switch (code)
+	if (isRequestRelevant(info))
 	{
-		case LOGOUT_REQUEST:
+		switch (code)
+		{
+		case LOGOUT_REQUEST_CODE:
 			return Logout(info);
-		case GET_ROOMS_REQUEST:
+		case GET_ROOMS_REQUEST_CODE:
 			return getRooms(info);
-		case GET_PLAYERS_REQUEST:
+		case GET_PLAYERS_REQUEST_CODE:
 			return getPlayersInRoom(info);
-		case GET_HIGHSCORE_REQUEST:
+		case GET_HIGHSCORE_REQUEST_CODE:
 			return getHighScore(info);
-		case GET_PERSONAL_STATS_REQUEST:
+		case GET_PERSONAL_STATISTICS_REQUEST_CODE:
 			return getPersonalStats(info);
-		case JOIN_ROOM_REQUEST:
+		case JOIN_ROOM_REQUEST_CODE:
 			return joinRoom(info);
-		case CREATE_ROOM_REQUEST:
+		case CREATE_ROOM_REQUEST_CODE:
 			return createRoom(info);
 		default:
 			cout << "ERROR: MenuRequestHandler::handleRequest bad code" << endl;
+		}
 	}
+	else
+	{
+		//ErrorResponse err;
+		//err.errMessage = "HanderRequest: Error!, You're Request isn't relevent";
+		//return err;
+	}
+
 }
 
 
@@ -52,12 +62,11 @@ RequestResult MenuRequestHandler::Logout(RequestInfo info)
 	RequestResult reqRes;
 	LogoutResponse logoutRes;
 
-
+	logoutRes.status = 1;
 	m_handlerFactory.getLoginManager().logout(m_user.getUsername());
 
-	logoutRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(logoutRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = m_handlerFactory.creatLoginRequestHandler();
 
 
 	return reqRes;
@@ -89,7 +98,7 @@ RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo info)
 
 	playersInRoomRes.players = m_handlerFactory.getRoomManager().getRoom(playersInRoomReq.roomId).getAllUsers();
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(playersInRoomRes);
-	//reqRes.newNextHandler; i don know what to put
+
 
 
 	return reqRes;
@@ -103,7 +112,7 @@ RequestResult MenuRequestHandler::getPersonalStats(RequestInfo info)
 	personalStatsRes.status = 1;
 	personalStatsRes.statistics = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(personalStatsRes);
-	//reqRes.newNextHandler; i don know what to put
+
 
 	return reqRes;
 }
@@ -116,7 +125,7 @@ RequestResult MenuRequestHandler::getHighScore(RequestInfo info)
 	highScoreRes.status = 1;
 	highScoreRes.statistics = m_handlerFactory.getStatisticsManager().getHighScores();
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(highScoreRes);
-	//reqRes.newNextHandler; i don know what to put
+
 
 	return reqRes;
 }
@@ -154,3 +163,5 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 
 	return reqRes;
 }
+
+

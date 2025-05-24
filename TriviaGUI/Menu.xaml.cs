@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
+using static TriviaGUI.LogoutRequest;
 
 namespace TriviaGUI
 {
@@ -27,11 +29,41 @@ namespace TriviaGUI
 
         private void ClickJoinRoomBtn(object sender, RoutedEventArgs e)
         {
-            
-            WaitingRoomWindow waitingRoom = new WaitingRoomWindow(communicator, this /*later add the rooms that are avavilable*/);
-            waitingRoom.Show();
-            this.Hide();
+            getAvaliableRoomsRequest avaliableRoomsRequest = new getAvaliableRoomsRequest
+            {
+                GetRooms = "true"
+            };
+
+            byte[] getRooms = JsonSerializer.SerializeGetRoomsRequest(avaliableRoomsRequest);
+            communicator.Send(getRooms);
+
+            byte[] responseBytes = communicator.Receive();
+
+            // Use the correct constructor to parse the response
+            var deserializer = new JsonDeserializer(responseBytes);
+            var response = deserializer.DeserializeContent<GetRoomsResponse>();
+
+            if (response.Status == 1)
+            {
+                eachRoom[] roomWrappers = response.Rooms;
+
+                RoomData[] roomDataArray = new RoomData[roomWrappers.Length];
+                for (int i = 0; i < roomWrappers.Length; i++)
+                {
+                    roomDataArray[i] = roomWrappers[i].Room;
+                }
+
+                WaitingRoomWindow waitingRoom = new WaitingRoomWindow(communicator, this, roomDataArray);
+                waitingRoom.Show();
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("Failed to retrieve available rooms.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
+
+
 
         private void ClickMyStatusBtn(object sender, RoutedEventArgs e)
         {
@@ -49,11 +81,11 @@ namespace TriviaGUI
 
         private void ClickSignOutBtn(object sender, RoutedEventArgs e)
         {
-            LogoutResponse logoutResponse = new LogoutResponse
+            LogoutRequest logout = new LogoutRequest
             {
-                Status = 1
+                Logout = "true"
             };
-            byte[] logoutJson = JsonSerializer.SerializeLogoutResponse(logoutResponse);
+            byte[] logoutJson = JsonSerializer.SerializeLogoutRequest(logout);
             communicator.Send(logoutJson);
             
             byte[] responseBytes = communicator.Receive();
@@ -75,6 +107,7 @@ namespace TriviaGUI
 
         private void ClickExitBtn(object sender, RoutedEventArgs e)
         {
+            
             Application.Current.Shutdown();
         }
     }

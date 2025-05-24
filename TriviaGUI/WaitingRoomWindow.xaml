@@ -8,10 +8,11 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Room Title -->
-        <TextBlock x:Name="RoomTitle" 
+        <!-- Room List Title -->
+        <TextBlock Text="Available Rooms" 
                    FontSize="30" 
                    FontWeight="Bold" 
                    Foreground="#FFD700"
@@ -19,28 +20,40 @@
                    Grid.Row="0"
                    Margin="0,0,0,20" />
 
-        <!-- List of Connected Users -->
-        <ListBox x:Name="UsersListBox" 
+        <!-- List of Rooms -->
+        <ListBox x:Name="RoomsListBox" 
                  Grid.Row="1" 
                  Margin="0,0,0,20" 
                  Height="300"
                  Background="#2E2E3E"
                  Foreground="White"
-                 BorderBrush="#FFD700"/>
+                 BorderBrush="#FFD700"
+                 DisplayMemberPath="Name" />
 
-        <!-- Leave Room Button -->
-        <Button Content="Leave Room" 
-                Grid.Row="1" 
+        <!-- Join Button -->
+        <Button Content="Join Selected Room" 
+                Grid.Row="2" 
+                Height="50" 
+                Width="300"
+                Background="#5CB85C" 
+                Foreground="White"
+                FontWeight="Bold" 
+                BorderBrush="#FFD700" 
+                Margin="0,0,0,20"
+                HorizontalAlignment="Center"
+                Click="JoinButton_Click" />
+
+        <!-- Leave Button -->
+        <Button Content="Leave" 
+                Grid.Row="3" 
                 Height="50" 
                 Width="300"
                 Background="#D9534F" 
                 Foreground="White"
                 FontWeight="Bold" 
                 BorderBrush="#FFD700" 
-                Margin="0,404,0,30"
+                Margin="0,0,0,0"
                 HorizontalAlignment="Center"
-                Click="LeaveButton_Click" Grid.RowSpan="2"/>
-
-        
+                Click="LeaveButton_Click" />
     </Grid>
-</Window> 
+</Window>

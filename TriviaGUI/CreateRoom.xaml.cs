@@ -38,7 +38,6 @@ namespace TriviaGUI
             RoomData roomDataResponse = deserializer.DeserializeContent<RoomData>();
             if (roomDataResponse.Status == (int)respondsCodes.resCodes.SUCCESS)
             {
-                MessageBox.Show("Room created successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 CreatorWaitingRoomWindow waitingRoom = new CreatorWaitingRoomWindow(communicator,menu,roomDataResponse.Name,roomDataResponse.MaxPlayers,roomDataResponse.NumOfQustionInGame,roomDataResponse.TimePerQustion);
                 waitingRoom.Show();
                 this.Close();
@@ -48,7 +47,6 @@ namespace TriviaGUI
                 MessageBox.Show("Failed to create room. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             // Logic for creating a room (to be added)
-            MessageBox.Show("Room Created!");
         }
 
         private void ClickBackBtn(object sender, RoutedEventArgs e)

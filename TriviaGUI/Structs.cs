@@ -49,6 +49,8 @@ namespace TriviaGUI
         public string Mail { get; set; }
     }
 
+    
+    // in the waiting room, the player can see the rooms that are available
     public class GetPlayersInRoomRequest
     {
         public uint RoomId { get; set; }
@@ -67,6 +69,17 @@ namespace TriviaGUI
         public int AnswerTimeOut { get; set; }
     }
 
+    public class getAvaliableRoomsRequest
+    { 
+        public string GetRooms { get; set;}
+    }
+
+
+    public class LogoutRequest
+    {
+        public string Logout { get; set; }
+
+    }
     // Response Models
     public class LoginResponse
     {
@@ -98,10 +111,16 @@ namespace TriviaGUI
         public int Status { get; set; }
     }
 
+    //when the player wants to see the rooms that are available
+    public class eachRoom
+    {
+        public RoomData Room { get; set; }
+    }
+
     public class GetRoomsResponse
     {
-        public uint Status { get; set; }
-        public List<RoomData> Rooms { get; set; }
+        public int Status { get; set; }
+        public eachRoom[] Rooms { get; set; }
     }
 
     public class GetPlayersInRoomResponse
@@ -117,17 +136,17 @@ namespace TriviaGUI
 
     public class GetPersonalStatsResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
         public List<string> Statistics { get; set; }
     }
 
     public class JoinRoomResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
     }
 
     public class CreateRoomResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
     }
 }

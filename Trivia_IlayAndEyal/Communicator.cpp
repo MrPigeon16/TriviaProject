@@ -90,9 +90,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			
 
 			reqRes = this->m_clients[clientSocket]->handleRequest(reqInfo);
-
-
-			send(clientSocket, reinterpret_cast<const char*>(reqRes.buffer.data()), reqRes.buffer.size(), 0);
+			send(clientSocket, (const char*)reqRes.buffer.data(), reqRes.buffer.size(), 0);
 			
 			delete this->m_clients[clientSocket];
 			this->m_clients[clientSocket] = reqRes.newNextHandler;

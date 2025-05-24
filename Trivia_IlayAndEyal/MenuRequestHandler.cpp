@@ -158,7 +158,6 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 
 	createRoomRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(createRoomRes);
-	//reqRes.newNextHandler; i don know what to put
 
 
 	return reqRes;

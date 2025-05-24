@@ -45,17 +45,17 @@ namespace TriviaGUI
             return SerializeMessage((byte)requestCodes.reqCodes.JOIN_ROOM_REQUEST_CODE, joinRoom);
         }
 
-        public static byte[] SerializeGetRoomsResponse(CreateRoomRequest roomReq)
+        public static byte[] SerializeGetRoomsRequest(getAvaliableRoomsRequest roomReq)
         {
             return SerializeMessage((byte)requestCodes.reqCodes.GET_ROOMS_REQUEST_CODE, roomReq);
         }
 
-        public static byte[] SerializeGetPlayersInRoomResponse(GetPlayersInRoomRequest playersInRoom)
+        public static byte[] SerializeGetPlayersInRoomRequest(GetPlayersInRoomRequest playersInRoom)
         {
             return SerializeMessage((byte)requestCodes.reqCodes.GET_USERS_IN_ROOM_REQUEST_CODE, playersInRoom);
         }        
         
-        public static byte[] SerializeLogoutResponse(LogoutResponse logout)
+        public static byte[] SerializeLogoutRequest(LogoutRequest logout)
         {
             return SerializeMessage((byte)requestCodes.reqCodes.LOGOUT_REQUEST_CODE, logout);
         }

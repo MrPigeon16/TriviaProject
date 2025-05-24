@@ -36,12 +36,12 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetR
 	for (RoomData roomData : getRoomRes.rooms)
 	{
 		json jsonForEachRoom;
-		jsonForEachRoom["room"]["id"] = roomData.id;
-		jsonForEachRoom["room"]["isActive"] = roomData.status;
-		jsonForEachRoom["room"]["maxPlayers"] = roomData.maxPlayers;
-		jsonForEachRoom["room"]["name"] = roomData.name;
-		jsonForEachRoom["room"]["numOfQuestionsinGame"] = roomData.numOfQustionInGame;
-		jsonForEachRoom["room"]["timePerQuestion"] = roomData.timePerQustion;
+		jsonForEachRoom["room"]["Id"] = roomData.id;
+		jsonForEachRoom["room"]["Status"] = roomData.status;
+		jsonForEachRoom["room"]["MaxPlayers"] = roomData.maxPlayers;
+		jsonForEachRoom["room"]["Name"] = roomData.name;
+		jsonForEachRoom["room"]["NumOfQustionInGame"] = roomData.numOfQustionInGame;
+		jsonForEachRoom["room"]["TimePerQustion"] = roomData.timePerQustion;
 		j["rooms"].push_back(jsonForEachRoom);;
 	}
 	return messageCreator(GET_ROOMS_RESPONSE_CODE, j);

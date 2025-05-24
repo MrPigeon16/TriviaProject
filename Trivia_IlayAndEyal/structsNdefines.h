@@ -17,6 +17,7 @@ class IRequestHandler;
 #define minNumberIdNumber 100
 #define maxNumberIdNumber 999
 #define ROOM_ACTIVE 1
+#define ROOM_INACTIVE 0
 #define CODE_LENGTH_LEN 4
 
 
@@ -69,6 +70,30 @@ enum resCodes
 	GET_GAME_RESULT_RESPONSE_CODE,
 	ADD_QUESTION_RESPONSE_CODE,
 
+};
+
+enum REQUESTS
+{
+	LOGIN_REQUEST_CODE = 1,
+	SIGNUP_REQUEST_CODE,
+	ERROR_REQUEST_CODE,
+	LOGOUT_REQUEST,
+	GET_ROOMS_REQUEST,
+	GET_PLAYERS_REQUEST,
+	GET_HIGHSCORE_REQUEST,
+	GET_PERSONAL_STATS_REQUEST,
+	JOIN_ROOM_REQUEST,
+	CREATE_ROOM_REQUEST,
+	CLOSE_ROOM_REQUEST,
+	START_GAME_REQUEST,
+	GET_ROOM_REQUEST,
+	GET_ROOM_STATE_REQUEST,
+	LEAVE_ROOM_REQUEST,
+	LEAVE_GAME_REQUEST,
+	GET_QUESTION_REQUEST,
+	SUBMIT_ANSWER_REQUEST,
+	GET_GAME_RESULT_REQUEST,
+	ADD_QUESTION_REQUEST,
 };
 
 
@@ -223,3 +248,35 @@ typedef struct  CreateRoomRequest
 	unsigned int questionCount;
 	unsigned int answerTimeOut;
 } CreateRoomRequest;
+
+
+//Version3 response structs - sort them the way you like
+typedef struct CloseRoomResponse
+{
+	unsigned int status;
+} CloseRoomResponse;
+
+
+typedef struct StartGameResponse
+{
+	unsigned int status;
+} StartGameResponse;
+
+
+typedef struct LeaveRoomResponse
+{
+	unsigned int status;
+} LeaveRoomResponse;
+
+
+typedef struct GetRoomStateResponse
+{
+	unsigned int status;
+	unsigned int questionCount;
+	bool hasGameBegun;
+	vector<string> players;
+	//answerTimeout - it doesnt say what var to use, probably time_t or int
+} GetRoomStateResponse;
+
+
+

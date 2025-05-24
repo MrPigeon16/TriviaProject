@@ -1,4 +1,4 @@
-#include "Communicator.h"
+	#include "Communicator.h"
 
 Communicator::Communicator(RequestHandlerFactory& handlerFactory) : m_requestHandler(handlerFactory)
 {
@@ -35,31 +35,7 @@ Communicator::~Communicator()
 void Communicator::startHandleRequests()
 {
 	
-
-	struct sockaddr_in sa = { 0 };
-
-	sa.sin_port = htons(m_port); // port that server will listen for
-	sa.sin_family = AF_INET;   // must be AF_INET
-	sa.sin_addr.s_addr = INADDR_ANY;    // when there are few ip's for the machine. We will use always "INADDR_ANY"
-
-	try
-	{
-		// Connects between the socket and the configuration (port and etc..)
-		if (::bind(m_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR)
-			throw std::exception(__FUNCTION__ " - bind");
-
-		// Start listening for incoming requests of clients
-		if (listen(m_serverSocket, SOMAXCONN) == SOCKET_ERROR)
-			throw std::exception(__FUNCTION__ " - listen");
-		std::cout << "Listening on port " << m_port << std::endl;
-		
-	}
-	catch (const std::exception& e)
-	{
-		cout << e.what() << endl;
-	}
-
-
+	bindAndListen(SERVER_PORT);
 
 	while (true)
 	{
@@ -73,19 +49,22 @@ void Communicator::startHandleRequests()
 		}
 		std::cout << "Client accepted. Server and client can speak" << std::endl;
 
+		this->m_clients[cs] = (IRequestHandler*) new LoginRequestHandler(this->m_requestHandler, this->m_requestHandler.getLoginManager());
+		
 		std::thread t(&Communicator::handleNewClient, this, cs);
 		t.detach();
 	}
 }
 
 
-//Remember: after recv byte, it does't there anymore <- saying to my self :)
 void Communicator::handleNewClient(SOCKET clientSocket)
 {
 	try
 	{
+		IRequestHandler* hand;
 		RequestInfo reqInfo;
 		RequestResult reqRes;
+		
 		time_t currentTime;
 
 		while(true)
@@ -94,8 +73,9 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			int msgCode = getMsgCode(clientSocket);
 			int msgLength = getMsgLength(clientSocket);
 			std::string msgContent = getMsgContect(clientSocket, msgLength);
-		
 			vector<unsigned char> buff(msgContent.begin(), msgContent.end());
+
+
 
 			// Get current time_point from system clock
 			auto now = std::chrono::system_clock::now();
@@ -106,25 +86,48 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			reqInfo.messageCode = msgCode;
 			reqInfo.currentTime = now_time;
 			reqInfo.messageContenct = buff;
+			
+			
 
-			//need to remeber to free this
-			LoginRequestHandler* logReqHandler = m_requestHandler.creatLoginRequestHandler();
-		
-			reqRes = logReqHandler->handleRequest(reqInfo);
+			reqRes = this->m_clients[clientSocket]->handleRequest(reqInfo);
+
 
 			send(clientSocket, reinterpret_cast<const char*>(reqRes.buffer.data()), reqRes.buffer.size(), 0);
-			delete logReqHandler;
+			
+			delete this->m_clients[clientSocket];
+			this->m_clients[clientSocket] = reqRes.newNextHandler;
 		}
 
 		closesocket(clientSocket);
-		//delete logReqHandler;
 	}
 	catch (const std::exception& e)
 	{
 		closesocket(clientSocket);
-		cout << "ERROR: " << e.what() << endl;
+		cout << "ERROR, handleNewClient: " << e.what() << endl;
 	}
 }
+
+
+void Communicator::bindAndListen(int port)
+{
+
+	struct sockaddr_in sa = { 0 };
+	sa.sin_port = htons(SERVER_PORT);
+	sa.sin_family = AF_INET;
+	sa.sin_addr.s_addr = 0;
+
+	if (::bind(m_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR)
+		throw exception(__FUNCTION__ " - bind");
+	cout << "[INFO] Binded on port: " << SERVER_PORT << endl;
+
+	if (::listen(m_serverSocket, SOMAXCONN) == SOCKET_ERROR)
+		throw exception(__FUNCTION__ " - listen");
+	cout << "[INFO] Listening..." << endl;
+
+	
+}
+
+
 
 std::string Communicator::getMsgContect(SOCKET socket, const int messageLen)
 {

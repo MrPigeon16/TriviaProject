@@ -1,0 +1,48 @@
+﻿<Window x:Class="TriviaGUI.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TriviaGUI"
+        mc:Ignorable="d"
+        Title="LoginWindow" Height="500" Width="800" Background="#1E1E2D">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Text="Login" 
+                   FontSize="50" FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Foreground="#FFD700"
+                   Margin="0,10,0,20"/>
+
+        <!-- Username -->
+        <StackPanel Grid.Row="1" Margin="20,0" Orientation="Vertical">
+            <TextBlock Text="Username:" FontSize="25" Foreground="White"/>
+            <TextBox Name="UsernameBox" FontSize="18" Background="#3A3A5A" Foreground="White"/>
+        </StackPanel>
+
+        <!-- Password -->
+        <StackPanel Grid.Row="2" Margin="20,10,20,0" Orientation="Vertical">
+            <TextBlock Text="Password:" FontSize="25" Foreground="White"/>
+            <PasswordBox Name="PasswordBox" FontSize="18" Background="#3A3A5A" Foreground="White"/>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button x:Name="LoginBtn" Content="Login" FontSize="30" Width="250" 
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                    Click="ClickLoginBtn" Margin="0,0,20,0"/>
+
+            <Button x:Name="BackBtn" Content="Back" FontSize="30" Width="250" 
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                    Click="ClickBackBtn"/>
+        </StackPanel>
+    </Grid>
+</Window>

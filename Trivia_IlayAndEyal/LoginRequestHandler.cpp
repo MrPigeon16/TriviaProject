@@ -1,7 +1,8 @@
 #include "LoginRequestHandler.h"
+#include "RequestHandlerFactory.h"
 
 
-LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& requestHandlerFactory) : m_handlerFactory(requestHandlerFactory)
+LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& requestHandlerFactory, LoginManager& m_loginManager) : m_handlerFactory(requestHandlerFactory), m_loginManager(m_loginManager)
 {
 }
 

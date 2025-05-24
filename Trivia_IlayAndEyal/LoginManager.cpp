@@ -54,11 +54,14 @@ bool LoginManager::login(string name, string password)
 
 void LoginManager::logout(string name)
 {
-	for (auto it = m_loggedUsers.begin(); it <= m_loggedUsers.end(); it++)
+	for(int i = 0; i < this->m_loggedUsers.size(); i++)
 	{
-		if (it->getUsername() == name)
+		if (this->m_loggedUsers[i].getUsername() == name)
 		{
-			m_loggedUsers.erase(it);
+			this->m_loggedUsers.erase(this->m_loggedUsers.begin() + i);
+			i = this->m_loggedUsers.size();
 		}
 	}
 }
+
+

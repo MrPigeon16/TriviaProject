@@ -29,11 +29,9 @@ namespace TriviaGUI
 
         private void ClickJoinRoomBtn(object sender, RoutedEventArgs e)
         {
-            getAvaliableRoomsRequest avaliableRoomsRequest = new getAvaliableRoomsRequest
-            {
-                GetRooms = "true"
-            };
+            
 
+            // change here
             byte[] getRooms = JsonSerializer.SerializeGetRoomsRequest(avaliableRoomsRequest);
             communicator.Send(getRooms);
 

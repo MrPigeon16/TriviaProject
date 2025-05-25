@@ -1,4 +1,7 @@
-﻿using System.Windows;
+﻿using Newtonsoft.Json;
+using System.Windows;
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
 
 namespace TriviaGUI
 {
@@ -20,14 +23,14 @@ namespace TriviaGUI
             string username = UsernameBox.Text;
             string password = PasswordBox.Password;
 
-            LoginRequest loginReq = new LoginRequest
+            string json = JsonConvert.SerializeObject(new
             {
                 Username = username,
                 Password = password
-            };
+            });
 
-            byte[] loginJson = JsonSerializer.SerializeLoginRequest(loginReq);
-            communicator.Send(loginJson);
+            byte[] message = JsonSerializer.SerializeMessage((byte)LOGIN_REQUEST_CODE, json);
+            communicator.Send(message);
 
             byte[] responseBytes = communicator.Receive();
             var deserializer = new JsonDeserializer(responseBytes);
@@ -42,7 +45,7 @@ namespace TriviaGUI
             }
             else
             {
-                MessageBox.Show("Login failed. Please check your username or password.", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Login failed. Please check your username or password, or maybe this user doesn't exit", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

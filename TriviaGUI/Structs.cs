@@ -3,30 +3,6 @@ using System.Collections.Generic;
 
 namespace TriviaGUI
 {
-    //public enum Codes
-    //{
-    //    FAIL_RESPONDS,
-    //    SUCCESS_RESPONSE,
-    //    LOGIN_RESPONSE_CODE = 100,
-    //    SIGNUP_RESPONSE_CODE,
-    //    ERROR_RESPONSE_CODE,
-    //    LOGOUT_RESPONSE,
-    //    GET_ROOMS_RESPONSE,
-    //    GET_PLAYERS_RESPONSE,
-    //    GET_HIGHSCORE_RESPONSE,
-    //    GET_PERSONAL_STATS_RESPONSE,
-    //    JOIN_ROOM_RESPONSE,
-    //    CREATE_ROOM_RESPONSE,
-    //    CLOSE_ROOM_RESPONSE,
-    //    START_GAME_RESPONSE,
-    //    GET_ROOM_RESPONSE,
-    //    LEAVE_ROOM_RESPONSE,
-    //    LEAVE_GAME_RESPONSE,
-    //    GET_QUESTION_RESPONSE,
-    //    SUBMIT_ANSWER_RESPONSE,
-    //    GET_GAME_RESULT_RESPONSE,
-    //    ADD_QUESTION_RESPONSE
-    //}
 
     public class Message
     {

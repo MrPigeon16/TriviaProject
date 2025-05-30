@@ -121,4 +121,8 @@ namespace TriviaGUI
     {
         public int Status { get; set; }
     }
+    public class  CloseRoomResponse
+    {
+        public int Status { get; set; }
+    }
 }

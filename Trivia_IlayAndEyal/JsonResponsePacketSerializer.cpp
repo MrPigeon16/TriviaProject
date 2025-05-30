@@ -49,17 +49,16 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetR
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse getPlayersInRoomRes)
 {
-	json j;
-	json jsonResponse;
+	json jsonResponse = json::array(); 
 
-	j = json::array();
-	for (string player : getPlayersInRoomRes.players)
+	for (const string& player : getPlayersInRoomRes.players)
 	{
-		json jsonRoom;
-		jsonRoom["player"] = player;
-		jsonResponse.push_back(jsonRoom);
+		json jsonPlayer;
+		jsonPlayer["player"] = player;
+		jsonResponse.push_back(jsonPlayer);
 	}
-	return messageCreator(GET_PLAYERS_RESPONSE_CODE, j);
+
+	return messageCreator(GET_PLAYERS_RESPONSE_CODE, jsonResponse);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetHighScoreResponse getHighScoreRes)

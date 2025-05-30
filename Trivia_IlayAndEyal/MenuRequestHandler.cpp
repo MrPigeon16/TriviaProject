@@ -14,7 +14,7 @@ bool MenuRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == LOGOUT_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE || code == GET_ROOMS_REQUEST_CODE || code == GET_PLAYERS_REQUEST_CODE || code == GET_HIGHSCORE_REQUEST_CODE || code == GET_PERSONAL_STATISTICS_REQUEST_CODE|| code == JOIN_ROOM_REQUEST_CODE || code == CREATE_ROOM_REQUEST_CODE)
+	if (code == LOGOUT_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE || code == GET_ROOMS_REQUEST_CODE || code == GET_USERS_IN_ROOM_REQUEST_CODE || code == GET_HIGHSCORE_REQUEST_CODE || code == GET_PERSONAL_STATISTICS_REQUEST_CODE|| code == JOIN_ROOM_REQUEST_CODE || code == CREATE_ROOM_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -30,7 +30,7 @@ RequestResult MenuRequestHandler::handleRequest(RequestInfo info)
 		return Logout(info);
 	case GET_ROOMS_REQUEST_CODE:
 		return getRooms(info);
-	case GET_PLAYERS_REQUEST_CODE:
+	case GET_USERS_IN_ROOM_REQUEST_CODE:
 		return getPlayersInRoom(info);
 	case GET_HIGHSCORE_REQUEST_CODE:
 		return getHighScore(info);

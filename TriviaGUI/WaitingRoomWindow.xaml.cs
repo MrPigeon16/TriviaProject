@@ -4,7 +4,8 @@ using static TriviaGUI.requestCodes.reqCodes;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using System.Collections.Generic;
-
+using System.Threading;
+using Newtonsoft.Json.Linq;
 
 namespace TriviaGUI
 {
@@ -12,26 +13,34 @@ namespace TriviaGUI
     {
         private Communicator communicator;
         private Menu menu;
+        private Thread refreshThread;
+        private bool isRunning = true;
 
         public WaitingRoomWindow(Communicator comm, Menu previousMenu)
         {
-            InitializeComponent();
             this.communicator = comm;
             this.menu = previousMenu;
+            InitializeComponent(); 
+            LoadRooms();
 
-            LoadRooms(); 
+            refreshThread = new Thread(refreshingData);
+            refreshThread.IsBackground = true;
+            refreshThread.Start();
         }
+
+
+
+
 
         private void LoadRooms()
         {
-            List<RoomData> rooms = getAllROom();
+            var rooms = getAllRoom();
             if (rooms != null)
             {
+                RoomsListBox.ItemsSource = null;
                 RoomsListBox.ItemsSource = rooms;
             }
         }
-
-
 
         private void RoomsListBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
@@ -39,25 +48,22 @@ namespace TriviaGUI
 
             if (RoomsListBox.SelectedItem is RoomData selectedRoom)
             {
-                GetPlayersInRoomResponse playerResponse = GetPlayersInRoom(selectedRoom.Id);
-
-                if (playerResponse != null && playerResponse.Players != null)
+                var playerResponse = GetPlayersInRoom(selectedRoom.Id);
+                if (playerResponse?.Players != null)
                 {
                     foreach (var player in playerResponse.Players)
-                    {
                         PlayersListBox.Items.Add(player);
-                    }
                 }
                 else
                 {
-                    MessageBox.Show("Failed to get players in room.");
+                    MessageBox.Show("No players join the this room yet");
                 }
             }
         }
 
-
         private void LeaveButton_Click(object sender, RoutedEventArgs e)
         {
+            isRunning = false;
             menu.Show();
             this.Close();
         }
@@ -67,6 +73,22 @@ namespace TriviaGUI
             if (RoomsListBox.SelectedItem is RoomData selectedRoom)
             {
                 MessageBox.Show($"Joining room: {selectedRoom.Name} with max players {selectedRoom.MaxPlayers}");
+                byte[] joinRoom = JsonSerializer.SerializeMessage((byte)JOIN_ROOM_REQUEST_CODE, selectedRoom.Id.ToString());
+                communicator.Send(joinRoom);
+
+                byte[] responseBytes = communicator.Receive();
+                var deserializer = new JsonDeserializer(responseBytes);
+                JoinRoomResponse joinResponse = deserializer.DeserializeContent<JoinRoomResponse>();
+                if (joinResponse.Status == 1)
+                {
+                    MessageBox.Show("Successfully joined the room!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    menu.Show();
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Failed to join the room. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
             else
             {
@@ -74,53 +96,93 @@ namespace TriviaGUI
             }
         }
 
-
-        private List<RoomData> getAllROom()
+        private List<RoomData> getAllRoom()
         {
-            byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOMS_REQUEST_CODE, "");
-            communicator.Send(message);
-
-            byte[] responseBytes = communicator.Receive();
-            string json = new JsonDeserializer(responseBytes).JsonContent;
-
-
-            var flatJson = JsonConvert.DeserializeObject<Newtonsoft.Json.Linq.JObject>(json);
-
-            var newRooms = new List<RoomData>();
-            foreach (var eachRoom in flatJson["rooms"])
+            try
             {
-                var roomObj = eachRoom["room"].ToString();
-                var room = JsonConvert.DeserializeObject<RoomData>(roomObj);
-                newRooms.Add(room);
+                byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOMS_REQUEST_CODE, "");
+                communicator.Send(message);
+
+                byte[] responseBytes = communicator.Receive();
+                string json = new JsonDeserializer(responseBytes).JsonContent;
+
+                var flatJson = JsonConvert.DeserializeObject<Newtonsoft.Json.Linq.JObject>(json);
+
+                var newRooms = new List<RoomData>();
+                foreach (var eachRoom in flatJson["rooms"])
+                {
+                    var roomObj = eachRoom["room"]?.ToString();
+                    if (!string.IsNullOrWhiteSpace(roomObj))
+                    {
+                        var room = JsonConvert.DeserializeObject<RoomData>(roomObj);
+                        if (room != null)
+                            newRooms.Add(room);
+                    }
+                }
+
+                int status = flatJson["status"]?.Value<int>() ?? 0;
+                if (status == 1)
+                {
+                    return newRooms;
+                }
+                else
+                {
+                    MessageBox.Show("Failed to retrieve available rooms.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return null;
+                }
             }
-
-            GetRoomsResponse response = new GetRoomsResponse
+            catch
             {
-                Status = (int)flatJson["status"],
-                Rooms = newRooms
-            };
-
-            if (response.Status == 1)
-            {
-                return response.Rooms;
-            }
-            else
-            {
-                MessageBox.Show("Failed to retrieve available rooms.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Error parsing room list response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return null;
             }
-
         }
 
         private GetPlayersInRoomResponse GetPlayersInRoom(int roomId)
         {
-            byte[] message = JsonSerializer.SerializeMessage((byte)GET_USERS_IN_ROOM_REQUEST_CODE, roomId.ToString());
-            communicator.Send(message);
+            try
+            {
+                byte[] message = JsonSerializer.SerializeMessage((byte)GET_USERS_IN_ROOM_REQUEST_CODE, roomId.ToString());
+                communicator.Send(message);
 
-            byte[] responseBytes = communicator.Receive();
-            string json = new JsonDeserializer(responseBytes).JsonContent;
+                byte[] responseBytes = communicator.Receive();
+                string json = new JsonDeserializer(responseBytes).JsonContent;
 
-            return JsonConvert.DeserializeObject<GetPlayersInRoomResponse>(json);
+                return JsonConvert.DeserializeObject<GetPlayersInRoomResponse>(json);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private void refreshingData()
+        {
+            while (isRunning)
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    LoadRooms();
+
+                    if (RoomsListBox.SelectedItem is RoomData selectedRoom)
+                    {
+                        var playerResponse = GetPlayersInRoom(selectedRoom.Id);
+                        if (playerResponse?.Players != null)
+                        {
+                            PlayersListBox.Items.Clear();
+                            foreach (var player in playerResponse.Players)
+                                PlayersListBox.Items.Add(player);
+                        }
+                        else
+                        {
+                            PlayersListBox.Items.Clear();
+                            PlayersListBox.Items.Add("Failed to load players.");
+                        }
+                    }
+                });
+
+                Thread.Sleep(3000); 
+            }
         }
 
 

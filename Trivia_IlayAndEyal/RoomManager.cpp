@@ -63,14 +63,7 @@ vector<RoomData> RoomManager::getRooms()
 
 Room& RoomManager::getRoom(int id)
 {
-    for (auto& room : this->m_rooms)
-    {
-        if (room.first == id)
-        {
-            return room.second;
-        }
-    }
-
+    return this->m_rooms[id];
 }
 
 /*

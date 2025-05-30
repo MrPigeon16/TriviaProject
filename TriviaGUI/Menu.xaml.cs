@@ -3,6 +3,7 @@ using System;
 using System.Windows;
 using static TriviaGUI.respondsCodes.resCodes;
 using static TriviaGUI.requestCodes.reqCodes;
+using Newtonsoft.Json.Serialization;
 
 namespace TriviaGUI
 {
@@ -31,35 +32,10 @@ namespace TriviaGUI
 
         private void ClickJoinRoomBtn(object sender, RoutedEventArgs e)
         {
-
-            string json = "GettingRooms";
-            byte[] getRooms = JsonSerializer.SerializeMessage((byte)GET_ROOMS_REQUEST_CODE, json);
-
-            communicator.Send(getRooms);
-
-            byte[] responseBytes = communicator.Receive();
-
-            var deserializer = new JsonDeserializer(responseBytes);
-            var response = deserializer.DeserializeContent<GetRoomsResponse>();
-
-            if (response.Status == 1)
-            {
-                eachRoom[] roomWrappers = response.Rooms;
-
-                RoomData[] roomDataArray = new RoomData[roomWrappers.Length];
-                for (int i = 0; i < roomWrappers.Length; i++)
-                {
-                    roomDataArray[i] = roomWrappers[i].Room;
-                }
-
-                WaitingRoomWindow waitingRoom = new WaitingRoomWindow(communicator, this, roomDataArray);
-                waitingRoom.Show();
-                this.Hide();
-            }
-            else
-            {
-                MessageBox.Show("Failed to retrieve available rooms.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+            WaitingRoomWindow waitingRoomWin = new WaitingRoomWindow(communicator, this);
+            waitingRoomWin.Show();
+            this.Hide();
+          
         }
 
 
@@ -104,8 +80,24 @@ namespace TriviaGUI
 
         private void ClickExitBtn(object sender, RoutedEventArgs e)
         {
-            
+            string json = username.ToString();
+
+            byte[] logoutJson = JsonSerializer.SerializeMessage((byte)EXIT_CLIENT_REQUEST_CODE, json);
+            communicator.Send(logoutJson);
+
+            //  When debug it not always kill the process, this will run when debug and make sure the debug process is killed
+            #if DEBUG
+            System.Diagnostics.Process.GetCurrentProcess().Kill();
+            #endif
+
             Application.Current.Shutdown();
+        
+            
+
+
         }
+
+
+
     }
 }

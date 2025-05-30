@@ -14,7 +14,7 @@ bool MenuRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == LOGOUT_REQUEST_CODE || code == GET_ROOMS_REQUEST_CODE || code == GET_PLAYERS_REQUEST_CODE || code == GET_HIGHSCORE_REQUEST_CODE || code == GET_PERSONAL_STATISTICS_REQUEST_CODE|| code == JOIN_ROOM_REQUEST_CODE || code == CREATE_ROOM_REQUEST_CODE)
+	if (code == LOGOUT_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE || code == GET_ROOMS_REQUEST_CODE || code == GET_PLAYERS_REQUEST_CODE || code == GET_HIGHSCORE_REQUEST_CODE || code == GET_PERSONAL_STATISTICS_REQUEST_CODE|| code == JOIN_ROOM_REQUEST_CODE || code == CREATE_ROOM_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -26,7 +26,7 @@ RequestResult MenuRequestHandler::handleRequest(RequestInfo info)
 	int code = info.messageCode;
 	switch (code)
 	{
-	case LOGOUT_REQUEST_CODE:
+	case LOGOUT_REQUEST_CODE || EXIT_CLIENT_REQUEST_CODE:
 		return Logout(info);
 	case GET_ROOMS_REQUEST_CODE:
 		return getRooms(info);
@@ -54,7 +54,6 @@ RequestResult MenuRequestHandler::Logout(RequestInfo info)
 
 
 	m_handlerFactory.getLoginManager().logout(m_user.getUsername());
-
 	logoutRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(logoutRes);
 	reqRes.newNextHandler = m_handlerFactory.creatLoginRequestHandler();
@@ -72,7 +71,8 @@ RequestResult MenuRequestHandler::getRooms(RequestInfo info)
 
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(getRoomsRes);
-	reqRes.newNextHandler = this;
+
+	reqRes.newNextHandler = this->m_handlerFactory.creatMenuRequestHandler(LoggedUser(this->m_user));
 
 
 	return reqRes;
@@ -88,7 +88,7 @@ RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo info)
 
 	playersInRoomRes.players = m_handlerFactory.getRoomManager().getRoom(playersInRoomReq.roomId).getAllUsers();
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(playersInRoomRes);
-	reqRes.newNextHandler = this;
+	reqRes.newNextHandler = this->m_handlerFactory.creatMenuRequestHandler(LoggedUser(this->m_user));
 
 
 	return reqRes;
@@ -102,7 +102,7 @@ RequestResult MenuRequestHandler::getPersonalStats(RequestInfo info)
 	personalStatsRes.status = 1;
 	personalStatsRes.statistics = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(personalStatsRes);
-	reqRes.newNextHandler = this;
+	reqRes.newNextHandler = this->m_handlerFactory.creatMenuRequestHandler(LoggedUser(this->m_user));
 
 	return reqRes;
 }
@@ -115,7 +115,7 @@ RequestResult MenuRequestHandler::getHighScore(RequestInfo info)
 	highScoreRes.status = 1;
 	highScoreRes.statistics = m_handlerFactory.getStatisticsManager().getHighScores();
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(highScoreRes);
-	reqRes.newNextHandler = this;
+	reqRes.newNextHandler = this->m_handlerFactory.creatMenuRequestHandler(LoggedUser(this->m_user));
 
 	return reqRes;
 }
@@ -126,7 +126,7 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 	JoinRoomResponse joinRoomRes;
 
 	JoinRoomRequest joinRoomReq = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(info.messageContenct);
-
+	
 	Room jroom = m_handlerFactory.getRoomManager().getRoom(joinRoomReq.roomId);
 
 	joinRoomRes.status = 1;

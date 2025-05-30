@@ -87,17 +87,13 @@ namespace TriviaGUI
         public int Status { get; set; }
     }
 
-    //when the player wants to see the rooms that are available
-    public class eachRoom
-    {
-        public RoomData Room { get; set; }
-    }
 
     public class GetRoomsResponse
     {
         public int Status { get; set; }
-        public eachRoom[] Rooms { get; set; }
+        public List<RoomData> Rooms { get; set; }
     }
+
 
     public class GetPlayersInRoomResponse
     {

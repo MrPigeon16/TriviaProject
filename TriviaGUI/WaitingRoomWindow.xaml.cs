@@ -1,4 +1,10 @@
 ﻿using System.Windows;
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using System.Collections.Generic;
+
 
 namespace TriviaGUI
 {
@@ -7,33 +13,48 @@ namespace TriviaGUI
         private Communicator communicator;
         private Menu menu;
 
-        public WaitingRoomWindow(Communicator comm, Menu previousMenu, RoomData[] Rooms)
+        public WaitingRoomWindow(Communicator comm, Menu previousMenu)
         {
             InitializeComponent();
             this.communicator = comm;
             this.menu = previousMenu;
 
-            foreach (var room in Rooms)
+            LoadRooms(); 
+        }
+
+        private void LoadRooms()
+        {
+            List<RoomData> rooms = getAllROom();
+            if (rooms != null)
             {
-                RoomsListBox.Items.Add(room);
+                RoomsListBox.ItemsSource = rooms;
             }
         }
-        
-         private void RoomsListBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+
+
+
+        private void RoomsListBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
             PlayersListBox.Items.Clear();
 
-            if (RoomsListBox.SelectedItem is GetPlayersInRoomResponse selectedRoom)
+            if (RoomsListBox.SelectedItem is RoomData selectedRoom)
             {
-                if ( selectedRoom.Players != null)
+                GetPlayersInRoomResponse playerResponse = GetPlayersInRoom(selectedRoom.Id);
+
+                if (playerResponse != null && playerResponse.Players != null)
                 {
-                    foreach (var player in selectedRoom.Players)
+                    foreach (var player in playerResponse.Players)
                     {
                         PlayersListBox.Items.Add(player);
                     }
                 }
+                else
+                {
+                    MessageBox.Show("Failed to get players in room.");
+                }
             }
         }
+
 
         private void LeaveButton_Click(object sender, RoutedEventArgs e)
         {
@@ -46,12 +67,60 @@ namespace TriviaGUI
             if (RoomsListBox.SelectedItem is RoomData selectedRoom)
             {
                 MessageBox.Show($"Joining room: {selectedRoom.Name} with max players {selectedRoom.MaxPlayers}");
-                // Add your join logic here
             }
             else
             {
                 MessageBox.Show("Please select a room to join.");
             }
+        }
+
+
+        private List<RoomData> getAllROom()
+        {
+            byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOMS_REQUEST_CODE, "");
+            communicator.Send(message);
+
+            byte[] responseBytes = communicator.Receive();
+            string json = new JsonDeserializer(responseBytes).JsonContent;
+
+
+            var flatJson = JsonConvert.DeserializeObject<Newtonsoft.Json.Linq.JObject>(json);
+
+            var newRooms = new List<RoomData>();
+            foreach (var eachRoom in flatJson["rooms"])
+            {
+                var roomObj = eachRoom["room"].ToString();
+                var room = JsonConvert.DeserializeObject<RoomData>(roomObj);
+                newRooms.Add(room);
+            }
+
+            GetRoomsResponse response = new GetRoomsResponse
+            {
+                Status = (int)flatJson["status"],
+                Rooms = newRooms
+            };
+
+            if (response.Status == 1)
+            {
+                return response.Rooms;
+            }
+            else
+            {
+                MessageBox.Show("Failed to retrieve available rooms.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return null;
+            }
+
+        }
+
+        private GetPlayersInRoomResponse GetPlayersInRoom(int roomId)
+        {
+            byte[] message = JsonSerializer.SerializeMessage((byte)GET_USERS_IN_ROOM_REQUEST_CODE, roomId.ToString());
+            communicator.Send(message);
+
+            byte[] responseBytes = communicator.Receive();
+            string json = new JsonDeserializer(responseBytes).JsonContent;
+
+            return JsonConvert.DeserializeObject<GetPlayersInRoomResponse>(json);
         }
 
 

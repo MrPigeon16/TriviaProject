@@ -1,6 +1,8 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Windows;
-using static TriviaGUI.LogoutRequest;
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
 
 namespace TriviaGUI
 {
@@ -29,15 +31,14 @@ namespace TriviaGUI
 
         private void ClickJoinRoomBtn(object sender, RoutedEventArgs e)
         {
-            
 
-            // change here
-            byte[] getRooms = JsonSerializer.SerializeGetRoomsRequest(avaliableRoomsRequest);
+            string json = "GettingRooms";
+            byte[] getRooms = JsonSerializer.SerializeMessage((byte)GET_ROOMS_REQUEST_CODE, json);
+
             communicator.Send(getRooms);
 
             byte[] responseBytes = communicator.Receive();
 
-            // Use the correct constructor to parse the response
             var deserializer = new JsonDeserializer(responseBytes);
             var response = deserializer.DeserializeContent<GetRoomsResponse>();
 
@@ -79,11 +80,9 @@ namespace TriviaGUI
 
         private void ClickSignOutBtn(object sender, RoutedEventArgs e)
         {
-            LogoutRequest logout = new LogoutRequest
-            {
-                Logout = "true"
-            };
-            byte[] logoutJson = JsonSerializer.SerializeLogoutRequest(logout);
+            string json = "Logging out...";
+
+            byte[] logoutJson = JsonSerializer.SerializeMessage((byte)LOGOUT_REQUEST_CODE ,json);
             communicator.Send(logoutJson);
             
             byte[] responseBytes = communicator.Receive();

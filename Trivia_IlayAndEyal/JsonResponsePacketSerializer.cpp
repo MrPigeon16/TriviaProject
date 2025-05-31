@@ -31,19 +31,22 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Logo
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomsResponse getRoomRes)
 {
 	json j;
-	j["status"] = getRoomRes.status;
-	j["rooms"] = json::array();
-	for (RoomData roomData : getRoomRes.rooms)
+	j["Status"] = getRoomRes.status;
+	j["Rooms"] = json::array();
+
+	for (const RoomData& roomData : getRoomRes.rooms)
 	{
-		json jsonForEachRoom;
-		jsonForEachRoom["room"]["Id"] = roomData.id;
-		jsonForEachRoom["room"]["Status"] = roomData.status;
-		jsonForEachRoom["room"]["MaxPlayers"] = roomData.maxPlayers;
-		jsonForEachRoom["room"]["Name"] = roomData.name;
-		jsonForEachRoom["room"]["NumOfQustionInGame"] = roomData.numOfQustionInGame;
-		jsonForEachRoom["room"]["TimePerQustion"] = roomData.timePerQustion;
-		j["rooms"].push_back(jsonForEachRoom);;
+		json jsonRoom;
+		jsonRoom["ID"] = roomData.id;
+		jsonRoom["Status"] = roomData.status;
+		jsonRoom["MaxPlayers"] = roomData.maxPlayers;
+		jsonRoom["Name"] = roomData.name;
+		jsonRoom["NumOfQustionInGame"] = roomData.numOfQustionInGame;
+		jsonRoom["TimePerQustion"] = roomData.timePerQustion;
+
+		j["Rooms"].push_back(jsonRoom);
 	}
+
 	return messageCreator(GET_ROOMS_RESPONSE_CODE, j);
 }
 
@@ -73,7 +76,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetH
 		j["userStatistics"].push_back(jsonStatistic);
 		
 	}
-	return messageCreator(SIGNUP_RESPONSE_CODE, j);
+	return messageCreator(GET_HIGHSCORE_RESPONSE_CODE, j);
 	
 }
 

@@ -1,7 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Windows;
-
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
 namespace TriviaGUI
+
+
 {
     public partial class bestScores : Window
     {
@@ -12,12 +15,16 @@ namespace TriviaGUI
             InitializeComponent();
             this.menu = menuWindow;
 
-            var bestPlayers = new List<PlayerScore>
-            {
-                // Add here real info
-            };
+            byte[] message = JsonSerializer.SerializeMessage((byte)GET_HIGHSCORE_REQUEST_CODE, "");
+            communicator.Send(message);
 
-            BestPlayersListView.ItemsSource = bestPlayers;
+            byte[] response = communicator.Receive();
+            var deserializer = new JsonDeserializer(response);
+            GetHighScoreResponse highScoreResponse = deserializer.DeserializeContent<GetHighScoreResponse>();
+             
+    
+
+            //BestPlayersListView.ItemsSource = bestPlayers;
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)

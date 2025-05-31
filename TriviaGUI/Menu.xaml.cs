@@ -39,7 +39,6 @@ namespace TriviaGUI
         }
 
 
-
         private void ClickMyStatusBtn(object sender, RoutedEventArgs e)
         {
             myStatusWindow myStatusWindow = new myStatusWindow(communicator, this);
@@ -49,7 +48,7 @@ namespace TriviaGUI
 
         private void ClickBestScoresBtn(object sender, RoutedEventArgs e)
         {
-            bestScores bestScoresWindow = new bestScores(communicator ,this);
+            bestScores bestScoresWindow = new bestScores(communicator, this);
             bestScoresWindow.Show();
             this.Hide();
         }
@@ -96,7 +95,6 @@ namespace TriviaGUI
 
 
         }
-
 
 
     }

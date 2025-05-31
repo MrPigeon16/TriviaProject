@@ -6,6 +6,8 @@ using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Threading;
 using Newtonsoft.Json.Linq;
+using System.Windows.Media;
+
 
 namespace TriviaGUI
 {
@@ -45,7 +47,7 @@ namespace TriviaGUI
 
             if (RoomsListBox.SelectedItem is RoomData selectedRoom)
             {
-                var playerResponse = GetPlayersInRoom(selectedRoom.Id);
+                var playerResponse = GetPlayersInRoom(selectedRoom.ID);
                 if (playerResponse?.Players != null)
                 {
                     foreach (var player in playerResponse.Players)
@@ -69,7 +71,7 @@ namespace TriviaGUI
             if (RoomsListBox.SelectedItem is RoomData selectedRoom)
             {
                 MessageBox.Show($"Joining room: {selectedRoom.Name} with max players {selectedRoom.MaxPlayers}");
-                byte[] joinRoom = JsonSerializer.SerializeMessage((byte)JOIN_ROOM_REQUEST_CODE, selectedRoom.Id.ToString());
+                byte[] joinRoom = JsonSerializer.SerializeMessage((byte)JOIN_ROOM_REQUEST_CODE, selectedRoom.ID.ToString());
                 communicator.Send(joinRoom);
 
                 byte[] responseBytes = communicator.Receive();
@@ -91,31 +93,9 @@ namespace TriviaGUI
 
                 byte[] responseBytes = communicator.Receive();
                 string json = new JsonDeserializer(responseBytes).JsonContent;
+                var data = JsonConvert.DeserializeObject<GetRoomsResponse>(json);
+                return data.Rooms;
 
-                var flatJson = JsonConvert.DeserializeObject<Newtonsoft.Json.Linq.JObject>(json);
-
-                var newRooms = new List<RoomData>();
-                foreach (var eachRoom in flatJson["rooms"])
-                {
-                    var roomObj = eachRoom["room"]?.ToString();
-                    if (!string.IsNullOrWhiteSpace(roomObj))
-                    {
-                        var room = JsonConvert.DeserializeObject<RoomData>(roomObj);
-                        if (room != null)
-                            newRooms.Add(room);
-                    }
-                }
-
-                int status = flatJson["status"]?.Value<int>() ?? 0;
-                if (status == 1)
-                {
-                    return newRooms;
-                }
-                else
-                {
-                    MessageBox.Show("Failed to retrieve available rooms.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return null;
-                }
             }
             catch
             {

@@ -1,5 +1,7 @@
-﻿using System.Windows;
-
+﻿using Newtonsoft.Json;
+using System.Windows;
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
 namespace TriviaGUI
 {
     public partial class CreateRoom : Window
@@ -22,23 +24,23 @@ namespace TriviaGUI
             string roomNumberOfPlayers = NumOfPlayer.Text;
             string timePerQustion = Time.Text;
             string numOfQuestions = NumberOfQuestions.Text;
-            
-            CreateRoomRequest createRoom = new CreateRoomRequest
+
+            string json = JsonConvert.SerializeObject(new
             {
                 RoomName = roomName,
                 AnswerTimeOut = int.Parse(timePerQustion),
                 MaxUsers = int.Parse(roomNumberOfPlayers),
                 QuestionCount = int.Parse(numOfQuestions),
-            };
-            byte[] createRoomJson = JsonSerializer.SerializeCreateRoomRequest(createRoom);
+            });
+
+            byte[] createRoomJson = JsonSerializer.SerializeMessage((byte)CREATE_ROOM_REQUEST_CODE,json);
             communicator.Send(createRoomJson);
             
             byte[] responseBytes = communicator.Receive();
             var deserializer = new JsonDeserializer(responseBytes);
             RoomData roomDataResponse = deserializer.DeserializeContent<RoomData>();
-            if (roomDataResponse.Status == (int)respondsCodes.resCodes.SUCCESS)
+            if (roomDataResponse.Status == (int)SUCCESS)
             {
-                MessageBox.Show("Room created successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 CreatorWaitingRoomWindow waitingRoom = new CreatorWaitingRoomWindow(communicator,menu,roomDataResponse.Name,roomDataResponse.MaxPlayers,roomDataResponse.NumOfQustionInGame,roomDataResponse.TimePerQustion);
                 waitingRoom.Show();
                 this.Close();
@@ -48,7 +50,6 @@ namespace TriviaGUI
                 MessageBox.Show("Failed to create room. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             // Logic for creating a room (to be added)
-            MessageBox.Show("Room Created!");
         }
 
         private void ClickBackBtn(object sender, RoutedEventArgs e)

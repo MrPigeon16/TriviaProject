@@ -21,8 +21,6 @@ namespace TriviaGUI
 
         public JsonDeserializer(byte[] data)
         {
-            if (data.Length < 5)
-                throw new ArgumentException("Data too short to be a valid message.");
 
             Code = data[0];
 

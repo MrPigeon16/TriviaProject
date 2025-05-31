@@ -23,25 +23,29 @@
 
         <!-- Stats Display -->
         <StackPanel Grid.Row="1" VerticalAlignment="Center">
-            <TextBlock Text="Number of Games: {number}" 
+            <TextBlock x:Name="GamesText"
+                       Text="Number of Games: {number}" 
                        FontSize="25" 
                        Foreground="White" 
                        Margin="0,10,0,10" 
                        HorizontalAlignment="Center"/>
 
-            <TextBlock Text="Number of Right Answers: {number}" 
+            <TextBlock x:Name="RightAnswersText"
+                       Text="Number of Right Answers: {number}" 
                        FontSize="25" 
                        Foreground="White" 
                        Margin="0,10,0,10" 
                        HorizontalAlignment="Center"/>
 
-            <TextBlock Text="Number of Wrong Answers: {number}" 
+            <TextBlock x:Name="WrongAnswersText"
+                       Text="Number of Wrong Answers: {number}" 
                        FontSize="25" 
                        Foreground="White" 
                        Margin="0,10,0,10" 
                        HorizontalAlignment="Center"/>
 
-            <TextBlock Text="Average Time per Answer: {time}" 
+            <TextBlock x:Name="AvgTimeText"
+                       Text="Average Time per Answer: {time}" 
                        FontSize="25" 
                        Foreground="White" 
                        Margin="0,10,0,10" 

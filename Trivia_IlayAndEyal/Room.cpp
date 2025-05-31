@@ -34,10 +34,17 @@ void Room::removeUser(LoggedUser user)
 vector<string> Room::getAllUsers()
 {
 	vector<string> allUsers;
-	for (auto it_user = this->m_users.begin(); it_user != this->m_users.end(); ++it_user)
+	cout << "size of user: " << this->m_users.size() << endl;
+	if (this->m_users.size() == 0)
 	{
-		allUsers.push_back(it_user->getUsername());
+		allUsers.push_back("There is no players in this room");
+		return allUsers;
 	}
+	for (auto& user : this->m_users)
+	{
+		allUsers.push_back(user.getUsername());
+	}
+
 	return allUsers;
 }
 

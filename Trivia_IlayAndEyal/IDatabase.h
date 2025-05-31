@@ -1,8 +1,11 @@
 #pragma once
 #include "Question.h"
+#include "structsNdefines.h"
 #include <iostream>
 #include <string>
 #include <list>
+
+#include "LoggedUser.h"
 
 class IDatabase
 {
@@ -22,6 +25,10 @@ public:
 	virtual int getNumberOfPlayerGames(string name) = 0;
 	virtual int getPlayersScore(string name) = 0;
 	virtual vector<string> getHighScores() = 0;
+	virtual int submitGameStatistics(GameData metadata, LoggedUser user) = 0;
+	//virtual vector<int> getGameIds() = 0;
+	//virtual void removeGame(int gameId) = 0;
+
 
 
 	virtual bool open() = 0 ;

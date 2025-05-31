@@ -4,11 +4,14 @@
 #include <string>
 #include <ctime>
 #include "json.hpp"
+#include "Question.h"
+
 
 using namespace std;
 
 
 class IRequestHandler;
+class Question;
 
 
 
@@ -103,12 +106,31 @@ typedef struct RoomData
 	unsigned int maxPlayers;
 	unsigned int numOfQustionInGame;
 	unsigned int timePerQustion;
-	unsigned int status;
+	unsigned int status = 0; // im using this as an inicator for has begun i dont know if it has a diffrent use 
 
 
-}roomData;
+}RoomData;
 
 
+
+//Game + GameMagager
+typedef struct GameData
+{
+	Question currentQuestion;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	unsigned int avgAnswerTime;
+
+}GameData;
+
+
+typedef struct PlayerResults
+{
+	string username;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	unsigned int avgAnswerTime;
+} PlayerResults;
 
 
 //JsonResponsePacketSerializer structs
@@ -188,6 +210,71 @@ typedef struct CreateRoomResponse
 } CreateRoomResponse;
 
 
+//Version3 response structs - sort them the way you like
+typedef struct CloseRoomResponse
+{
+	unsigned int status;
+
+} CloseRoomResponse;
+
+
+typedef struct StartGameResponse
+{
+	unsigned int status;
+
+} StartGameResponse;
+
+
+typedef struct LeaveRoomResponse
+{
+	unsigned int status;
+
+} LeaveRoomResponse;
+
+
+typedef struct GetRoomStateResponse
+{
+	unsigned int status;
+	unsigned int questionCount;
+	bool hasGameBegun;
+	vector<string> players;
+	//answerTimeout - it doesnt say what var to use, probably time_t or int
+} GetRoomStateResponse;
+
+
+//Version 4
+typedef struct LeaveGameResponse
+{
+	unsigned int status;
+
+} LeaveGameResponse;
+
+
+typedef struct GetQuestionResponse
+{
+	unsigned int status;
+	string question;
+	map<unsigned int, string> answers;
+
+} GetQuestionResponse;
+
+
+typedef struct SubmitAnswersResponse
+{
+	unsigned int status;
+	unsigned int correctAnswer;
+
+} SubmitAnswersResponse;
+
+
+typedef struct GetGameResultResponse
+{
+	unsigned int status;
+	vector<PlayerResults> results;
+
+} GetGameResultResponse;
+
+
 
 
 //JsonRequestPacketDeserializer
@@ -198,6 +285,7 @@ typedef struct loginRequest
 	string password;
 
 }loginRequest;
+
 
 typedef struct signUpRequest
 {
@@ -211,12 +299,14 @@ typedef struct signUpRequest
 typedef struct GetPlayersInRoomRequest
 {
 	unsigned int roomId;
+
 } GetPlayersInRoomRequest;
 
 
 typedef struct JoinRoomRequest
 {
 	unsigned int roomId;
+
 } JoinRoomRequest;
 
 
@@ -226,36 +316,17 @@ typedef struct  CreateRoomRequest
 	unsigned int maxUsers;
 	unsigned int questionCount;
 	unsigned int answerTimeOut;
+
 } CreateRoomRequest;
 
 
-//Version3 response structs - sort them the way you like
-typedef struct CloseRoomResponse
+typedef struct SubmitAnswerRequest
 {
-	unsigned int status;
-} CloseRoomResponse;
+	unsigned int answerId;
+
+} SubmitAnswerRequest;
 
 
-typedef struct StartGameResponse
-{
-	unsigned int status;
-} StartGameResponse;
-
-
-typedef struct LeaveRoomResponse
-{
-	unsigned int status;
-} LeaveRoomResponse;
-
-
-typedef struct GetRoomStateResponse
-{
-	unsigned int status;
-	unsigned int questionCount;
-	bool hasGameBegun;
-	vector<string> players;
-	//answerTimeout - it doesnt say what var to use, probably time_t or int
-} GetRoomStateResponse;
 
 
 

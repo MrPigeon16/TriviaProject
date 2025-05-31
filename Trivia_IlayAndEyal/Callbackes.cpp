@@ -60,3 +60,15 @@ int GetHighScores(void* data, int argc, char** argv, char** azColName)
     }
     return 0;
 }
+
+int GetGameIds(void* data, int argc, char** argv, char** azColName)
+{
+    std::vector<int>* gameIds = static_cast<std::vector<int>*>(data);
+    for (int i = 0; i < argc; i++)
+    {
+        if (string(azColName[i]) == "HIGH_SCORE") {
+            gameIds->push_back(std::atoi(argv[0]));
+        }
+    }
+    return 0;
+}

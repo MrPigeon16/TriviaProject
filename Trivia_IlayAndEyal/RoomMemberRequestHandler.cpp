@@ -1,6 +1,6 @@
 #include "RoomMemberRequestHandler.h"
 
-RoomMemberRequestHandler::RoomMemberRequestHandler(RequestHandlerFactory& requestHandlerFactory, RoomManager& roomManager, LoggedUser user, Room room)
+RoomMemberRequestHandler::RoomMemberRequestHandler(RequestHandlerFactory& requestHandlerFactory, RoomManager& roomManager, LoggedUser user, Room& room)
 	: m_handlerFactory(requestHandlerFactory), m_roomManager(roomManager), m_user(user), m_room(room)
 {
 }
@@ -39,11 +39,12 @@ RequestResult RoomMemberRequestHandler::leaveRoom(RequestInfo info)
 	RequestResult reqRes;
 	LeaveRoomResponse leaveRoomsRes;
 
-	m_room.removeUser(m_user);
+	//m_room.removeUser(m_user); i erase the whole room in close room RoomAdminHandler so i dont think we need it here
 	leaveRoomsRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(leaveRoomsRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(m_user);
+
 
 	return reqRes;
 }
@@ -60,7 +61,17 @@ RequestResult RoomMemberRequestHandler::GetRoomState(RequestInfo info)
 	GetRoomStateRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(GetRoomStateRes);
-	//reqRes.newNextHandler; i don know what to put
+
+	//if game has begun return the new handler as game manager else stay in room
+	if (m_room.getRoomData().status)
+	{
+		reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_handlerFactory.getGameManager().getGame(m_room.getRoomData().status));
+
+	}
+	else
+	{
+		reqRes.newNextHandler = this;
+	}
 
 	return reqRes;
 }

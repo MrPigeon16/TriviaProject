@@ -9,7 +9,7 @@ LoggedUser::~LoggedUser()
 {
 }
 
-string LoggedUser::getUsername()
+string LoggedUser::getUsername() const
 {
 	return m_username;
 }
@@ -17,4 +17,9 @@ string LoggedUser::getUsername()
 void LoggedUser::setUsername(string name)
 {
 	m_username = name;
+}
+
+bool operator<(const LoggedUser& lhs, const LoggedUser& rhs)
+{
+	return lhs.m_username < rhs.m_username;
 }

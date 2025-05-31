@@ -6,16 +6,22 @@
 #include "IDatabase.h"
 #include "LoginRequestHandler.h"
 #include "MenuRequestHandler.h"
+#include "GameRequestHandler.h"
 #include "RoomManager.h"
 #include "IRequestHandler.h"
 #include "RoomMemberRequestHandler.h"
 #include "RoomAdminRequestHandler.h"
+#include "GameManager.h"
+
+
 
 
 class MenuRequestHandler;
 class LoginRequestHandler;
 class RoomAdminRequestHandler;
 class RoomMemberRequestHandler;
+class GameRequestHandler;
+
 
 
 class RequestHandlerFactory
@@ -28,8 +34,10 @@ public:
 	MenuRequestHandler* creatMenuRequestHandler(LoggedUser user);
 	RoomAdminRequestHandler* createRoomAdminRequestHandler(LoggedUser user, Room room);
 	RoomMemberRequestHandler* createRoomMemberRequestHandler(LoggedUser user, Room room);
+	GameRequestHandler* createGameRequestHandler(LoggedUser user, Game game);
 	LoginManager& getLoginManager();
 	RoomManager& getRoomManager();
+	GameManager& getGameManager();
 	StatisticsManager& getStatisticsManager();
 
 private:
@@ -38,4 +46,6 @@ private:
 	RoomManager m_roomManager;
 	IDatabase* m_database;
 	StatisticsManager m_statisticsManager;
+	GameManager m_gameManager;
+
 };

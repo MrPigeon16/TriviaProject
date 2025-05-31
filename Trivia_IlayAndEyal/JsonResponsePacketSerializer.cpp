@@ -98,7 +98,6 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Join
 	json j;
 	j["status"] = joinRoomRes.status;
 	return messageCreator(SIGNUP_RESPONSE_CODE, j);
-	return vector<unsigned char>();
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const CreateRoomResponse createRoomRes)

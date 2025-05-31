@@ -20,16 +20,13 @@ namespace TriviaGUI
         {
             this.communicator = comm;
             this.menu = previousMenu;
-            InitializeComponent(); 
+            InitializeComponent(); // Must be called before interacting with UI elements!
             LoadRooms();
 
             refreshThread = new Thread(refreshingData);
             refreshThread.IsBackground = true;
             refreshThread.Start();
         }
-
-
-
 
 
         private void LoadRooms()
@@ -56,7 +53,6 @@ namespace TriviaGUI
                 }
                 else
                 {
-                    MessageBox.Show("No players join the this room yet");
                 }
             }
         }
@@ -79,16 +75,6 @@ namespace TriviaGUI
                 byte[] responseBytes = communicator.Receive();
                 var deserializer = new JsonDeserializer(responseBytes);
                 JoinRoomResponse joinResponse = deserializer.DeserializeContent<JoinRoomResponse>();
-                if (joinResponse.Status == 1)
-                {
-                    MessageBox.Show("Successfully joined the room!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                    menu.Show();
-                    this.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Failed to join the room. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
             }
             else
             {
@@ -160,30 +146,12 @@ namespace TriviaGUI
         {
             while (isRunning)
             {
-                Dispatcher.Invoke(() =>
-                {
-                    LoadRooms();
-
-                    if (RoomsListBox.SelectedItem is RoomData selectedRoom)
-                    {
-                        var playerResponse = GetPlayersInRoom(selectedRoom.Id);
-                        if (playerResponse?.Players != null)
-                        {
-                            PlayersListBox.Items.Clear();
-                            foreach (var player in playerResponse.Players)
-                                PlayersListBox.Items.Add(player);
-                        }
-                        else
-                        {
-                            PlayersListBox.Items.Clear();
-                            PlayersListBox.Items.Add("Failed to load players.");
-                        }
-                    }
-                });
+                Dispatcher.Invoke(() => LoadRooms());
 
                 Thread.Sleep(3000); 
             }
         }
+
 
 
     }

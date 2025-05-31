@@ -62,7 +62,7 @@ JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(const 
 	JoinRoomRequest joinRoomReq;
 	string vectorData(buffer.begin(), buffer.end());
 	json parseding = json::parse(vectorData); //create the json format to create the struct
-	joinRoomReq.roomId = parseding["roomId"];
+	joinRoomReq.roomId = stoul(vectorData);
 
 	return joinRoomReq;
 

@@ -31,6 +31,11 @@ void Room::removeUser(LoggedUser user)
 
 }
 
+void Room::changeState(int num)
+{
+	m_metadata.status = num;
+}
+
 vector<string> Room::getAllUsers()
 {
 	vector<string> allUsers;

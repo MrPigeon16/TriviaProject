@@ -12,6 +12,7 @@ int GetPictureList(void* data, int argc, char** argv, char** azColName);
 int GetAvgTurnTime(void* data, int argc, char** argv, char** azColName);
 int GetSingleNumber(void* data, int argc, char** argv, char** azColName);
 int GetHighScores(void* data, int argc, char** argv, char** azColName);
+int GetGameIds(void* data, int argc, char** argv, char** azColName);
 
 
 

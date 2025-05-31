@@ -1,6 +1,6 @@
 #include "RoomAdminRequestHandler.h"
 
-RoomAdminRequestHandler::RoomAdminRequestHandler(RequestHandlerFactory& requestHandlerFactory, RoomManager& roomManager, LoggedUser user, Room room)
+RoomAdminRequestHandler::RoomAdminRequestHandler(RequestHandlerFactory& requestHandlerFactory, RoomManager& roomManager, LoggedUser user, Room& room)
 	: m_handlerFactory(requestHandlerFactory), m_roomManager(roomManager), m_user(user), m_room(room)
 {
 }
@@ -47,7 +47,7 @@ RequestResult RoomAdminRequestHandler::closeRoom(RequestInfo info)
 	closeRoomRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(closeRoomRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(m_user);
 
 	return reqRes;
 }
@@ -57,13 +57,12 @@ RequestResult RoomAdminRequestHandler::StartGame(RequestInfo info)
 	RequestResult reqRes;
 	StartGameResponse startGameRes;
 
-	// I dont know what to add here im pretty sure it has something to do with part 4 so im leaaving it empty
-	// TO DO: start the game somehow
-
+	Game newGame = m_handlerFactory.getGameManager().createGame(m_room);
+	m_room.changeState(newGame.getGameId()); //here im changing the 
 	startGameRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(startGameRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, newGame);
 
 	return reqRes;
 }
@@ -80,7 +79,7 @@ RequestResult RoomAdminRequestHandler::GetRoomState(RequestInfo info)
 	GetRoomStateRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(GetRoomStateRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = this;
 
 	return reqRes;
 }

@@ -6,6 +6,8 @@
 
 
 
+
+
 using namespace std;
 
 
@@ -30,6 +32,9 @@ public:
 	int getNumberOfPlayerGames(string name) override;
 	int getPlayersScore(string name) override;
 	vector<string> getHighScores() override;
+	int submitGameStatistics(GameData metadata, LoggedUser user) override;
+	//vector<int> getGameIds() override;
+	//void removeGame(int gameId) override;
 
 private:
 

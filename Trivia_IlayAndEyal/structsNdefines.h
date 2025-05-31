@@ -24,54 +24,55 @@ class Question;
 #define CODE_LENGTH_LEN 4
 
 
-enum RESPONSES
+enum reqCodes
 {
-	FAIL_RESPONDS,
-	SUCCESS_RESPONSE,
+	LOGIN_REQUEST_CODE = 100,
+	SIGNUP_REQUEST_CODE,
+	CREATE_ROOM_REQUEST_CODE,
+	GET_ROOMS_REQUEST_CODE,
+	GET_USERS_IN_ROOM_REQUEST_CODE,
+	GET_PLAYERS_REQUEST_CODE,
+	GET_HIGHSCORE_REQUEST_CODE,
+	JOIN_ROOM_REQUEST_CODE,
+	LOGOUT_REQUEST_CODE,
+	GET_PERSONAL_STATS_REQUEST_CODE,
+	GET_HIGH_SCORE_STATS_REQUEST_CODE,
+	CLOSE_ROOM_REQUEST_CODE,
+	START_GAME_REQUEST_CODE,
+	GET_ROOM_STATE_REQUEST_CODE,
+	LEAVE_ROOM_REQUEST_CODE,
+	LEAVE_GAME_REQUEST_CODE,
+	GET_QUESTION_REQUEST_CODE,
+	SUBMIT_ANSWER_REQUEST_CODE,
+	GET_GAME_RESULT_REQUEST_CODE,
+	ADD_QUESTION_REQUEST_CODE,
+	EXIT_CLIENT_REQUEST_CODE
+};
+
+enum resCodes
+{
+	FAIL,
+	SUCCESS,
 	LOGIN_RESPONSE_CODE = 100,
 	SIGNUP_RESPONSE_CODE,
 	ERROR_RESPONSE_CODE,
-	LOGOUT_RESPONSE,
-	GET_ROOMS_RESPONSE,
-	GET_PLAYERS_RESPONSE,
-	GET_HIGHSCORE_RESPONSE,
-	GET_PERSONAL_STATS_RESPONSE,
-	JOIN_ROOM_RESPONSE,
-	CREATE_ROOM_RESPONSE,
-	CLOSE_ROOM_RESPONSE,
-	START_GAME_RESPONSE,
-	GET_ROOM_RESPONSE,
-	GET_ROOM_STATE_RESPONSE,
-	LEAVE_ROOM_RESPONSE,
-	LEAVE_GAME_RESPONSE,
-	GET_QUESTION_RESPONSE,
-	SUBMIT_ANSWER_RESPONSE,
-	GET_GAME_RESULT_RESPONSE,
-	ADD_QUESTION_RESPONSE,
-};
+	LOGOUT_RESPONSE_CODE,
+	GET_ROOMS_RESPONSE_CODE,
+	GET_PLAYERS_RESPONSE_CODE,
+	GET_HIGHSCORE_RESPONSE_CODE,
+	GET_PERSONAL_STATS_RESPONSE_CODE,
+	JOIN_ROOM_RESPONSE_CODE,
+	CREATE_ROOM_RESPONSE_CODE,
+	CLOSE_ROOM_RESPONSE_CODE,
+	START_GAME_RESPONSE_CODE,
+	GET_ROOM_STATE_RESPONSE_CODE,
+	LEAVE_ROOM_RESPONSE_CODE,
+	LEAVE_GAME_RESPONSE_CODE,
+	GET_QUESTION_RESPONSE_CODE,
+	SUBMIT_ANSWER_RESPONSE_CODE,
+	GET_GAME_RESULT_RESPONSE_CODE,
+	ADD_QUESTION_RESPONSE_CODE,
 
-enum REQUESTS
-{
-	LOGIN_REQUEST_CODE = 1,
-	SIGNUP_REQUEST_CODE,
-	ERROR_REQUEST_CODE,
-	LOGOUT_REQUEST,
-	GET_ROOMS_REQUEST,
-	GET_PLAYERS_REQUEST,
-	GET_HIGHSCORE_REQUEST,
-	GET_PERSONAL_STATS_REQUEST,
-	JOIN_ROOM_REQUEST,
-	CREATE_ROOM_REQUEST,
-	CLOSE_ROOM_REQUEST,
-	START_GAME_REQUEST,
-	GET_ROOM_REQUEST,
-	GET_ROOM_STATE_REQUEST,
-	LEAVE_ROOM_REQUEST,
-	LEAVE_GAME_REQUEST,
-	GET_QUESTION_REQUEST,
-	SUBMIT_ANSWER_REQUEST,
-	GET_GAME_RESULT_REQUEST,
-	ADD_QUESTION_REQUEST,
 };
 
 
@@ -102,7 +103,7 @@ typedef struct RoomData
 	unsigned int maxPlayers;
 	unsigned int numOfQustionInGame;
 	unsigned int timePerQustion;
-	unsigned int status;
+	unsigned int status = 0; // im using this as an inicator for has begun i dont know if it has a diffrent use 
 
 
 }RoomData;
@@ -117,10 +118,16 @@ typedef struct GameData
 	unsigned int wrongAnswerCount;
 	unsigned int avgAnswerTime;
 
-
 }GameData;
 
 
+typedef struct PlayerResults
+{
+	string username;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	unsigned int avgAnswerTime;
+} PlayerResults;
 
 
 //JsonResponsePacketSerializer structs
@@ -200,6 +207,71 @@ typedef struct CreateRoomResponse
 } CreateRoomResponse;
 
 
+//Version3 response structs - sort them the way you like
+typedef struct CloseRoomResponse
+{
+	unsigned int status;
+
+} CloseRoomResponse;
+
+
+typedef struct StartGameResponse
+{
+	unsigned int status;
+
+} StartGameResponse;
+
+
+typedef struct LeaveRoomResponse
+{
+	unsigned int status;
+
+} LeaveRoomResponse;
+
+
+typedef struct GetRoomStateResponse
+{
+	unsigned int status;
+	unsigned int questionCount;
+	bool hasGameBegun;
+	vector<string> players;
+	//answerTimeout - it doesnt say what var to use, probably time_t or int
+} GetRoomStateResponse;
+
+
+//Version 4
+typedef struct LeaveGameResponse
+{
+	unsigned int status;
+
+} LeaveGameResponse;
+
+
+typedef struct GetQuestionResponse
+{
+	unsigned int status;
+	string question;
+	map<unsigned int, string> answers;
+
+} GetQuestionResponse;
+
+
+typedef struct SubmitAnswersResponse
+{
+	unsigned int status;
+	unsigned int correctAnswer;
+
+} SubmitAnswersResponse;
+
+
+typedef struct GetGameResultResponse
+{
+	unsigned int status;
+	vector<PlayerResults> results;
+
+} GetGameResultResponse;
+
+
 
 
 //JsonRequestPacketDeserializer
@@ -210,6 +282,7 @@ typedef struct loginRequest
 	string password;
 
 }loginRequest;
+
 
 typedef struct signUpRequest
 {
@@ -223,12 +296,14 @@ typedef struct signUpRequest
 typedef struct GetPlayersInRoomRequest
 {
 	unsigned int roomId;
+
 } GetPlayersInRoomRequest;
 
 
 typedef struct JoinRoomRequest
 {
 	unsigned int roomId;
+
 } JoinRoomRequest;
 
 
@@ -238,36 +313,17 @@ typedef struct  CreateRoomRequest
 	unsigned int maxUsers;
 	unsigned int questionCount;
 	unsigned int answerTimeOut;
+
 } CreateRoomRequest;
 
 
-//Version3 response structs - sort them the way you like
-typedef struct CloseRoomResponse
+typedef struct SubmitAnswerRequest
 {
-	unsigned int status;
-} CloseRoomResponse;
+	unsigned int answerId;
+
+} SubmitAnswerRequest;
 
 
-typedef struct StartGameResponse
-{
-	unsigned int status;
-} StartGameResponse;
-
-
-typedef struct LeaveRoomResponse
-{
-	unsigned int status;
-} LeaveRoomResponse;
-
-
-typedef struct GetRoomStateResponse
-{
-	unsigned int status;
-	unsigned int questionCount;
-	bool hasGameBegun;
-	vector<string> players;
-	//answerTimeout - it doesnt say what var to use, probably time_t or int
-} GetRoomStateResponse;
 
 
 

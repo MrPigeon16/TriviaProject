@@ -11,7 +11,7 @@ using namespace std;
 class Question
 {
 public:
-	Question() = default;
+	Question();
 	Question(string question, string ans1, string ans2, string ans3, string correctAns);
 	~Question();
 

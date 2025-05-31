@@ -13,7 +13,7 @@ class RoomManager
 public:
 
 	RoomManager();
-	void createRoom(LoggedUser user, CreateRoomRequest createRoomReq);
+	Room createRoom(LoggedUser user, CreateRoomRequest createRoomReq);
 	void deleteRoom(int id);
 	unsigned int getRoomState(int id);
 	vector<RoomData> getRooms();

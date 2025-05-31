@@ -13,7 +13,7 @@ bool RoomMemberRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == LEAVE_ROOM_REQUEST || code == GET_ROOM_STATE_REQUEST)
+	if (code == LEAVE_ROOM_REQUEST_CODE || code == GET_ROOM_STATE_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -25,9 +25,9 @@ RequestResult RoomMemberRequestHandler::handleRequest(RequestInfo info)
 	int code = info.messageCode;
 	switch (code)
 	{
-	case LEAVE_ROOM_REQUEST:
+	case LEAVE_ROOM_REQUEST_CODE:
 		return leaveRoom(info);
-	case GET_ROOMS_REQUEST:
+	case GET_ROOMS_REQUEST_CODE:
 		return GetRoomState(info);
 	default:
 		cout << "ERROR: RoomMemberRequestHandler::handleRequest bad code" << endl;
@@ -39,11 +39,12 @@ RequestResult RoomMemberRequestHandler::leaveRoom(RequestInfo info)
 	RequestResult reqRes;
 	LeaveRoomResponse leaveRoomsRes;
 
-	m_room.removeUser(m_user);
+	//m_room.removeUser(m_user); i erase the whole room in close room RoomAdminHandler so i dont think we need it here
 	leaveRoomsRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(leaveRoomsRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(m_user);
+
 
 	return reqRes;
 }
@@ -60,7 +61,17 @@ RequestResult RoomMemberRequestHandler::GetRoomState(RequestInfo info)
 	GetRoomStateRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(GetRoomStateRes);
-	//reqRes.newNextHandler; i don know what to put
+
+	//if game has begun return the new handler as game manager else stay in room
+	if (m_room.getRoomData().status)
+	{
+		reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_handlerFactory.getGameManager().getGame(m_room.getRoomData().status));
+
+	}
+	else
+	{
+		reqRes.newNextHandler = this;
+	}
 
 	return reqRes;
 }

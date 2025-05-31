@@ -278,10 +278,11 @@ vector<string> SqliteDatabase::getHighScores()
 	return highScores;
 }
 
-int SqliteDatabase::submitGameStatistics(GameData metadata)
+int SqliteDatabase::submitGameStatistics(GameData metadata, LoggedUser user)
 {
 	return 0;
 }
+
 
 //dont delete this for now
 

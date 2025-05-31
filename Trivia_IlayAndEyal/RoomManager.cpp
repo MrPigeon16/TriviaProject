@@ -5,7 +5,7 @@ RoomManager::RoomManager()
 }
 
 
-void RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
+Room RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
 {
     RoomData metaData;
     metaData.id = generateRoomID();
@@ -13,10 +13,12 @@ void RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
     metaData.name = createRoomReq.roomName;
     metaData.numOfQustionInGame = createRoomReq.questionCount;
     metaData.timePerQustion = createRoomReq.answerTimeOut;
-    metaData.status = ROOM_ACTIVE;
+    metaData.status = ROOM_INACTIVE; //im using this to tell if the rooms game has begun yet, this means it hasnt
     Room newRoom(metaData, user);
     unsigned int roomID = generateRoomID();
     this->m_rooms.insert({ roomID,newRoom });
+
+    return newRoom;
 }
 
 void RoomManager::deleteRoom(int id)

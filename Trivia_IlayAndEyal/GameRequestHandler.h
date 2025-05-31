@@ -5,8 +5,8 @@
 #include "RequestHandlerFactory.h"
 #include "structsNdefines.h"
 
-class IRequestHandler;
-class RequestHandlerFactory;
+class GameManager;
+class Game;
 
 class GameRequestHandler : public IRequestHandler
 {
@@ -28,5 +28,5 @@ private:
 	RequestHandlerFactory& m_handlerFactory;
 	Game& m_game;
 	LoggedUser m_user;
-	GameManager m_gameManager;
+	GameManager& m_gameManager;
 };

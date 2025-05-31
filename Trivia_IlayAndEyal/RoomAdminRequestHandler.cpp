@@ -13,7 +13,7 @@ bool RoomAdminRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == START_GAME_REQUEST || code == CLOSE_ROOM_REQUEST || code == GET_ROOM_STATE_REQUEST)
+	if (code == START_GAME_REQUEST_CODE || code == CLOSE_ROOM_REQUEST_CODE || code == GET_ROOM_STATE_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -25,11 +25,11 @@ RequestResult RoomAdminRequestHandler::handleRequest(RequestInfo info)
 	int code = info.messageCode;
 	switch (code)
 	{
-	case CLOSE_ROOM_REQUEST:
+	case CLOSE_ROOM_REQUEST_CODE:
 		return closeRoom(info);
-	case START_GAME_REQUEST:
+	case START_GAME_REQUEST_CODE:
 		return StartGame(info);
-	case GET_ROOMS_REQUEST:
+	case GET_ROOMS_REQUEST_CODE:
 		return GetRoomState(info);
 	default:
 		cout << "ERROR: RoomMemberRequestHandler::handleRequest bad code" << endl;
@@ -47,7 +47,7 @@ RequestResult RoomAdminRequestHandler::closeRoom(RequestInfo info)
 	closeRoomRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(closeRoomRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(m_user);
 
 	return reqRes;
 }
@@ -57,13 +57,12 @@ RequestResult RoomAdminRequestHandler::StartGame(RequestInfo info)
 	RequestResult reqRes;
 	StartGameResponse startGameRes;
 
-	// I dont know what to add here im pretty sure it has something to do with part 4 so im leaaving it empty
-	// TO DO: start the game somehow
-
+	Game newGame = m_handlerFactory.getGameManager().createGame(m_room);
+	m_room.changeState(newGame.getGameId()); //here im changing the 
 	startGameRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(startGameRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, newGame);
 
 	return reqRes;
 }
@@ -80,7 +79,7 @@ RequestResult RoomAdminRequestHandler::GetRoomState(RequestInfo info)
 	GetRoomStateRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(GetRoomStateRes);
-	//reqRes.newNextHandler; i don know what to put
+	reqRes.newNextHandler = this;
 
 	return reqRes;
 }

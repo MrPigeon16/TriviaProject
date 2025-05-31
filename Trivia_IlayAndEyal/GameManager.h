@@ -18,13 +18,18 @@ public:
 	GameManager(IDatabase* database);
 
 	Game createGame(Room room);
+	Game getGame(int gameId);
 	void deleteGame(int gameId);
+
+	
 
 private:
 	//Wanted to use templtes :), now you can use it for any dataStruct
 	template <typename dataContainor, typename T>
 	bool contains(const dataContainor& container, const T& value);
 
+
+	void submitGameStatsToDB(Game game);
 	unsigned int generateGameID();
 	vector<Game> m_games;
 	IDatabase* m_database;

@@ -25,7 +25,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Logo
 {
 	json j;
 	j["status"] = logoutRes.status;
-	return messageCreator(SIGNUP_RESPONSE_CODE, j);
+	return messageCreator(LOGOUT_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomsResponse getRoomRes)
@@ -44,7 +44,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetR
 		jsonForEachRoom["room"]["timePerQuestion"] = roomData.timePerQustion;
 		j["rooms"].push_back(jsonForEachRoom);;
 	}
-	return messageCreator(GET_ROOMS_RESPONSE, j);
+	return messageCreator(GET_ROOMS_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse getPlayersInRoomRes)
@@ -59,7 +59,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetP
 		jsonRoom["player"] = player;
 		jsonResponse.push_back(jsonRoom);
 	}
-	return messageCreator(GET_PLAYERS_RESPONSE, j);
+	return messageCreator(GET_PLAYERS_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetHighScoreResponse getHighScoreRes)
@@ -74,7 +74,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetH
 		j["userStatistics"].push_back(jsonStatistic);
 		
 	}
-	return messageCreator(SIGNUP_RESPONSE_CODE, j);
+	return messageCreator(GET_HIGHSCORE_RESPONSE_CODE, j);
 	
 }
 
@@ -90,7 +90,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetP
 		j["userStatistics"].push_back(jsonStatistic);
 
 	}
-	return messageCreator(SIGNUP_RESPONSE_CODE, j);
+	return messageCreator(GET_PERSONAL_STATS_RESPONSE_CODE, j);
 	
 }
 
@@ -98,8 +98,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Join
 {
 	json j;
 	j["status"] = joinRoomRes.status;
-	return messageCreator(SIGNUP_RESPONSE_CODE, j);
-	return vector<unsigned char>();
+	return messageCreator(JOIN_ROOM_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const CreateRoomResponse createRoomRes)
@@ -107,28 +106,28 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Crea
 	
 	json j;
 	j["status"] = createRoomRes.status;
-	return messageCreator(SIGNUP_RESPONSE_CODE, j);
+	return messageCreator(CREATE_ROOM_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const CloseRoomResponse closeRoomResponse)
 {
 	json j;
 	j["status"] = closeRoomResponse.status;
-	return messageCreator(CLOSE_ROOM_RESPONSE, j);
+	return messageCreator(CLOSE_ROOM_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const StartGameResponse startGameRespone)
 {
 	json j;
 	j["status"] = startGameRespone.status;
-	return messageCreator(START_GAME_RESPONSE, j);
+	return messageCreator(START_GAME_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LeaveRoomResponse leaveRoomResponse)
 {
 	json j;
 	j["status"] = leaveRoomResponse.status;
-	return messageCreator(LEAVE_ROOM_RESPONSE, j);
+	return messageCreator(LEAVE_ROOM_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomStateResponse getRoomStateResponse)
@@ -146,7 +145,50 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetR
 		j["players"].push_back(jsonPlayer);
 
 	}
-	return messageCreator(GET_GAME_RESULT_RESPONSE, j);
+	return messageCreator(GET_ROOM_STATE_RESPONSE_CODE, j);
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetGameResultResponse getGameResultResponse)
+{
+	json j;
+	j["status"] = getGameResultResponse.status;
+	j["results"] = json::array();
+	for (PlayerResults result : getGameResultResponse.results)
+	{
+		json jsonPlayer;
+		jsonPlayer["username"] = result.username;
+		jsonPlayer["correctAnswerCount"] = result.correctAnswerCount;
+		jsonPlayer["wrongAnswerCount"] = result.wrongAnswerCount;
+		jsonPlayer["averageAnswerTime"] = result.avgAnswerTime;
+		j["results"].push_back(jsonPlayer);
+	}
+	return messageCreator(GET_GAME_RESULT_RESPONSE_CODE, j);
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const SubmitAnswersResponse submitAnswersResponse)
+{
+	json j;
+	j["status"] = submitAnswersResponse.status;
+	j["correctAnswer"] = submitAnswersResponse.correctAnswer;
+	return messageCreator(SUBMIT_ANSWER_RESPONSE_CODE, j);
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetQuestionResponse getQuestionResponse)
+{
+	json j;
+	j["status"] = getQuestionResponse.status;
+	j["question"] = getQuestionResponse.question;
+	for (auto& it : getQuestionResponse.answers) {
+		j["answers"][std::to_string(it.first)] = it.second;
+	}
+	return messageCreator(GET_QUESTION_RESPONSE_CODE, j);
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LeaveGameResponse leaveGameResponse)
+{
+	json j;
+	j["status"] = leaveGameResponse.status;
+	return messageCreator(LEAVE_GAME_RESPONSE_CODE, j);
 }
 
 

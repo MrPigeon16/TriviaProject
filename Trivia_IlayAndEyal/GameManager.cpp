@@ -20,15 +20,35 @@ Game GameManager::createGame(Room room)
 	return game;
 }
 
+Game GameManager::getGame(int gameId)
+{
+    for (auto it = m_games.begin(); it != m_games.end(); it++)
+    {
+        if (it->getGameId() == gameId)
+        {
+            return *it;
+        }
+    }
+}
+
 void GameManager::deleteGame(int gameId)
 {
     for (auto it = m_games.begin(); it != m_games.end(); it++)
     {
         if (it->getGameId() == gameId)
         {
+            submitGameStatsToDB(*it);
             m_games.erase(it);
             break;
         }
+    }
+}
+
+void GameManager::submitGameStatsToDB(Game game)
+{
+    for (auto pair : game.getGameData())
+    {
+        m_database->submitGameStatistics(pair.second, pair.first);
     }
 }
 

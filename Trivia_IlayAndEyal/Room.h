@@ -12,6 +12,7 @@ public:
 	
 	void addUser(LoggedUser user);
 	void removeUser(LoggedUser user);
+	void changeState(int num);
 	vector<string> getAllUsers();
 	RoomData getRoomData();
 

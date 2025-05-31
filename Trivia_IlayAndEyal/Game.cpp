@@ -12,11 +12,28 @@ Question Game::getQuestionForUser(LoggedUser user)
 		q = m_questions.back();
 		m_questions.pop_back();              
 	}
+	else
+	{
+		return q;
+	}
 
-	m_players[user].currentQuestion = q; // im not yet sure what currQuestion is for so this is just a guess
+	m_players[user].currentQuestion = q; // i think  this is to know which question we need to return an answer to in the future but im not sure
 
 	return q;
 }
+
+void Game::submitAnswer(LoggedUser user, int answer)
+{
+	if (answer == m_players[user].currentQuestion.getCorrectAnswerId())
+	{
+		m_players[user].correctAnswerCount++;
+	}
+	else
+	{
+		m_players[user].wrongAnswerCount++;
+	}
+}
+
 
 
 void Game::removePlayer(LoggedUser user)
@@ -27,4 +44,14 @@ void Game::removePlayer(LoggedUser user)
 int Game::getGameId()
 {
 	return m_gameId;
+}
+
+map<LoggedUser, GameData> Game::getGameData()
+{
+	return m_players;
+}
+
+GameData Game::getUserGameData(LoggedUser user)
+{
+	return m_players[user];
 }

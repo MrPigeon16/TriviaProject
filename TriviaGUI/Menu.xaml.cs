@@ -1,4 +1,9 @@
-﻿using System.Windows;
+﻿using Newtonsoft.Json;
+using System;
+using System.Windows;
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
+using Newtonsoft.Json.Serialization;
 
 namespace TriviaGUI
 {
@@ -27,11 +32,12 @@ namespace TriviaGUI
 
         private void ClickJoinRoomBtn(object sender, RoutedEventArgs e)
         {
-            
-            WaitingRoomWindow waitingRoom = new WaitingRoomWindow(communicator, this /*later add the rooms that are avavilable*/);
-            waitingRoom.Show();
+            WaitingRoomWindow waitingRoomWin = new WaitingRoomWindow(communicator, this);
+            waitingRoomWin.Show();
             this.Hide();
+          
         }
+
 
         private void ClickMyStatusBtn(object sender, RoutedEventArgs e)
         {
@@ -42,18 +48,16 @@ namespace TriviaGUI
 
         private void ClickBestScoresBtn(object sender, RoutedEventArgs e)
         {
-            bestScores bestScoresWindow = new bestScores(communicator ,this);
+            bestScores bestScoresWindow = new bestScores(communicator, this);
             bestScoresWindow.Show();
             this.Hide();
         }
 
         private void ClickSignOutBtn(object sender, RoutedEventArgs e)
         {
-            LogoutResponse logoutResponse = new LogoutResponse
-            {
-                Status = 1
-            };
-            byte[] logoutJson = JsonSerializer.SerializeLogoutResponse(logoutResponse);
+            string json = "Logging out...";
+
+            byte[] logoutJson = JsonSerializer.SerializeMessage((byte)LOGOUT_REQUEST_CODE ,json);
             communicator.Send(logoutJson);
             
             byte[] responseBytes = communicator.Receive();
@@ -75,7 +79,23 @@ namespace TriviaGUI
 
         private void ClickExitBtn(object sender, RoutedEventArgs e)
         {
+            string json = username.ToString();
+
+            byte[] logoutJson = JsonSerializer.SerializeMessage((byte)EXIT_CLIENT_REQUEST_CODE, json);
+            communicator.Send(logoutJson);
+
+            //  When debug it not always kill the process, this will run when debug and make sure the debug process is killed
+            #if DEBUG
+            System.Diagnostics.Process.GetCurrentProcess().Kill();
+            #endif
+
             Application.Current.Shutdown();
+        
+            
+
+
         }
+
+
     }
 }

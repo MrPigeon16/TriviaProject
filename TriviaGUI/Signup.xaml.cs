@@ -1,4 +1,9 @@
-﻿using System.Windows;
+﻿using Newtonsoft.Json;
+using System.Windows;
+using System.Windows.Media.Media3D;
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
+
 
 namespace TriviaGUI
 {
@@ -20,18 +25,19 @@ namespace TriviaGUI
             string password = PasswordBox.Password;
             string email = EmailBox.Text;
 
-            SignupRequest signupReq = new SignupRequest
+            string json = JsonConvert.SerializeObject(new
             {
                 Username = username,
                 Password = password,
                 Mail = email
-            };
+            });
 
-            byte[] signupJson = JsonSerializer.SerializeSignupRequest(signupReq);
 
+
+            byte[] signupJson = JsonSerializer.SerializeMessage((byte)SIGN_UP_REQUEST_CODE,json);
             communicator.Send(signupJson);
-            byte[] serverRes = communicator.Receive();
 
+            byte[] serverRes = communicator.Receive();
             var deserializer = new JsonDeserializer(serverRes);
             SignupResponse signupRes = deserializer.DeserializeContent<SignupResponse>();
 

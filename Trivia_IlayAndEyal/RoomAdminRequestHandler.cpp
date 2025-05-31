@@ -13,7 +13,7 @@ bool RoomAdminRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == START_GAME_REQUEST || code == CLOSE_ROOM_REQUEST || code == GET_ROOM_STATE_REQUEST)
+	if (code == START_GAME_REQUEST_CODE || code == CLOSE_ROOM_REQUEST_CODE || code == GET_ROOM_STATE_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -25,11 +25,11 @@ RequestResult RoomAdminRequestHandler::handleRequest(RequestInfo info)
 	int code = info.messageCode;
 	switch (code)
 	{
-	case CLOSE_ROOM_REQUEST:
+	case CLOSE_ROOM_REQUEST_CODE:
 		return closeRoom(info);
-	case START_GAME_REQUEST:
+	case START_GAME_REQUEST_CODE:
 		return StartGame(info);
-	case GET_ROOMS_REQUEST:
+	case GET_ROOMS_REQUEST_CODE:
 		return GetRoomState(info);
 	default:
 		cout << "ERROR: RoomMemberRequestHandler::handleRequest bad code" << endl;

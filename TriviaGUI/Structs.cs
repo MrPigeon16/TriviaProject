@@ -3,30 +3,6 @@ using System.Collections.Generic;
 
 namespace TriviaGUI
 {
-    //public enum Codes
-    //{
-    //    FAIL_RESPONDS,
-    //    SUCCESS_RESPONSE,
-    //    LOGIN_RESPONSE_CODE = 100,
-    //    SIGNUP_RESPONSE_CODE,
-    //    ERROR_RESPONSE_CODE,
-    //    LOGOUT_RESPONSE,
-    //    GET_ROOMS_RESPONSE,
-    //    GET_PLAYERS_RESPONSE,
-    //    GET_HIGHSCORE_RESPONSE,
-    //    GET_PERSONAL_STATS_RESPONSE,
-    //    JOIN_ROOM_RESPONSE,
-    //    CREATE_ROOM_RESPONSE,
-    //    CLOSE_ROOM_RESPONSE,
-    //    START_GAME_RESPONSE,
-    //    GET_ROOM_RESPONSE,
-    //    LEAVE_ROOM_RESPONSE,
-    //    LEAVE_GAME_RESPONSE,
-    //    GET_QUESTION_RESPONSE,
-    //    SUBMIT_ANSWER_RESPONSE,
-    //    GET_GAME_RESULT_RESPONSE,
-    //    ADD_QUESTION_RESPONSE
-    //}
 
     public class Message
     {
@@ -49,6 +25,8 @@ namespace TriviaGUI
         public string Mail { get; set; }
     }
 
+    
+    // in the waiting room, the player can see the rooms that are available
     public class GetPlayersInRoomRequest
     {
         public uint RoomId { get; set; }
@@ -67,6 +45,17 @@ namespace TriviaGUI
         public int AnswerTimeOut { get; set; }
     }
 
+    public class getAvaliableRoomsRequest
+    { 
+        public string GetRooms { get; set;}
+    }
+
+
+    public class LogoutRequest
+    {
+        public string Logout { get; set; }
+
+    }
     // Response Models
     public class LoginResponse
     {
@@ -90,7 +79,7 @@ namespace TriviaGUI
 
     public class RoomData
     {
-        public int Id { get; set; }
+        public int ID { get; set; }
         public string Name { get; set; }
         public int MaxPlayers { get; set; }
         public int NumOfQustionInGame { get; set; }
@@ -98,11 +87,13 @@ namespace TriviaGUI
         public int Status { get; set; }
     }
 
+
     public class GetRoomsResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
         public List<RoomData> Rooms { get; set; }
     }
+
 
     public class GetPlayersInRoomResponse
     {
@@ -117,17 +108,21 @@ namespace TriviaGUI
 
     public class GetPersonalStatsResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
         public List<string> Statistics { get; set; }
     }
 
     public class JoinRoomResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
     }
 
     public class CreateRoomResponse
     {
-        public uint Status { get; set; }
+        public int Status { get; set; }
+    }
+    public class  CloseRoomResponse
+    {
+        public int Status { get; set; }
     }
 }

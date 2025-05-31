@@ -5,7 +5,7 @@ RoomManager::RoomManager()
 }
 
 
-void RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
+Room RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
 {
     RoomData metaData;
     metaData.id = generateRoomID();
@@ -17,6 +17,8 @@ void RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
     Room newRoom(metaData, user);
     unsigned int roomID = generateRoomID();
     this->m_rooms.insert({ roomID,newRoom });
+
+    return newRoom;
 }
 
 void RoomManager::deleteRoom(int id)
@@ -61,14 +63,7 @@ vector<RoomData> RoomManager::getRooms()
 
 Room& RoomManager::getRoom(int id)
 {
-    for (auto& room : this->m_rooms)
-    {
-        if (room.first == id)
-        {
-            return room.second;
-        }
-    }
-
+    return this->m_rooms[id];
 }
 
 /*

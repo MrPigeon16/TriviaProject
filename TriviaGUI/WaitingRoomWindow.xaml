@@ -5,42 +5,72 @@
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Room Title -->
-        <TextBlock x:Name="RoomTitle" 
+        <!-- Room List Title -->
+        <TextBlock Text="Available Rooms" 
                    FontSize="30" 
                    FontWeight="Bold" 
                    Foreground="#FFD700"
                    TextAlignment="Center" 
                    Grid.Row="0"
-                   Margin="0,0,0,20" />
+                   Margin="0,0,0,10" />
 
-        <!-- List of Connected Users -->
-        <ListBox x:Name="UsersListBox" 
+        <!-- List of Rooms -->
+        <ListBox x:Name="RoomsListBox" 
                  Grid.Row="1" 
-                 Margin="0,0,0,20" 
-                 Height="300"
+                 Margin="0,0,0,10" 
                  Background="#2E2E3E"
                  Foreground="White"
-                 BorderBrush="#FFD700"/>
+                 BorderBrush="#FFD700"
+                 DisplayMemberPath="Name"
+                 SelectionChanged="RoomsListBox_SelectionChanged" />
 
-        <!-- Leave Room Button -->
-        <Button Content="Leave Room" 
-                Grid.Row="1" 
+        <!-- Players List Title -->
+        <TextBlock Text="Players in Room" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Foreground="#FFD700"
+                   TextAlignment="Center" 
+                   Grid.Row="2"
+                   Margin="0,10,0,10" />
+
+        <!-- List of Players -->
+        <ListBox x:Name="PlayersListBox"
+                 Grid.Row="3"
+                 Background="#2E2E3E"
+                 Foreground="White"
+                 BorderBrush="#FFD700"
+                 Margin="0,0,0,10" />
+
+        <!-- Join Button -->
+        <Button Content="Join Selected Room" 
+                Grid.Row="4" 
+                Height="50" 
+                Width="300"
+                Background="#5CB85C" 
+                Foreground="White"
+                FontWeight="Bold" 
+                BorderBrush="#FFD700" 
+                Margin="0,0,0,10"
+                HorizontalAlignment="Center"
+                Click="JoinButton_Click" />
+
+        <!-- Leave Button -->
+        <Button Content="Leave" 
+                Grid.Row="5" 
                 Height="50" 
                 Width="300"
                 Background="#D9534F" 
                 Foreground="White"
                 FontWeight="Bold" 
                 BorderBrush="#FFD700" 
-                Margin="0,404,0,30"
                 HorizontalAlignment="Center"
-                Click="LeaveButton_Click" Grid.RowSpan="2"/>
-
-        
+                Click="LeaveButton_Click" />
     </Grid>
-</Window> 
+</Window>

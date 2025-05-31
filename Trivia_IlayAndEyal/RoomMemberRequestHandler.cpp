@@ -13,7 +13,7 @@ bool RoomMemberRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == LEAVE_ROOM_REQUEST || code == GET_ROOM_STATE_REQUEST)
+	if (code == LEAVE_ROOM_REQUEST_CODE || code == GET_ROOM_STATE_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -25,9 +25,9 @@ RequestResult RoomMemberRequestHandler::handleRequest(RequestInfo info)
 	int code = info.messageCode;
 	switch (code)
 	{
-	case LEAVE_ROOM_REQUEST:
+	case LEAVE_ROOM_REQUEST_CODE:
 		return leaveRoom(info);
-	case GET_ROOMS_REQUEST:
+	case GET_ROOM_STATE_REQUEST_CODE:
 		return GetRoomState(info);
 	default:
 		cout << "ERROR: RoomMemberRequestHandler::handleRequest bad code" << endl;

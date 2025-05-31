@@ -1,4 +1,13 @@
 ﻿using System.Windows;
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.Threading;
+using Newtonsoft.Json.Linq;
+using System.Windows.Media;
+
 
 namespace TriviaGUI
 {
@@ -6,19 +15,124 @@ namespace TriviaGUI
     {
         private Communicator communicator;
         private Menu menu;
+        private Thread refreshThread;
+        private bool isRunning = true;
 
         public WaitingRoomWindow(Communicator comm, Menu previousMenu)
         {
-            InitializeComponent();
             this.communicator = comm;
             this.menu = previousMenu;
+            InitializeComponent(); // Must be called before interacting with UI elements!
+            LoadRooms();
+
+            refreshThread = new Thread(refreshingData);
+            refreshThread.IsBackground = true;
+            refreshThread.Start();
+        }
+
+
+        private void LoadRooms()
+        {
+            var rooms = getAllRoom();
+            if (rooms != null)
+            {
+                RoomsListBox.ItemsSource = null;
+                RoomsListBox.ItemsSource = rooms;
+            }
+        }
+
+        private void RoomsListBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            PlayersListBox.Items.Clear();
+
+            if (RoomsListBox.SelectedItem is RoomData selectedRoom)
+            {
+                var playerResponse = GetPlayersInRoom(selectedRoom.ID);
+                if (playerResponse?.Players != null)
+                {
+                    foreach (var player in playerResponse.Players)
+                        PlayersListBox.Items.Add(player);
+                }
+                else
+                {
+                }
+            }
         }
 
         private void LeaveButton_Click(object sender, RoutedEventArgs e)
         {
+            isRunning = false;
             menu.Show();
             this.Close();
         }
+
+        private void JoinButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (RoomsListBox.SelectedItem is RoomData selectedRoom)
+            {
+                MessageBox.Show($"Joining room: {selectedRoom.Name} with max players {selectedRoom.MaxPlayers}");
+                byte[] joinRoom = JsonSerializer.SerializeMessage((byte)JOIN_ROOM_REQUEST_CODE, selectedRoom.ID.ToString());
+                communicator.Send(joinRoom);
+
+                byte[] responseBytes = communicator.Receive();
+                var deserializer = new JsonDeserializer(responseBytes);
+                JoinRoomResponse joinResponse = deserializer.DeserializeContent<JoinRoomResponse>();
+            }
+            else
+            {
+                MessageBox.Show("Please select a room to join.");
+            }
+        }
+
+        private List<RoomData> getAllRoom()
+        {
+            try
+            {
+                byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOMS_REQUEST_CODE, "");
+                communicator.Send(message);
+
+                byte[] responseBytes = communicator.Receive();
+                string json = new JsonDeserializer(responseBytes).JsonContent;
+                var data = JsonConvert.DeserializeObject<GetRoomsResponse>(json);
+                return data.Rooms;
+
+            }
+            catch
+            {
+                MessageBox.Show("Error parsing room list response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return null;
+            }
+        }
+
+        private GetPlayersInRoomResponse GetPlayersInRoom(int roomId)
+        {
+            try
+            {
+                byte[] message = JsonSerializer.SerializeMessage((byte)GET_USERS_IN_ROOM_REQUEST_CODE, roomId.ToString());
+                communicator.Send(message);
+
+                byte[] responseBytes = communicator.Receive();
+                string json = new JsonDeserializer(responseBytes).JsonContent;
+
+                return JsonConvert.DeserializeObject<GetPlayersInRoomResponse>(json);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private void refreshingData()
+        {
+            while (isRunning)
+            {
+                Dispatcher.Invoke(() => LoadRooms());
+
+                Thread.Sleep(3000); 
+            }
+        }
+
+
 
     }
 }

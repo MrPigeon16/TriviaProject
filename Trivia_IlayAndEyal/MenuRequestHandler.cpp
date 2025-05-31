@@ -71,7 +71,7 @@ RequestResult MenuRequestHandler::getRooms(RequestInfo info)
 
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(getRoomsRes);
-
+	
 	reqRes.newNextHandler = this->m_handlerFactory.creatMenuRequestHandler(LoggedUser(this->m_user));
 
 
@@ -131,7 +131,7 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 	joinRoomRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(joinRoomRes);
-	reqRes.newNextHandler = m_handlerFactory.createRoomMemberRequestHandler(m_user, jroom);
+	reqRes.newNextHandler = this->m_handlerFactory.createRoomMemberRequestHandler(LoggedUser(this->m_user),jroom);
 
 
 	return reqRes;

@@ -53,7 +53,7 @@ vector<RoomData> RoomManager::getRooms()
     for (auto& p : this->m_rooms)
     {
         auto currentRoom = p.second.getRoomData();
-        if (currentRoom.status == ROOM_ACTIVE)
+        if (currentRoom.status == ROOM_INACTIVE)
         {
             active_rooms.push_back(currentRoom);
         }

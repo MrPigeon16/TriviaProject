@@ -27,7 +27,7 @@ RequestResult RoomMemberRequestHandler::handleRequest(RequestInfo info)
 	{
 	case LEAVE_ROOM_REQUEST_CODE:
 		return leaveRoom(info);
-	case GET_ROOMS_REQUEST_CODE:
+	case GET_ROOM_STATE_REQUEST_CODE:
 		return GetRoomState(info);
 	default:
 		cout << "ERROR: RoomMemberRequestHandler::handleRequest bad code" << endl;

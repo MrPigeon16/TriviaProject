@@ -1,7 +1,8 @@
 #include "LoginRequestHandler.h"
+#include "RequestHandlerFactory.h"
 
 
-LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& requestHandlerFactory) : m_handlerFactory(requestHandlerFactory)
+LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& requestHandlerFactory, LoginManager& m_loginManager) : m_handlerFactory(requestHandlerFactory), m_loginManager(m_loginManager)
 {
 }
 
@@ -12,7 +13,7 @@ LoginRequestHandler::~LoginRequestHandler()
 bool LoginRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
-	if (code == LOGIN_REQUEST_CODE || code == SIGNUP_REQUEST_CODE)
+	if (code == LOGIN_REQUEST_CODE || code == SIGN_UP_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -25,7 +26,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 	{
 		return login(info);
 	}
-	else if (info.messageCode == SIGNUP_REQUEST_CODE)
+	else if (info.messageCode == SIGN_UP_REQUEST_CODE)
 	{
 		return signup(info);
 	}

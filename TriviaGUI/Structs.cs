@@ -1,0 +1,128 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace TriviaGUI
+{
+
+    public class Message
+    {
+        public byte Code { get; set; }
+        public int Length { get; set; }
+        public string Payload { get; set; }
+    }
+
+    // Request Models
+    public class LoginRequest
+    {
+        public string Username { get; set; }
+        public string Password { get; set; }
+    }
+
+    public class SignupRequest
+    {
+        public string Username { get; set; }
+        public string Password { get; set; }
+        public string Mail { get; set; }
+    }
+
+    
+    // in the waiting room, the player can see the rooms that are available
+    public class GetPlayersInRoomRequest
+    {
+        public uint RoomId { get; set; }
+    }
+
+    public class JoinRoomRequest
+    {
+        public int RoomId { get; set; }
+    }
+
+    public class CreateRoomRequest
+    {
+        public string RoomName { get; set; }
+        public int MaxUsers { get; set; }
+        public int QuestionCount { get; set; }
+        public int AnswerTimeOut { get; set; }
+    }
+
+    public class getAvaliableRoomsRequest
+    { 
+        public string GetRooms { get; set;}
+    }
+
+
+    public class LogoutRequest
+    {
+        public string Logout { get; set; }
+
+    }
+    // Response Models
+    public class LoginResponse
+    {
+        public int Status { get; set; }
+    }
+
+    public class SignupResponse
+    {
+        public int Status { get; set; }
+    }
+
+    public class ErrorResponse
+    {
+        public string ErrMessage { get; set; }
+    }
+
+    public class LogoutResponse
+    {
+        public int Status { get; set; }
+    }
+
+    public class RoomData
+    {
+        public int ID { get; set; }
+        public string Name { get; set; }
+        public int MaxPlayers { get; set; }
+        public int NumOfQustionInGame { get; set; }
+        public int TimePerQustion { get; set; }
+        public int Status { get; set; }
+    }
+
+
+    public class GetRoomsResponse
+    {
+        public int Status { get; set; }
+        public List<RoomData> Rooms { get; set; }
+    }
+
+
+    public class GetPlayersInRoomResponse
+    {
+        public List<string> Players { get; set; }
+    }
+
+    public class GetHighScoreResponse
+    {
+        public uint Status { get; set; }
+        public List<string> Statistics { get; set; }
+    }
+
+    public class GetPersonalStatsResponse
+    {
+        public int Status { get; set; }
+        public List<string> Statistics { get; set; }
+    }
+
+    public class JoinRoomResponse
+    {
+        public int Status { get; set; }
+    }
+
+    public class CreateRoomResponse
+    {
+        public int Status { get; set; }
+    }
+    public class  CloseRoomResponse
+    {
+        public int Status { get; set; }
+    }
+}

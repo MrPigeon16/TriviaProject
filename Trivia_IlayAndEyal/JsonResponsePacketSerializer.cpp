@@ -18,7 +18,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(Error
 {
 	json j;
 	j["message"] = errMessage.errMessage;
-	return messageCreator(ERROR_RESPONSE_CODE, j);
+	return messageCreator(ERROER_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LogoutResponse logoutRes)
@@ -31,35 +31,37 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Logo
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomsResponse getRoomRes)
 {
 	json j;
-	j["status"] = getRoomRes.status;
-	j["rooms"] = json::array();
-	for (RoomData roomData : getRoomRes.rooms)
+	j["Status"] = getRoomRes.status;
+	j["Rooms"] = json::array();
+
+	for (const RoomData& roomData : getRoomRes.rooms)
 	{
-		json jsonForEachRoom;
-		jsonForEachRoom["room"]["id"] = roomData.id;
-		jsonForEachRoom["room"]["isActive"] = roomData.status;
-		jsonForEachRoom["room"]["maxPlayers"] = roomData.maxPlayers;
-		jsonForEachRoom["room"]["name"] = roomData.name;
-		jsonForEachRoom["room"]["numOfQuestionsinGame"] = roomData.numOfQustionInGame;
-		jsonForEachRoom["room"]["timePerQuestion"] = roomData.timePerQustion;
-		j["rooms"].push_back(jsonForEachRoom);;
+		json jsonRoom;
+		jsonRoom["ID"] = roomData.id;
+		jsonRoom["Status"] = roomData.status;
+		jsonRoom["MaxPlayers"] = roomData.maxPlayers;
+		jsonRoom["Name"] = roomData.name;
+		jsonRoom["NumOfQustionInGame"] = roomData.numOfQustionInGame;
+		jsonRoom["TimePerQustion"] = roomData.timePerQustion;
+
+		j["Rooms"].push_back(jsonRoom);
 	}
+
 	return messageCreator(GET_ROOMS_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse getPlayersInRoomRes)
 {
-	json j;
-	json jsonResponse;
+	json jsonResponse = json::array(); 
 
-	j = json::array();
-	for (string player : getPlayersInRoomRes.players)
+	for (const string& player : getPlayersInRoomRes.players)
 	{
-		json jsonRoom;
-		jsonRoom["player"] = player;
-		jsonResponse.push_back(jsonRoom);
+		json jsonPlayer;
+		jsonPlayer["player"] = player;
+		jsonResponse.push_back(jsonPlayer);
 	}
-	return messageCreator(GET_PLAYERS_RESPONSE_CODE, j);
+
+	return messageCreator(GET_PLAYERS_RESPONSE_CODE, jsonResponse);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetHighScoreResponse getHighScoreRes)
@@ -98,7 +100,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Join
 {
 	json j;
 	j["status"] = joinRoomRes.status;
-	return messageCreator(JOIN_ROOM_RESPONSE_CODE, j);
+	return messageCreator(SIGNUP_RESPONSE_CODE, j);
 }
 
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const CreateRoomResponse createRoomRes)

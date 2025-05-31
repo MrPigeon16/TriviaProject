@@ -8,14 +8,12 @@
 using json = nlohmann::json;
 
 
-
-
 class JsonRequestPacketDeserializer
 {
 public:
 
-	//static ErrorRequest deserializerErrorRequest(const vector<unsigned char> buffer);
-	static loginRequest deserializerLoginRequest(const vector<unsigned char> buffer);
+	static ErrorResponse deserializerErrorRequest(const vector<unsigned char> buffer);
+	static loginRequest deserializerLoginRequest(const vector<unsigned char>& buffer);
 	static signUpRequest deserializerSignupRequest(const vector<unsigned char> buffer);
 	static GetPlayersInRoomRequest deserializeGetPlayersInRoomRequest(const vector<unsigned char> buffer);
 	static JoinRoomRequest deserializeJoinRoomRequest(const vector<unsigned char> buffer);
@@ -23,10 +21,8 @@ public:
 	static SubmitAnswerRequest deserializeSubmitAnswerRequest(const vector<unsigned char> buffer);
 
 
-
-
 private:
-
+	
 
 
 };

@@ -81,3 +81,7 @@ RequestResult RoomMemberRequestHandler::GetRoomState(RequestInfo info)
 
 	return reqRes;
 }
+
+void RoomMemberRequestHandler::startGame()
+{
+}

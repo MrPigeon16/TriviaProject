@@ -21,6 +21,7 @@ private:
 
 	RequestResult leaveRoom(RequestInfo info);
 	RequestResult GetRoomState(RequestInfo info);
+	void startGame();
 
 	bool m_gameStarted = false;
 	std::thread m_waitThread;

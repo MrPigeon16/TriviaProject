@@ -16,9 +16,15 @@ public:
 	vector<string> getAllUsers();
 	RoomData getRoomData();
 
+	void waitForGameStart();
+	void notifyGameStarted();
 
 private:	
 
+	condition_variable m_gameStartCV;
+	mutex m_mutex;
+
+	bool m_gameStarted = false;
 
 	RoomData m_metadata;
 	vector<LoggedUser> m_users;

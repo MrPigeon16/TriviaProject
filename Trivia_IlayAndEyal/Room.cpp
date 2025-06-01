@@ -59,3 +59,18 @@ RoomData Room::getRoomData()
 }
 
 
+void Room::waitForGameStart()
+{
+	std::unique_lock<std::mutex> lock(m_mutex);
+	m_gameStartCV.wait(lock, [this]() { return m_gameStarted; });
+}
+
+
+void Room::notifyGameStarted()
+{
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		m_gameStarted = true;
+	}
+	m_gameStartCV.notify_all();
+}

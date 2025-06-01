@@ -280,7 +280,16 @@ vector<string> SqliteDatabase::getHighScores()
 
 int SqliteDatabase::submitGameStatistics(GameData metadata, LoggedUser user)
 {
-	return 0;
+	char* errMessage = nullptr;
+	string tempStr = "INSERT INTO STATISTICS VALUES(" + user.getUsername() + ", '" + to_string(metadata.avgAnswerTime) + ", '" + to_string(metadata.correctAnswerCount) + ", '" + to_string(metadata.avgAnswerTime) + "');";
+	const char* sqlUsers = tempStr.c_str();
+
+	int res = sqlite3_exec(dbPtr, sqlUsers, nullptr, nullptr, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD createUser: " << errMessage << endl;
+	}
+	return 1;
 }
 
 

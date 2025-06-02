@@ -5,7 +5,7 @@ RoomManager::RoomManager()
 }
 
 
-Room RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
+Room& RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
 {
     RoomData metaData;
     metaData.id = generateRoomID();
@@ -17,7 +17,7 @@ Room RoomManager::createRoom(LoggedUser user, CreateRoomRequest createRoomReq)
     Room newRoom(metaData, user);
     this->m_rooms.insert({ metaData.id,newRoom });
 
-    return newRoom;
+    return this->m_rooms.at(metaData.id);
 }
 
 void RoomManager::deleteRoom(int id)

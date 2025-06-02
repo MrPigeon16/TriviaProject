@@ -29,7 +29,7 @@ RequestResult RoomAdminRequestHandler::handleRequest(RequestInfo info)
 		return closeRoom(info);
 	case START_GAME_REQUEST_CODE:
 		return StartGame(info);
-	case GET_ROOMS_REQUEST_CODE:
+	case GET_ROOM_STATE_REQUEST_CODE:
 		return GetRoomState(info);
 	default:
 		cout << "ERROR: RoomMemberRequestHandler::handleRequest bad code" << endl;
@@ -60,7 +60,6 @@ RequestResult RoomAdminRequestHandler::StartGame(RequestInfo info)
 	Game newGame = m_handlerFactory.getGameManager().createGame(m_room);
 	m_room.changeState(newGame.getGameId()); //here im changing the 
 
-	//m_room.notifyGameStarted();
 
 	startGameRes.status = 1;
 

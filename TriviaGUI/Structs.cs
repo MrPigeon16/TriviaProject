@@ -136,3 +136,8 @@ namespace TriviaGUI
     }
 
 }
+
+public class StartGameResponse
+{
+    public int Status { get; set; }
+}

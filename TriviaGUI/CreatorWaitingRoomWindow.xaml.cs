@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using static TriviaGUI.respondsCodes.resCodes;
 using static TriviaGUI.requestCodes.reqCodes;
+using System.Threading;
 namespace TriviaGUI
 {
     /// <summary>
@@ -22,6 +23,11 @@ namespace TriviaGUI
     {
         private Communicator communicator;
         private Menu menu;
+        private List<string> participants;
+        private int questionCount;
+        private int timePerQuestion;
+        private bool isRunning = true;
+        private Thread refreshThread;
 
         public CreatorWaitingRoomWindow(Communicator comm, Menu previousMenu,string theRoomName ,int max_players, int number_questions, int time_per_question)
         {
@@ -34,6 +40,12 @@ namespace TriviaGUI
             timePerQustion.Text = $"Time per question {time_per_question}";
             numberOfQustions.Text = $"You are connected to room: {number_questions}";
 
+            timePerQuestion = time_per_question;
+            questionCount = number_questions;
+
+            refreshThread = new Thread(refreshingData);
+            refreshThread.IsBackground = true;
+            refreshThread.Start();
         }
 
         private void CloseRoomBtn(object sender, RoutedEventArgs e)
@@ -58,9 +70,85 @@ namespace TriviaGUI
         }
         private void StartGameBtn(object sender, RoutedEventArgs e)
         {
+            string json = "starting game...";
+            byte[] closeRoomJson = JsonSerializer.SerializeMessage((byte)START_GAME_REQUEST_CODE, json);
 
-            MessageBox.Show("Game Started!");
+            communicator.Send(closeRoomJson);
+            byte[] serverRes = communicator.Receive();
+            var deserializer = new JsonDeserializer(serverRes);
+            StartGameResponse startGameRes = deserializer.DeserializeContent<StartGameResponse>();
+            if (startGameRes.Status == 1)
+            {
+                MessageBox.Show("game startes successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else
+            {
+                MessageBox.Show("Failed to start the game. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
 
+            QustionWindow qustionWindow = new QustionWindow(communicator, participants.Count, questionCount, timePerQuestion);
+
+            qustionWindow.Show();
+            this.Hide();
+        }
+
+        private GetStateRoomResponse getRoomState()
+        {
+            try
+            {
+                byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, "");
+                communicator.Send(message);
+
+                byte[] responseBytes = communicator.Receive();
+                //string json = new JsonDeserializer(responseBytes).JsonContent;
+                //var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
+                var deserializer = new JsonDeserializer(responseBytes);
+                GetStateRoomResponse getStateResponse = deserializer.DeserializeContent<GetStateRoomResponse>();
+                return getStateResponse;
+            }
+            catch
+            {
+                MessageBox.Show("Error parsing room list response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return null;
+            }
+        }
+
+        public void UpdateParticipants(List<string> newParticipants)
+        {
+            participants = newParticipants;
+            UsersListBox.Items.Clear();
+            foreach (string user in participants)
+            {
+                UsersListBox.Items.Add(user);
+            }
+        }
+
+        private void LoadRoomState()
+        {
+            GetStateRoomResponse roomState = getRoomState();
+            participants = roomState.Players;
+            if (roomState.Players != null)
+            {
+                UpdateParticipants(roomState.Players);
+            }
+        }
+
+        private void refreshingData()
+        {
+            while (isRunning)
+            {
+                Dispatcher.Invoke(() => LoadRoomState());
+                Thread.Sleep(3000);
+            }
+        }
+
+        private void StopRefreshingThread()
+        {
+            isRunning = false;
+            if (refreshThread != null && refreshThread.IsAlive)
+            {
+                refreshThread.Join(); // Wait for thread to exit before proceeding
+            }
         }
 
     }

@@ -58,8 +58,9 @@ RequestResult RoomMemberRequestHandler::leaveRoom(RequestInfo info)
 	RequestResult reqRes;
 	LeaveRoomResponse leaveRoomsRes;
 
-	//m_room.removeUser(m_user); i erase the whole room in close room RoomAdminHandler so i dont think we need it here
+	m_room.removeUser(m_user);
 	leaveRoomsRes.status = 1;
+
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(leaveRoomsRes);
 	reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(m_user);

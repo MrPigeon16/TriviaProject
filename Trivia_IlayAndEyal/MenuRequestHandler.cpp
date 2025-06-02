@@ -128,6 +128,7 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 	JoinRoomRequest joinRoomReq = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(info.messageContenct);
 	
 	Room& jroom = m_handlerFactory.getRoomManager().getRoom(joinRoomReq.roomId);
+	jroom.addUser(this->m_user);
 
 	joinRoomRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(joinRoomRes);
@@ -145,7 +146,7 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	CreateRoomRequest createRoomReq = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(info.messageContenct);
 	
 	
-	Room newRoom = this->m_handlerFactory.getRoomManager().createRoom(this->m_user,createRoomReq);
+	Room& newRoom = this->m_handlerFactory.getRoomManager().createRoom(this->m_user,createRoomReq);
 
 	createRoomRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(createRoomRes);

@@ -96,7 +96,10 @@ namespace TriviaGUI
             //hasGameBegun = roomState.HasGameBegun;
             if(roomState.HasGameBegun)
             {
-                MessageBox.Show("nice.");
+                QustionWindow qustionWindow = new QustionWindow(communicator, participants.Count, questionCount, timeLimitPerQuestion);
+
+                qustionWindow.Show();
+                this.Hide();
             }
             else if(roomState.Players != null)
             {

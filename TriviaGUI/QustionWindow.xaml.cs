@@ -5,13 +5,12 @@ namespace TriviaGUI
 {
     public partial class QustionWindow : Window
     {
-        public QustionWindow()
+        public QustionWindow(Communicator comm, int player_count, int number_questions, int time_per_question)
         {
             InitializeComponent();
 
             // Example: set question and answers dynamically
-            SetQuestion("What is the capital of France?",
-                new string[] { "Berlin", "Paris", "Rome", "London" });
+            SetQuestion("What is the capital of France?",new string[] { "Berlin", "Paris", "Rome", "London" });
         }
 
         private void SetQuestion(string question, string[] answers)

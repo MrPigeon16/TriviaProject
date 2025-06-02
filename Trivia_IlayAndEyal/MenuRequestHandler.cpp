@@ -127,11 +127,11 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 	JoinRoomRequest joinRoomReq = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(info.messageContenct);
 	
-	Room jroom = m_handlerFactory.getRoomManager().getRoom(joinRoomReq.roomId);
+	Room& jroom = m_handlerFactory.getRoomManager().getRoom(joinRoomReq.roomId);
 
 	joinRoomRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(joinRoomRes);
-	reqRes.newNextHandler = this->m_handlerFactory.createRoomMemberRequestHandler(LoggedUser(this->m_user),jroom);
+	reqRes.newNextHandler = this->m_handlerFactory.createRoomMemberRequestHandler(LoggedUser(this->m_user), jroom);
 
 
 	return reqRes;

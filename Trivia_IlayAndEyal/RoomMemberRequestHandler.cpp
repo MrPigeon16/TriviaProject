@@ -3,19 +3,23 @@
 RoomMemberRequestHandler::RoomMemberRequestHandler(RequestHandlerFactory& requestHandlerFactory, RoomManager& roomManager, LoggedUser user, Room& room)
 	: m_handlerFactory(requestHandlerFactory), m_roomManager(roomManager), m_user(user), m_room(room)
 {
+	/*
 	m_waitThread = std::thread([this]() {
 		m_room.waitForGameStart();
 		std::cout << "[INFO] Game started for " << m_user.getUsername() << std::endl;
 		m_gameStarted = true;
 		});
+	*/
 }
 
 RoomMemberRequestHandler::~RoomMemberRequestHandler()
 {
+	/*
 	if (m_waitThread.joinable())
 	{
 		m_waitThread.join();
 	}
+	*/
 }
 
 bool RoomMemberRequestHandler::isRequestRelevant(RequestInfo req) const
@@ -43,11 +47,12 @@ RequestResult RoomMemberRequestHandler::handleRequest(RequestInfo info)
 	}
 }
 
+/*
 RequestResult RoomMemberRequestHandler::StartGame(RequestInfo info)
 {
 	return RequestResult();
 }
-
+*/
 RequestResult RoomMemberRequestHandler::leaveRoom(RequestInfo info)
 {
 	RequestResult reqRes;
@@ -76,12 +81,15 @@ RequestResult RoomMemberRequestHandler::GetRoomState(RequestInfo info)
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(GetRoomStateRes);
 
-
-	reqRes.newNextHandler = m_handlerFactory.createRoomMemberRequestHandler(m_user, m_room);
+	if (m_room.getRoomData().status)
+	{
+		reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_handlerFactory.getGameManager().getGame(m_room.getRoomData().status));
+	}
+	else
+	{
+		reqRes.newNextHandler = m_handlerFactory.createRoomMemberRequestHandler(m_user, m_room);
+	}
+	
 
 	return reqRes;
-}
-
-void RoomMemberRequestHandler::startGame()
-{
 }

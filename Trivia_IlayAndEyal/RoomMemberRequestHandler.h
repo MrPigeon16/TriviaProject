@@ -16,15 +16,15 @@ public:
 	bool isRequestRelevant(RequestInfo req) const override;
 	RequestResult handleRequest(RequestInfo info) override;
 
-	RequestResult StartGame(RequestInfo info);
+	//RequestResult StartGame(RequestInfo info);
 private:
 
 	RequestResult leaveRoom(RequestInfo info);
 	RequestResult GetRoomState(RequestInfo info);
-	void startGame();
+	//void startGame();
 
-	bool m_gameStarted = false;
-	std::thread m_waitThread;
+	//bool m_gameStarted = false;
+	//std::thread m_waitThread;
 
 	//fields
 	RequestHandlerFactory& m_handlerFactory;

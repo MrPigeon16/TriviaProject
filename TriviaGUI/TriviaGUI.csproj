@@ -68,11 +68,11 @@
       <DependentUpon>CreatorWaitingRoomWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="JsonDeserializer.cs" />
-    <Compile Include="jsonRoomWindow.xaml.cs">
-      <DependentUpon>jsonRoomWindow.xaml</DependentUpon>
-    </Compile>
     <Compile Include="myStatusWindow.xaml.cs">
       <DependentUpon>myStatusWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PlayerJoinRoomWaiting.xaml.cs">
+      <DependentUpon>PlayerJoinRoomWaiting.xaml</DependentUpon>
     </Compile>
     <Compile Include="QustionWindow.xaml.cs">
       <DependentUpon>QustionWindow.xaml</DependentUpon>
@@ -101,10 +101,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="jsonRoomWindow.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Login.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -126,6 +122,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="myStatusWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="PlayerJoinRoomWaiting.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -139,6 +139,8 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetR
 	j["questionCount"] = getRoomStateResponse.questionCount;
 	j["hasGameBegun"] = getRoomStateResponse.hasGameBegun;
 	//j["answerTimeout"] = getRoomStateResponse.answerTimeout;
+	j["players"] = getRoomStateResponse.players;
+	/*
 	j["players"] = json::array();
 	for (string player : getRoomStateResponse.players)
 	{
@@ -147,6 +149,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetR
 		j["players"].push_back(jsonPlayer);
 
 	}
+	*/
 	return messageCreator(GET_ROOM_STATE_RESPONSE_CODE, j);
 }
 

@@ -125,4 +125,14 @@ namespace TriviaGUI
     {
         public int Status { get; set; }
     }
+
+    public class GetStateRoomResponse
+    {
+        public int Status { get; set; }
+        public int QuestionCount { get; set; }
+        public List<string> Players { get; set; }
+        public bool HasGameBegun { get; set; }
+
+    }
+
 }

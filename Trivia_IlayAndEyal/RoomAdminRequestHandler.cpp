@@ -60,7 +60,7 @@ RequestResult RoomAdminRequestHandler::StartGame(RequestInfo info)
 	Game newGame = m_handlerFactory.getGameManager().createGame(m_room);
 	m_room.changeState(newGame.getGameId()); //here im changing the 
 
-	m_room.notifyGameStarted();
+	//m_room.notifyGameStarted();
 
 	startGameRes.status = 1;
 

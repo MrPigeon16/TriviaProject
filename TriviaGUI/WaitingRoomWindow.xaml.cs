@@ -8,7 +8,6 @@ using System.Threading;
 using Newtonsoft.Json.Linq;
 using System.Windows.Media;
 
-
 namespace TriviaGUI
 {
     public partial class WaitingRoomWindow : Window
@@ -22,14 +21,13 @@ namespace TriviaGUI
         {
             this.communicator = comm;
             this.menu = previousMenu;
-            InitializeComponent(); // Must be called before interacting with UI elements!
+            InitializeComponent(); 
             LoadRooms();
 
             refreshThread = new Thread(refreshingData);
             refreshThread.IsBackground = true;
             refreshThread.Start();
         }
-
 
         private void LoadRooms()
         {
@@ -53,15 +51,12 @@ namespace TriviaGUI
                     foreach (var player in playerResponse.Players)
                         PlayersListBox.Items.Add(player);
                 }
-                else
-                {
-                }
             }
         }
 
         private void LeaveButton_Click(object sender, RoutedEventArgs e)
         {
-            isRunning = false;
+            StopRefreshingThread();
             menu.Show();
             this.Close();
         }
@@ -70,13 +65,38 @@ namespace TriviaGUI
         {
             if (RoomsListBox.SelectedItem is RoomData selectedRoom)
             {
-                MessageBox.Show($"Joining room: {selectedRoom.Name} with max players {selectedRoom.MaxPlayers}");
-                byte[] joinRoom = JsonSerializer.SerializeMessage((byte)JOIN_ROOM_REQUEST_CODE, selectedRoom.ID.ToString());
-                communicator.Send(joinRoom);
+                StopRefreshingThread(); // Stop thread before any network operations
+
+                byte[] joinRoomMessage = JsonSerializer.SerializeMessage((byte)JOIN_ROOM_REQUEST_CODE, selectedRoom.ID.ToString());
+                communicator.Send(joinRoomMessage);
 
                 byte[] responseBytes = communicator.Receive();
                 var deserializer = new JsonDeserializer(responseBytes);
                 JoinRoomResponse joinResponse = deserializer.DeserializeContent<JoinRoomResponse>();
+
+                if (joinResponse.Status == (int)SUCCESS)
+                {
+                    //byte[] joinRoomMessage1 = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, selectedRoom.ID.ToString());
+                    //communicator.Send(joinRoomMessage1);
+                    //byte[] responseBytes1 = communicator.Receive();
+                    //string json = new JsonDeserializer(responseBytes1).JsonContent;
+                    //var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
+
+                    PlayerJoinRoomWaiting playerJoinRoomWaiting = new PlayerJoinRoomWaiting(
+                        communicator,
+                        selectedRoom.Name,
+                        selectedRoom.NumOfQustionInGame,                        //selectedRoom.NumOfQustionInGame
+                        selectedRoom.TimePerQustion
+                       
+                    );
+
+                    playerJoinRoomWaiting.Show();
+                    this.Hide();
+                }
+                else
+                {
+                    MessageBox.Show("Failed to join the room.", "Join Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
             }
             else
             {
@@ -95,7 +115,6 @@ namespace TriviaGUI
                 string json = new JsonDeserializer(responseBytes).JsonContent;
                 var data = JsonConvert.DeserializeObject<GetRoomsResponse>(json);
                 return data.Rooms;
-
             }
             catch
             {
@@ -127,12 +146,17 @@ namespace TriviaGUI
             while (isRunning)
             {
                 Dispatcher.Invoke(() => LoadRooms());
-
-                Thread.Sleep(3000); 
+                Thread.Sleep(3000);
             }
         }
 
-
-
+        private void StopRefreshingThread()
+        {
+            isRunning = false;
+            if (refreshThread != null && refreshThread.IsAlive)
+            {
+                refreshThread.Join(); // Wait for thread to exit before proceeding
+            }
+        }
     }
 }

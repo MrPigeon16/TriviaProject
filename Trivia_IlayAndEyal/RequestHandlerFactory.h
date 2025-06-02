@@ -32,8 +32,8 @@ public:
 	
 	LoginRequestHandler* creatLoginRequestHandler();
 	MenuRequestHandler* creatMenuRequestHandler(LoggedUser user);
-	RoomAdminRequestHandler* createRoomAdminRequestHandler(LoggedUser user, Room room);
-	RoomMemberRequestHandler* createRoomMemberRequestHandler(LoggedUser user, Room room);
+	RoomAdminRequestHandler* createRoomAdminRequestHandler(LoggedUser user, Room& room);
+	RoomMemberRequestHandler* createRoomMemberRequestHandler(LoggedUser user, Room& room);
 	GameRequestHandler* createGameRequestHandler(LoggedUser user, Game game);
 	LoginManager& getLoginManager();
 	RoomManager& getRoomManager();

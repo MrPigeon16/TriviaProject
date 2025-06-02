@@ -16,6 +16,10 @@ namespace TriviaGUI
             this.communicator = comm;
             this.menu = menuWindow;
             this.username = user;
+            RoomName.Text = "room1";
+            NumOfPlayer.Text = "5";
+            Time.Text = "30";
+            NumberOfQuestions.Text = "6";
         }
 
         private void ClickCreateBtn(object sender, RoutedEventArgs e)

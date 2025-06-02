@@ -25,7 +25,7 @@
         <!-- Username -->
         <StackPanel Grid.Row="1" Margin="20,0" Orientation="Vertical">
             <TextBlock Text="Username:" FontSize="25" Foreground="White"/>
-            <TextBox Name="UsernameBox" FontSize="18" Background="#3A3A5A" Foreground="White"/>
+            <TextBox Name="UsernameBox" FontSize="18" Background="#3A3A5A" Foreground="White" Text="player1"/>
         </StackPanel>
 
         <!-- Password -->
@@ -33,7 +33,6 @@
             <TextBlock Text="Password:" FontSize="25" Foreground="White"/>
             <PasswordBox Name="PasswordBox" FontSize="18" Background="#3A3A5A" Foreground="White"/>
         </StackPanel>
-
         <!-- Buttons -->
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
             <Button x:Name="LoginBtn" Content="Login" FontSize="30" Width="250" 

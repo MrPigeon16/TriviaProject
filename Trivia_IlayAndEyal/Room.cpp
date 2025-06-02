@@ -6,10 +6,10 @@ Room::Room(RoomData m_metadata, LoggedUser logUser)
 	addUser(logUser);
 }
 
-Room::Room(const Room& room)
-	:m_metadata(room.m_metadata), m_users(room.m_users)
-{
-}
+//Room::Room(const Room& room)
+//	:m_metadata(room.m_metadata), m_users(room.m_users)
+//{
+//}
 
 
 
@@ -58,7 +58,7 @@ RoomData Room::getRoomData()
 	return this->m_metadata;
 }
 
-
+/*
 void Room::waitForGameStart()
 {
 	std::unique_lock<std::mutex> lock(m_mutex);
@@ -74,3 +74,4 @@ void Room::notifyGameStarted()
 	}
 	m_gameStartCV.notify_all();
 }
+*/

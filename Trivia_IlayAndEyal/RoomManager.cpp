@@ -62,7 +62,7 @@ vector<RoomData> RoomManager::getRooms()
 
 Room& RoomManager::getRoom(int id)
 {
-    return this->m_rooms[id];
+    return this->m_rooms.at(id);
 }
 
 /*

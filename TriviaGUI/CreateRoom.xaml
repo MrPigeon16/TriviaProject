@@ -28,25 +28,25 @@
         <!-- Room Name -->
         <StackPanel Grid.Row="1" Margin="20,0" Orientation="Vertical">
             <TextBlock Text="Room Name:" FontSize="25" Foreground="#FFD700"/>
-            <TextBox Name="RoomName" FontSize="20" Background="#2D2D44" Foreground="White"/>
+            <TextBox Name="RoomName" FontSize="20" Background="#2D2D44" Foreground="White" Text="room1"/>
         </StackPanel>
 
         <!-- Number of Players -->
         <StackPanel Grid.Row="2" Margin="20,10" Orientation="Vertical">
             <TextBlock Text="Num of Players:" FontSize="25" Foreground="#FFD700"/>
-            <TextBox Name="NumOfPlayer" FontSize="20" Background="#2D2D44" Foreground="White"/>
+            <TextBox Name="NumOfPlayer" FontSize="20" Background="#2D2D44" Foreground="White" Text="5"/>
         </StackPanel>
 
         <!-- Time Per Question -->
         <StackPanel Grid.Row="3" Margin="20,10" Orientation="Vertical">
             <TextBlock Text="Time Per Question:" FontSize="25" Foreground="#FFD700"/>
-            <TextBox Name="Time" FontSize="20" Background="#2D2D44" Foreground="White"/>
+            <TextBox Name="Time" FontSize="20" Background="#2D2D44" Foreground="White" Text="30"/>
         </StackPanel>
 
         <!-- Number of Questions -->
         <StackPanel Grid.Row="4" Margin="20,10" Orientation="Vertical">
             <TextBlock Text="Number of Questions:" FontSize="25" Foreground="#FFD700"/>
-            <TextBox Name="NumberOfQuestions" FontSize="20" Background="#2D2D44" Foreground="White"/>
+            <TextBox Name="NumberOfQuestions" FontSize="20" Background="#2D2D44" Foreground="White" Text="6"/>
         </StackPanel>
 
         <!-- Buttons -->

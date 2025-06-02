@@ -16,6 +16,8 @@ namespace TriviaGUI
             InitializeComponent();
             this.communicator = comm;
             this.startScreen = startScreen;
+            UsernameBox.Text = "player1";
+            PasswordBox.Password = "player1";
         }
 
         private void ClickLoginBtn(object sender, RoutedEventArgs e)

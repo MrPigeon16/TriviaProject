@@ -1,29 +1,85 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
 
 namespace TriviaGUI
 {
     public partial class QustionWindow : Window
     {
+        private  Communicator communicator;
+        private int timePerQuestion;
+        private DispatcherTimer _timer;
+        private int playerCount;
+        private int currentTimeLeft;
+
         public QustionWindow(Communicator comm, int player_count, int number_questions, int time_per_question)
         {
             InitializeComponent();
+            this.communicator = comm;
+            this.playerCount = player_count;
+            this.timePerQuestion = time_per_question;
 
-            // Example: set question and answers dynamically
-            SetQuestion("What is the capital of France?",new string[] { "Berlin", "Paris", "Rome", "London" });
+            while(number_questions != 0)
+            {
+                SetQuestion();
+                StartCountdown(time_per_question);
+            }
+
+            MessageBox.Show("finished Questions", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
-        private void SetQuestion(string question, string[] answers)
+        private void StartCountdown(int startTime)
         {
-            QuestionText.Text = question;
+            currentTimeLeft = startTime;
+            CountdownText.Text = "Time Left: " + currentTimeLeft.ToString();
 
-            // Shuffle answers if needed
-            // RandomizeArray(answers);
+            _timer = new DispatcherTimer();
+            _timer.Interval = TimeSpan.FromSeconds(1);
+            _timer.Tick += (s, e) =>
+            {
+                currentTimeLeft--;
+                if (currentTimeLeft > 0)
+                {
+                    CountdownText.Text = "Time Left: " + currentTimeLeft.ToString();
+                }
 
-            AnswerBtn1.Content = answers[0];
-            AnswerBtn2.Content = answers[1];
-            AnswerBtn3.Content = answers[2];
-            AnswerBtn4.Content = answers[3];
+                if (currentTimeLeft <= 0)
+                {
+                    _timer.Stop();
+                    CountdownText.Text = "Done!";
+                }
+
+            };
+
+            _timer.Start();
+        }
+
+        private void SetQuestion()
+        {
+            try
+            {
+                byte[] message = JsonSerializer.SerializeMessage((byte)GET_QUESTION_REQUEST_CODE, "");
+                communicator.Send(message);
+
+                byte[] responseBytes = communicator.Receive();
+                var deserializer = new JsonDeserializer(responseBytes);
+                GetQuestionResponse getStateResponse = deserializer.DeserializeContent<GetQuestionResponse>();
+
+                QuestionText.Text = getStateResponse.Question;
+
+                AnswerBtn1.Content = getStateResponse.Answers[0];
+                AnswerBtn2.Content = getStateResponse.Answers[1];
+                AnswerBtn3.Content = getStateResponse.Answers[2];
+                AnswerBtn4.Content = getStateResponse.Answers[3];
+            }
+            catch
+            {
+                MessageBox.Show("Error parsing room list response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
         }
 
         private void Answer_Click(object sender, RoutedEventArgs e)

@@ -96,10 +96,12 @@ namespace TriviaGUI
             //hasGameBegun = roomState.HasGameBegun;
             if(roomState.HasGameBegun)
             {
+                
                 QustionWindow qustionWindow = new QustionWindow(communicator, participants.Count, questionCount, timeLimitPerQuestion);
 
                 qustionWindow.Show();
                 this.Hide();
+                StopRefreshingThread();
             }
             else if(roomState.Players != null)
             {
@@ -121,7 +123,7 @@ namespace TriviaGUI
             isRunning = false;
             if (refreshThread != null && refreshThread.IsAlive)
             {
-                refreshThread.Join(); // Wait for thread to exit before proceeding
+                refreshThread = null;
             }
         }
     }

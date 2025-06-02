@@ -141,3 +141,10 @@ public class StartGameResponse
 {
     public int Status { get; set; }
 }
+
+public class GetQuestionResponse
+{
+    public int Status { get; set; }
+    public string Question { get; set; }
+    public Dictionary<int, string> Answers { get; set; }
+}

@@ -57,7 +57,7 @@ RequestResult RoomAdminRequestHandler::StartGame(RequestInfo info)
 	RequestResult reqRes;
 	StartGameResponse startGameRes;
 
-	Game newGame = m_handlerFactory.getGameManager().createGame(m_room);
+	Game& newGame = m_handlerFactory.getGameManager().createGame(m_room);
 	m_room.changeState(newGame.getGameId()); //here im changing the 
 
 

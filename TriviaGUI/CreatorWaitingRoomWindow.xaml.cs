@@ -71,6 +71,7 @@ namespace TriviaGUI
         private void StartGameBtn(object sender, RoutedEventArgs e)
         {
             string json = "starting game...";
+            StopRefreshingThread();
             byte[] closeRoomJson = JsonSerializer.SerializeMessage((byte)START_GAME_REQUEST_CODE, json);
 
             communicator.Send(closeRoomJson);
@@ -79,7 +80,7 @@ namespace TriviaGUI
             StartGameResponse startGameRes = deserializer.DeserializeContent<StartGameResponse>();
             if (startGameRes.Status == 1)
             {
-                MessageBox.Show("game startes successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                //MessageBox.Show("game startes successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
@@ -104,6 +105,7 @@ namespace TriviaGUI
                 //var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
                 var deserializer = new JsonDeserializer(responseBytes);
                 GetStateRoomResponse getStateResponse = deserializer.DeserializeContent<GetStateRoomResponse>();
+
                 return getStateResponse;
             }
             catch

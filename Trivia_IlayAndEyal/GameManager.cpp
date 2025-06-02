@@ -4,44 +4,32 @@ GameManager::GameManager(IDatabase* database)  : m_database(database)
 {
 }
 
-Game GameManager::createGame(Room room)
+Game& GameManager::createGame(Room& room)
 {
 	list<Question> questionsList = m_database->getQuestions(room.getRoomData().numOfQustionInGame);
 	vector<Question> questions(questionsList.begin(), questionsList.end());
 
+    const vector<LoggedUser>& users = room.getUsers();
 	map<LoggedUser, GameData> players;
-	for (auto it = room.getAllUsers().begin(); it != room.getAllUsers().end(); it++)
-	{
-		GameData data;
-		players[*it] = data;
-	}
+    for (const LoggedUser& user : users)
+    {
+        players[user] = GameData();
+    }
+
 	int gameId = generateGameID();
-	Game game(questions, players, gameId);
-	return game;
+    m_games[gameId] = Game(questions, players, gameId);
+    return m_games.at(gameId);
 }
 
-Game GameManager::getGame(int gameId)
+Game& GameManager::getGame(int gameId)
 {
-    for (auto it = m_games.begin(); it != m_games.end(); it++)
-    {
-        if (it->getGameId() == gameId)
-        {
-            return *it;
-        }
-    }
+    return m_games.at(gameId);
+    throw std::runtime_error("Game ID not found");
 }
 
 void GameManager::deleteGame(int gameId)
 {
-    for (auto it = m_games.begin(); it != m_games.end(); it++)
-    {
-        if (it->getGameId() == gameId)
-        {
-            submitGameStatsToDB(*it);
-            m_games.erase(it);
-            break;
-        }
-    }
+    m_games.erase(gameId);
 }
 
 void GameManager::submitGameStatsToDB(Game game)
@@ -57,13 +45,14 @@ unsigned int GameManager::generateGameID()
     unsigned int random_number;
     //vector<int> gameIds = m_database->getGameIds();
     vector<int> gameIds;
-    for (auto it = m_games.begin(); it != m_games.end(); it++)
+    for (const auto& pair : m_games)
     {
-        gameIds.push_back(it->getGameId());
+        gameIds.push_back(pair.first); 
     }
+
     if (gameIds.size() == maxNumberIdNumber)
     {
-        throw "Cannot Generate more games";
+        throw std::runtime_error("Cannot generate more games");
     }
 
     std::random_device rd;

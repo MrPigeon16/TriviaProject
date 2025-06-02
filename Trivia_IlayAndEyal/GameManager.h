@@ -17,8 +17,8 @@ public:
 
 	GameManager(IDatabase* database);
 
-	Game createGame(Room room);
-	Game getGame(int gameId);
+	Game& createGame(Room& room);
+	Game& getGame(int gameId);
 	void deleteGame(int gameId);
 
 	
@@ -31,7 +31,7 @@ private:
 
 	void submitGameStatsToDB(Game game);
 	unsigned int generateGameID();
-	vector<Game> m_games;
+	map<int, Game> m_games;
 	IDatabase* m_database;
 };
 

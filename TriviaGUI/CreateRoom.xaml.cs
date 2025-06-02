@@ -45,7 +45,7 @@ namespace TriviaGUI
             RoomData roomDataResponse = deserializer.DeserializeContent<RoomData>();
             if (roomDataResponse.Status == (int)SUCCESS)
             {
-                CreatorWaitingRoomWindow waitingRoom = new CreatorWaitingRoomWindow(communicator,menu,roomDataResponse.Name,roomDataResponse.MaxPlayers,roomDataResponse.NumOfQustionInGame,roomDataResponse.TimePerQustion);
+                CreatorWaitingRoomWindow waitingRoom = new CreatorWaitingRoomWindow(communicator,menu,roomDataResponse.Name, int.Parse(roomNumberOfPlayers), int.Parse(numOfQuestions), int.Parse(timePerQustion));
                 waitingRoom.Show();
                 this.Close();
             }

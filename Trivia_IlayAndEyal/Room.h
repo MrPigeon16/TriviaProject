@@ -14,6 +14,7 @@ public:
 	void removeUser(LoggedUser user);
 	void changeState(int num);
 	vector<string> getAllUsers();
+	const vector<LoggedUser>& getUsers() const;
 	RoomData getRoomData();
 
 	RoomData m_metadata;

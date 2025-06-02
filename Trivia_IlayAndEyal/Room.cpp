@@ -53,6 +53,11 @@ vector<string> Room::getAllUsers()
 	return allUsers;
 }
 
+const vector<LoggedUser>& Room::getUsers() const
+{
+	return m_users;
+}
+
 RoomData Room::getRoomData()
 {
 	return this->m_metadata;

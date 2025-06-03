@@ -13,6 +13,7 @@ namespace TriviaGUI
         private int timePerQuestion;
         private DispatcherTimer _timer;
         private int playerCount;
+        private int questionCount;
         private int currentTimeLeft;
 
         public QustionWindow(Communicator comm, int player_count, int number_questions, int time_per_question)
@@ -21,14 +22,27 @@ namespace TriviaGUI
             this.communicator = comm;
             this.playerCount = player_count;
             this.timePerQuestion = time_per_question;
+            this.questionCount = number_questions;
 
-            while(number_questions != 0)
+            this.Loaded += QustionWindow_Loaded;
+        }
+
+        private void QustionWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            AskNextQuestion();
+        }
+
+
+        private void AskNextQuestion()
+        {
+            if (questionCount == 0)
             {
-                SetQuestion();
-                StartCountdown(time_per_question);
+                MessageBox.Show("Finished Questions", "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+
             }
 
-            MessageBox.Show("finished Questions", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            SetQuestion();
+            StartCountdown(timePerQuestion);
         }
 
         private void StartCountdown(int startTime)
@@ -50,6 +64,7 @@ namespace TriviaGUI
                 {
                     _timer.Stop();
                     CountdownText.Text = "Done!";
+                    AskNextQuestion();
                 }
 
             };
@@ -74,6 +89,7 @@ namespace TriviaGUI
                 AnswerBtn2.Content = getStateResponse.Answers[1];
                 AnswerBtn3.Content = getStateResponse.Answers[2];
                 AnswerBtn4.Content = getStateResponse.Answers[3];
+                questionCount--;
             }
             catch
             {

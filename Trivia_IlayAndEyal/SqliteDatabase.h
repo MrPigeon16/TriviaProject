@@ -33,6 +33,7 @@ public:
 	int getPlayersScore(string name) override;
 	vector<string> getHighScores() override;
 	int submitGameStatistics(GameData metadata, LoggedUser user) override;
+	bool doesTableExist(string name) override;
 	//vector<int> getGameIds() override;
 	//void removeGame(int gameId) override;
 

@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Threading;
 using static TriviaGUI.respondsCodes.resCodes;
 using static TriviaGUI.requestCodes.reqCodes;
+using Newtonsoft.Json;
 
 namespace TriviaGUI
 {
@@ -62,8 +63,10 @@ namespace TriviaGUI
 
                 if (currentTimeLeft <= 0)
                 {
-                    _timer.Stop();
+                    _timer.Interval = TimeSpan.FromSeconds(3);
+                    //need to add somthing thar shows which button was correct
                     CountdownText.Text = "Done!";
+                    _timer.Stop();
                     AskNextQuestion();
                 }
 
@@ -102,7 +105,27 @@ namespace TriviaGUI
         {
             if (sender is Button btn)
             {
-                MessageBox.Show($"You selected: {btn.Content}");
+                try
+                {
+                    int ansNum = btn.Name[Name.Length - 1];
+
+                    string json = JsonConvert.SerializeObject(new
+                    {
+                        answerId = ansNum
+                    });
+
+                    byte[] message = JsonSerializer.SerializeMessage((byte)SUBMIT_ANSWER_REQUEST_CODE, json);
+                    communicator.Send(message);
+
+                    byte[] responseBytes = communicator.Receive();
+                    var deserializer = new JsonDeserializer(responseBytes);
+                    SubmitAnswerResponse getStateResponse = deserializer.DeserializeContent<SubmitAnswerResponse>();
+
+                }
+                catch
+                {
+                    MessageBox.Show("Error parsing room list response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
 

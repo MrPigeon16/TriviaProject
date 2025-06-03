@@ -63,7 +63,7 @@ RequestResult GameRequestHandler::getQuestion(RequestInfo info)
 	getQuestionRes.answers = m;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(getQuestionRes);
-	reqRes.newNextHandler = this;
+	reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_game);
 	return reqRes;
 	
 }
@@ -84,7 +84,7 @@ RequestResult GameRequestHandler::submitAnswer(RequestInfo info)
 	submitAnswersRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(submitAnswersRes);
-	reqRes.newNextHandler = this;
+	reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_game);
 	return reqRes;
 }
 

@@ -91,22 +91,27 @@ namespace TriviaGUI
 
             qustionWindow.Show();
             this.Hide();
+            
         }
 
         private GetStateRoomResponse getRoomState()
         {
             try
             {
-                byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, "");
-                communicator.Send(message);
+                if(isRunning)
+                {
+                    byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, "");
+                    communicator.Send(message);
 
-                byte[] responseBytes = communicator.Receive();
-                //string json = new JsonDeserializer(responseBytes).JsonContent;
-                //var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
-                var deserializer = new JsonDeserializer(responseBytes);
-                GetStateRoomResponse getStateResponse = deserializer.DeserializeContent<GetStateRoomResponse>();
+                    byte[] responseBytes = communicator.Receive();
+                    //string json = new JsonDeserializer(responseBytes).JsonContent;
+                    //var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
+                    var deserializer = new JsonDeserializer(responseBytes);
+                    GetStateRoomResponse getStateResponse = deserializer.DeserializeContent<GetStateRoomResponse>();
 
-                return getStateResponse;
+                    return getStateResponse;
+                }
+                return null;
             }
             catch
             {
@@ -127,11 +132,14 @@ namespace TriviaGUI
 
         private void LoadRoomState()
         {
-            GetStateRoomResponse roomState = getRoomState();
-            participants = roomState.Players;
-            if (roomState.Players != null)
+            if(isRunning)
             {
-                UpdateParticipants(roomState.Players);
+                GetStateRoomResponse roomState = getRoomState();
+                participants = roomState.Players;
+                if (roomState.Players != null)
+                {
+                    UpdateParticipants(roomState.Players);
+                }
             }
         }
 
@@ -147,10 +155,7 @@ namespace TriviaGUI
         private void StopRefreshingThread()
         {
             isRunning = false;
-            if (refreshThread != null && refreshThread.IsAlive)
-            {
-                refreshThread.Join(); // Wait for thread to exit before proceeding
-            }
+            refreshThread = null;
         }
 
     }

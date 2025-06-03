@@ -20,10 +20,13 @@ public:
 	int getCorrectAnswerId();
 	void printQuestion();
 
+
 private:
 	vector<string> m_possibleAnswers;
 	string m_question;
 	int m_correctAnsId;
 	
 };
+
+bool operator==(Question& lhs, Question& rhs);
 

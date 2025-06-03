@@ -18,6 +18,12 @@ namespace TriviaGUI
         public string Password { get; set; }
     }
 
+    public class SubmitAnswerRequest
+    {
+        public int answerId { get; set; }
+    }
+
+
     public class SignupRequest
     {
         public string Username { get; set; }

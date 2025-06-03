@@ -43,3 +43,10 @@ void Question::printQuestion()
 		cout << m_possibleAnswers[i] << endl;
 	}
 }
+
+bool operator==(Question& lhs, Question& rhs)
+{
+	return lhs.getQuestion() == rhs.getQuestion() &&
+		lhs.getPossibleAnswers() == rhs.getPossibleAnswers() &&
+		lhs.getCorrectAnswerId() == rhs.getCorrectAnswerId();
+}

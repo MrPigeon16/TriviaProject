@@ -280,16 +280,90 @@ vector<string> SqliteDatabase::getHighScores()
 
 int SqliteDatabase::submitGameStatistics(GameData metadata, LoggedUser user)
 {
+	if (doesTableExist(user.getUsername()))
+	{
+		int correctAnsCount = getNumberOfCorrectAnswers(user.getUsername());
+		int avgAnswerTime = getPlayerAverageAnswerTime(user.getUsername());
+		int numOfPlayedGames = getNumberOfPlayerGames(user.getUsername());
+		int totalAnsNum = getNumberOfToatlAnswers(user.getUsername());
+		int playerHighScore = getPlayersScore(user.getUsername());
+
+		correctAnsCount += metadata.correctAnswerCount;
+		numOfPlayedGames++;
+		totalAnsNum += metadata.correctAnswerCount + metadata.wrongAnswerCount;
+		if (playerHighScore < ((15 - metadata.avgAnswerTime / 2) * ((metadata.correctAnswerCount / (metadata.correctAnswerCount + metadata.wrongAnswerCount)) * 100)))
+		{
+			playerHighScore = (15 - metadata.avgAnswerTime / 2) * ((metadata.correctAnswerCount / (metadata.correctAnswerCount + metadata.wrongAnswerCount)) * 100);
+		}
+		avgAnswerTime = ((avgAnswerTime * (numOfPlayedGames - 1)) + metadata.avgAnswerTime) / numOfPlayedGames;
+
+
+		char* errMessage = nullptr;
+		string tempStr = "UPDATE STATISTICS SET AVG_TURN_TIME = " + to_string(avgAnswerTime)
+			+ ", CORRECT_ANS_NUM = " + to_string(correctAnsCount) 
+			+ ", TOTAL_ANS_NUM = " + to_string(totalAnsNum) 
+			+ ", GAMES_PLAYED = " + to_string(numOfPlayedGames) 
+			+ ", HIGH_SCORE = " + to_string(playerHighScore) +
+			" WHERE USER = '" + user.getUsername() + "';";
+
+		const char* sqlUsers = tempStr.c_str();
+
+		int res = sqlite3_exec(dbPtr, sqlUsers, nullptr, nullptr, &errMessage);
+		if (res != SQLITE_OK)
+		{
+			cout << "BAD updateUserStats: " << errMessage << endl;
+			return 0;
+		}
+	}
+	else
+	{
+		int playerHighScore = (15 - metadata.avgAnswerTime / 2) * ((metadata.correctAnswerCount / (metadata.correctAnswerCount + metadata.wrongAnswerCount)) * 100);
+
+		char* errMessage = nullptr;
+		string tempStr = "INSERT INTO STATISTICS VALUES(" 
+			+ user.getUsername() 
+			+ ", '" + to_string(metadata.avgAnswerTime) 
+			+ ", '" + to_string(metadata.correctAnswerCount) 
+			+ ", '" + to_string(metadata.correctAnswerCount + metadata.wrongAnswerCount) 
+			+ ", '" + to_string(1)
+			+ ", '" + to_string(playerHighScore)
+			+ "');";
+
+		const char* sqlUsers = tempStr.c_str();
+
+		int res = sqlite3_exec(dbPtr, sqlUsers, nullptr, nullptr, &errMessage);
+		if (res != SQLITE_OK)
+		{
+			cout << "BAD createUser: " << errMessage << endl;
+		}
+	}
+	 
+
+	return 1;
+}
+
+bool SqliteDatabase::doesTableExist(string name)
+{
+	int rval = 0;
 	char* errMessage = nullptr;
-	string tempStr = "INSERT INTO STATISTICS VALUES(" + user.getUsername() + ", '" + to_string(metadata.avgAnswerTime) + ", '" + to_string(metadata.correctAnswerCount) + ", '" + to_string(metadata.avgAnswerTime) + "');";
+	string tempStr = "SELECT COUNT(*) FROM STATISTICS WHERE NAME = '" + name + "';";
 	const char* sqlUsers = tempStr.c_str();
 
-	int res = sqlite3_exec(dbPtr, sqlUsers, nullptr, nullptr, &errMessage);
+	int tableExist = -1;
+	int* tableExistPtr = &tableExist;
+	int res = sqlite3_exec(dbPtr, sqlUsers, GetSingleNumber, tableExistPtr, &errMessage);
 	if (res != SQLITE_OK)
 	{
-		cout << "BAD createUser: " << errMessage << endl;
+		cout << "BAD DoesUserExist: " << errMessage << endl;
+		return rval;
 	}
-	return 1;
+
+	//this is in case there are multiple users with the same name we still want to return one
+	if (tableExist)
+	{
+		return true;
+	}
+	return false;
 }
 
 
@@ -308,7 +382,7 @@ vector<int> SqliteDatabase::getGameIds()
 	if (res != SQLITE_OK)
 	{
 		cout << "BAD GetGameIds: " << errMessage << endl;
-		throw std::exception("baddddd");
+		throw exception("baddddd");
 	}
 
 	return gameIds;
@@ -325,7 +399,7 @@ void SqliteDatabase::removeGame(int gameId)
 	if (res != SQLITE_OK)
 	{
 		cout << "BAD removeGame: " << errMessage << endl;
-		throw std::exception("baddddd");
+		throw exception("baddddd");
 	}
 }
 */

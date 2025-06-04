@@ -15,12 +15,13 @@ namespace TriviaGUI
         private int questionCount;
         private int timeLimitPerQuestion;
         private List<string> participants;
+        Menu menu;
         //private int hasGameBegun = 0;
         private bool isRunning = true;
         private Thread refreshThread;
 
 
-        public PlayerJoinRoomWaiting(Communicator comm, string roomName, int questionCount, int timeLimitPerQuestion /*List<string> participants*/)
+        public PlayerJoinRoomWaiting(Communicator comm, Menu prevMenu, string roomName, int questionCount, int timeLimitPerQuestion /*List<string> participants*/)
         {
             this.communicator = comm;
             InitializeComponent();
@@ -29,6 +30,7 @@ namespace TriviaGUI
             this.roomName = roomName;
             this.questionCount = questionCount;
             this.timeLimitPerQuestion = timeLimitPerQuestion;
+            this.menu = prevMenu;
             //this.participants = participants;
 
             SetupUI();
@@ -97,7 +99,7 @@ namespace TriviaGUI
             if(roomState.HasGameBegun)
             {
                 
-                QustionWindow qustionWindow = new QustionWindow(communicator, participants.Count, questionCount, timeLimitPerQuestion);
+                QustionWindow qustionWindow = new QustionWindow(communicator, menu, participants.Count, questionCount, timeLimitPerQuestion);
 
                 qustionWindow.Show();
                 this.Hide();

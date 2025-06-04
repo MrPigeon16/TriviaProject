@@ -84,6 +84,7 @@ namespace TriviaGUI
 
                     PlayerJoinRoomWaiting playerJoinRoomWaiting = new PlayerJoinRoomWaiting(
                         communicator,
+                        menu,
                         selectedRoom.Name,
                         selectedRoom.NumOfQustionInGame,                        //selectedRoom.NumOfQustionInGame
                         selectedRoom.TimePerQustion

@@ -16,14 +16,18 @@ namespace TriviaGUI
         private int playerCount;
         private int questionCount;
         private int currentTimeLeft;
+        private bool flag = true;
+        private Menu menu;
+        private string tempAns;
 
-        public QustionWindow(Communicator comm, int player_count, int number_questions, int time_per_question)
+        public QustionWindow(Communicator comm, Menu previousMenu, int player_count, int number_questions, int time_per_question)
         {
             InitializeComponent();
             this.communicator = comm;
             this.playerCount = player_count;
             this.timePerQuestion = time_per_question;
             this.questionCount = number_questions;
+            this.menu = previousMenu;
 
             this.Loaded += QustionWindow_Loaded;
         }
@@ -39,11 +43,17 @@ namespace TriviaGUI
             if (questionCount == 0)
             {
                 MessageBox.Show("Finished Questions", "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                BestScores bestScoreWindow = new BestScores(communicator, menu);
 
+                bestScoreWindow.Show();
+                this.Hide();
             }
-
-            SetQuestion();
-            StartCountdown(timePerQuestion);
+            else
+            {
+                flag = true;
+                SetQuestion();
+                StartCountdown(timePerQuestion);
+            }
         }
 
         private void StartCountdown(int startTime)
@@ -107,20 +117,29 @@ namespace TriviaGUI
             {
                 try
                 {
-                    int ansNum = btn.Name[Name.Length - 1];
-
-                    string json = JsonConvert.SerializeObject(new
+                    if (flag)
                     {
-                        answerId = ansNum
-                    });
+                        int ansNum = btn.Name[btn.Name.Length - 1];
 
-                    byte[] message = JsonSerializer.SerializeMessage((byte)SUBMIT_ANSWER_REQUEST_CODE, json);
-                    communicator.Send(message);
+                        string json = JsonConvert.SerializeObject(new
+                        {
+                            answerId = ansNum
+                        });
 
-                    byte[] responseBytes = communicator.Receive();
-                    var deserializer = new JsonDeserializer(responseBytes);
-                    SubmitAnswerResponse getStateResponse = deserializer.DeserializeContent<SubmitAnswerResponse>();
+                        byte[] message = JsonSerializer.SerializeMessage((byte)SUBMIT_ANSWER_REQUEST_CODE, json);
+                        communicator.Send(message);
 
+                        byte[] responseBytes = communicator.Receive();
+                        var deserializer = new JsonDeserializer(responseBytes);
+                        SubmitAnswerResponse getStateResponse = deserializer.DeserializeContent<SubmitAnswerResponse>();
+                        MessageBox.Show("You Chose: " + btn.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                        tempAns = btn.Content.ToString();
+                        flag = false;
+                    }
+                    else
+                    {
+                        MessageBox.Show("You already chose: " + tempAns, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
                 }
                 catch
                 {

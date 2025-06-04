@@ -358,7 +358,6 @@ bool SqliteDatabase::doesTableExist(string name)
 		return rval;
 	}
 
-	//this is in case there are multiple users with the same name we still want to return one
 	if (tableExist)
 	{
 		return true;

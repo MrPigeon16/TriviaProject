@@ -96,7 +96,7 @@ RequestResult GameRequestHandler::getGameResult(RequestInfo info)
 
 	Question q = m_game.getQuestionForUser(m_user);
 	//if correct answer id != -1 then there are still questions left and the  game hasnt ended and we return 0
-	if (q.getCorrectAnswerId() != -1)
+	if (q.getCorrectAnswerId() == -1)
 	{
 		getGameResultRes.status = 0;
 		return reqRes;

@@ -29,7 +29,7 @@ namespace TriviaGUI
         private bool isRunning = true;
         private Thread refreshThread;
 
-        public CreatorWaitingRoomWindow(Communicator comm, Menu previousMenu,string theRoomName ,int max_players, int number_questions, int time_per_question)
+        public CreatorWaitingRoomWindow(Communicator comm, Menu previousMenu, string theRoomName ,int max_players, int number_questions, int time_per_question)
         {
             InitializeComponent();
             this.communicator = comm;
@@ -87,7 +87,7 @@ namespace TriviaGUI
                 MessageBox.Show("Failed to start the game. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
-            QustionWindow qustionWindow = new QustionWindow(communicator, participants.Count, questionCount, timePerQuestion);
+            QustionWindow qustionWindow = new QustionWindow(communicator, menu, participants.Count, questionCount, timePerQuestion);
 
             qustionWindow.Show();
             this.Hide();

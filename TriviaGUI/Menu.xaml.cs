@@ -48,7 +48,7 @@ namespace TriviaGUI
 
         private void ClickBestScoresBtn(object sender, RoutedEventArgs e)
         {
-            bestScores bestScoresWindow = new bestScores(communicator, this);
+            BestScores bestScoresWindow = new BestScores(communicator, this);
             bestScoresWindow.Show();
             this.Hide();
         }

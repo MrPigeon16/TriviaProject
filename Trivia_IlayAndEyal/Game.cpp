@@ -10,28 +10,35 @@ Game::Game(vector<Question> questions, map<LoggedUser, GameData> players, int ga
 
 Question Game::getQuestionForUser(LoggedUser user)
 {
-	int index = -1;
-	for (int i = 0; i < m_players.size(); ++i) {
-		if (m_questions[i] == m_players[user].currentQuestion) 
-		{
-			index = i;
-			break;
-		}
-	}
+    // If this is the first call for this user, assign them the first question
+    if (m_players[user].currentQuestion == m_questions[0])
+    {
+        if (!m_questions.empty())
+        {
+            m_players[user].currentQuestion = m_questions[0];
+            return m_questions[0];
+        }
+    }
 
-	Question q;
-	if (!m_questions.empty())
-	{
-		q = m_questions[index + 1];
-	}
-	else
-	{
-		return q;
-	}
+    // Find current question index
+    int index = -1;
+    for (int i = 0; i < m_questions.size(); ++i)
+    {
+        if (m_questions[i] == m_players[user].currentQuestion)
+        {
+            index = i;
+            break;
+        }
+    }
 
-	m_players[user].currentQuestion = q; // i think  this is to know which question we need to return an answer to in the future but im not sure
-
-	return q;
+    // Get the next question
+    if (index != -1 && index + 1 < m_questions.size())
+    {
+        m_players[user].currentQuestion = m_questions[index + 1];
+        return m_questions[index + 1];
+    }
+    Question empty;
+	return empty;
 }
 
 void Game::submitAnswer(LoggedUser user, int answer)

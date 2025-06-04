@@ -154,3 +154,23 @@ public class GetQuestionResponse
     public string Question { get; set; }
     public Dictionary<int, string> Answers { get; set; }
 }
+
+public class PlayerResult
+{
+    public string userName { get; set; }
+    public int correctAnsCount { get; set; }
+    public int wrongAnsCount { get; set; }
+    public int averageAnswerTime { get; set; }
+}
+
+public class GetGameResultRespone
+{
+    public int Status { get; set; }
+    public List<PlayerResult> results { get; set; }
+}
+public class SubmitAnswerResponse
+{
+    public int Status { get; set; }
+
+    public int correctAnsId { get; set; }
+}

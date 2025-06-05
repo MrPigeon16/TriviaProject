@@ -61,12 +61,11 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 {
 	try
 	{
-		IRequestHandler* hand;
 		RequestInfo reqInfo;
 		RequestResult reqRes;
 		
-		time_t currentTime;
 		bool RUNNING = true;
+		std::srand(static_cast<unsigned int>(std::time(nullptr)));
 		while(RUNNING)
 		{ 
 			//get all socket info

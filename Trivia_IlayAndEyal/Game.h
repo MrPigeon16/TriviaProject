@@ -11,7 +11,7 @@ public:
 	Game(vector<Question> questions, map<LoggedUser, GameData> players, int gameId);
 
 	Question getQuestionForUser(LoggedUser user);
-	void submitAnswer(LoggedUser user, int answer);
+	void submitAnswer(LoggedUser user, int answer, float avgTime);
 	void removePlayer(LoggedUser user);
 	int getGameId();
 	map<LoggedUser, GameData> getGameData();

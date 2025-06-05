@@ -18,7 +18,7 @@ namespace TriviaGUI
             this.username = user;
             RoomName.Text = "room1";
             NumOfPlayer.Text = "5";
-            Time.Text = "30";
+            Time.Text = "10";
             NumberOfQuestions.Text = "6";
         }
 

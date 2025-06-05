@@ -283,7 +283,7 @@ int SqliteDatabase::submitGameStatistics(GameData metadata, LoggedUser user)
 	if (doesTableExist(user.getUsername()))
 	{
 		int correctAnsCount = getNumberOfCorrectAnswers(user.getUsername());
-		int avgAnswerTime = getPlayerAverageAnswerTime(user.getUsername());
+		float avgAnswerTime = getPlayerAverageAnswerTime(user.getUsername());
 		int numOfPlayedGames = getNumberOfPlayerGames(user.getUsername());
 		int totalAnsNum = getNumberOfToatlAnswers(user.getUsername());
 		int playerHighScore = getPlayersScore(user.getUsername());

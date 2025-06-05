@@ -38,7 +38,7 @@ int GetPictureList(void* data, int argc, char** argv, char** azColName)
 int GetAvgTurnTime(void* data, int argc, char** argv, char** azColName)
 {
     float* idPtr = static_cast<float*>(data); //this is a pointer to the fourth var of the exec request
-    *idPtr = std::atoi(argv[0]);
+    *idPtr = std::stof(argv[0]);
     return 0;
 }
 

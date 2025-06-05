@@ -35,6 +35,7 @@ RequestResult GameRequestHandler::handleRequest(RequestInfo info)
 		return getGameResult(info);
 	default:
 		cout << "GameRequestHandler::handleRequest bad code" << endl;
+		return RequestResult();
 	}
 }
 
@@ -77,7 +78,7 @@ RequestResult GameRequestHandler::submitAnswer(RequestInfo info)
 
 	SubmitAnswerRequest submitAnswerReq = JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(info.messageContenct);
 
-	m_game.submitAnswer(m_user, submitAnswerReq.answerId);
+	m_game.submitAnswer(m_user, submitAnswerReq.answerId, submitAnswerReq.avgAnsTime);
 
 	//i think it want the current question correct id but im not sure
 	submitAnswersRes.correctAnswer = m_game.getUserGameData(m_user).currentQuestion.getCorrectAnswerId();
@@ -96,7 +97,7 @@ RequestResult GameRequestHandler::getGameResult(RequestInfo info)
 
 	Question q = m_game.getQuestionForUser(m_user);
 	//if correct answer id != -1 then there are still questions left and the  game hasnt ended and we return 0
-	if (q.getCorrectAnswerId() == -1)
+	if (q.getCorrectAnswerId() != -1)
 	{
 		getGameResultRes.status = 0;
 		return reqRes;

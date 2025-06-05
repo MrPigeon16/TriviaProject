@@ -42,6 +42,7 @@ RequestResult MenuRequestHandler::handleRequest(RequestInfo info)
 		return createRoom(info);
 	default:
 		cout << "ERROR: MenuRequestHandler::handleRequest bad code" << endl;
+		return RequestResult();
 	}
 }
 

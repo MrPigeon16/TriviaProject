@@ -40,7 +40,7 @@
         <!-- Time Per Question -->
         <StackPanel Grid.Row="3" Margin="20,10" Orientation="Vertical">
             <TextBlock Text="Time Per Question:" FontSize="25" Foreground="#FFD700"/>
-            <TextBox Name="Time" FontSize="20" Background="#2D2D44" Foreground="White" Text="30"/>
+            <TextBox Name="Time" FontSize="20" Background="#2D2D44" Foreground="White" Text="5"/>
         </StackPanel>
 
         <!-- Number of Questions -->

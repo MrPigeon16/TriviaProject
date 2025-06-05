@@ -93,6 +93,7 @@ SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerReques
 	string vectorData(buffer.begin(), buffer.end());
 	json parseding = json::parse(vectorData); //create the json format to create the struct
 	submitAnswerReq.answerId = parseding["answerId"];
+	submitAnswerReq.avgAnsTime = parseding["avgAnsTime"];
 
 	return submitAnswerReq;
 }

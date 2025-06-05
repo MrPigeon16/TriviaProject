@@ -25,9 +25,10 @@ namespace TriviaGUI
 
             int counter = 1;
             var bestPlayers = new List<Player>();
+
             foreach (PlayerResult player in gameResult.results)
             {
-                bestPlayers.Add(new Player { Rank = counter, Username = player.userName, Score = (15 - player.averageAnswerTime / 2) * ((player.correctAnsCount / (player.correctAnsCount + player.wrongAnsCount)) * 100) });
+                bestPlayers.Add(new Player { Rank = counter, Username = player.userName, Score = (int)Math.Round((15 - player.averageAnswerTime / 2) * (((float)player.correctAnsCount / ((float)player.correctAnsCount + (float)player.wrongAnsCount)) * 100)) });
             }
 
             BestPlayersListView.ItemsSource = bestPlayers;

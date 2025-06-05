@@ -122,7 +122,7 @@ typedef struct GameData
 	Question currentQuestion;
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;
-	unsigned int avgAnswerTime;
+	float avgAnswerTime;
 
 }GameData;
 
@@ -132,7 +132,7 @@ typedef struct PlayerResults
 	string username;
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;
-	unsigned int avgAnswerTime;
+	float avgAnswerTime;
 } PlayerResults;
 
 
@@ -326,6 +326,7 @@ typedef struct  CreateRoomRequest
 typedef struct SubmitAnswerRequest
 {
 	unsigned int answerId;
+	float avgAnsTime;
 
 } SubmitAnswerRequest;
 

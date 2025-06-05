@@ -162,8 +162,8 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetG
 	{
 		json jsonPlayer;
 		jsonPlayer["username"] = result.username;
-		jsonPlayer["correctAnswerCount"] = result.correctAnswerCount;
-		jsonPlayer["wrongAnswerCount"] = result.wrongAnswerCount;
+		jsonPlayer["correctAnsCount"] = result.correctAnswerCount;
+		jsonPlayer["wrongAnsCount"] = result.wrongAnswerCount;
 		jsonPlayer["averageAnswerTime"] = result.avgAnswerTime;
 		j["results"].push_back(jsonPlayer);
 	}

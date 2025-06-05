@@ -13,7 +13,11 @@ Game& GameManager::createGame(Room& room)
 	map<LoggedUser, GameData> players;
     for (const LoggedUser& user : users)
     {
-        players[user] = GameData();
+        GameData gd;
+        gd.correctAnswerCount = -1;
+        gd.wrongAnswerCount = 0;
+        gd.avgAnswerTime = 0;
+        players[user] = gd;
     }
 
 	int gameId = generateGameID();

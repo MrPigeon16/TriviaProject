@@ -21,6 +21,7 @@ namespace TriviaGUI
     public class SubmitAnswerRequest
     {
         public int answerId { get; set; }
+        public float avgAnsTime { get; set; }
     }
 
 
@@ -160,7 +161,7 @@ public class PlayerResult
     public string userName { get; set; }
     public int correctAnsCount { get; set; }
     public int wrongAnsCount { get; set; }
-    public int averageAnswerTime { get; set; }
+    public float averageAnswerTime { get; set; }
 }
 
 public class GetGameResultRespone
@@ -171,6 +172,5 @@ public class GetGameResultRespone
 public class SubmitAnswerResponse
 {
     public int Status { get; set; }
-
-    public int correctAnsId { get; set; }
+    public int correctAnswer { get; set; }
 }

@@ -6,7 +6,6 @@ Question::Question() : m_correctAnsId(-1)
 
 Question::Question(string question, string ans1, string ans2, string ans3, string correctAns) : m_question(question)
 {
-	std::srand(static_cast<unsigned int>(std::time(0)));
 	int randNum = (std::rand() % 4); //generates a number from 0 to 3
 	m_correctAnsId = randNum;
 	m_possibleAnswers.resize(4);

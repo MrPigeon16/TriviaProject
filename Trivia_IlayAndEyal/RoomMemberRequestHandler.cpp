@@ -44,7 +44,10 @@ RequestResult RoomMemberRequestHandler::handleRequest(RequestInfo info)
 		return GetRoomState(info);
 	default:
 		cout << "ERROR: RoomMemberRequestHandler::handleRequest bad code" << endl;
+		return RequestResult();
 	}
+
+	
 }
 
 /*

@@ -11,11 +11,12 @@ Game::Game(vector<Question> questions, map<LoggedUser, GameData> players, int ga
 Question Game::getQuestionForUser(LoggedUser user)
 {
     // If this is the first call for this user, assign them the first question
-    if (m_players[user].currentQuestion == m_questions[0])
+    if (m_players[user].correctAnswerCount == -1)
     {
         if (!m_questions.empty())
         {
             m_players[user].currentQuestion = m_questions[0];
+            m_players[user].correctAnswerCount = 0;
             return m_questions[0];
         }
     }
@@ -41,7 +42,7 @@ Question Game::getQuestionForUser(LoggedUser user)
 	return empty;
 }
 
-void Game::submitAnswer(LoggedUser user, int answer)
+void Game::submitAnswer(LoggedUser user, int answer, float avgTime)
 {
 	if (answer == m_players[user].currentQuestion.getCorrectAnswerId())
 	{
@@ -51,6 +52,9 @@ void Game::submitAnswer(LoggedUser user, int answer)
 	{
 		m_players[user].wrongAnswerCount++;
 	}
+
+    int numOfPlayedGames = m_players[user].wrongAnswerCount + m_players[user].correctAnswerCount;
+    m_players[user].avgAnswerTime = ((m_players[user].avgAnswerTime * (numOfPlayedGames - 1)) + avgTime) / numOfPlayedGames;
 }
 
 

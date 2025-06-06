@@ -43,7 +43,8 @@ RequestResult RoomAdminRequestHandler::closeRoom(RequestInfo info)
 {
 	RequestResult reqRes;
 	CloseRoomResponse closeRoomRes;
-
+	
+	this->m_room.removeUser(this->m_user);
 	m_roomManager.deleteRoom(m_room.getRoomData().id);
 	closeRoomRes.status = 1;
 

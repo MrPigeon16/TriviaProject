@@ -33,26 +33,37 @@ namespace TriviaGUI
 
         private void LoadRooms()
         {
-            var selectedRoom = RoomsListBox.SelectedItem as RoomData;
-            int? selectedRoomId = selectedRoom?.ID;
+            var selectedRoomId = (RoomsListBox.SelectedItem as RoomData)?.ID;
 
             var rooms = getAllRoom();
-            if (rooms != null)
+            if (rooms == null || rooms.Count == 0)
             {
                 RoomsListBox.ItemsSource = null;
-                RoomsListBox.ItemsSource = rooms;
+                PlayersListBox.ItemsSource = null;
+                return;
+            }
 
-                if (selectedRoomId.HasValue)
+            RoomsListBox.ItemsSource = rooms;
+
+            if (selectedRoomId.HasValue)
+            {
+                var roomToSelect = rooms.FirstOrDefault(r => r.ID == selectedRoomId.Value);
+                if (roomToSelect != null)
                 {
-                    var roomToSelect = rooms.FirstOrDefault(r => r.ID == selectedRoomId.Value);
-                    if (roomToSelect != null)
-                    {
-                        RoomsListBox.SelectedItem = roomToSelect;
-                        UpdatePlayerListIfSameRoom(roomToSelect.ID);
-                    }
+                    RoomsListBox.SelectedItem = roomToSelect;
+                    UpdatePlayerList(roomToSelect.ID);
+                }
+                else
+                {
+                    PlayersListBox.ItemsSource = null;
                 }
             }
+            else
+            {
+                PlayersListBox.ItemsSource = null;
+            }
         }
+
 
         private void UpdatePlayerList(int roomId)
         {

@@ -50,6 +50,7 @@ namespace TriviaGUI
 
         private void CloseRoomBtn(object sender, RoutedEventArgs e)
         {
+            StopRefreshingThread();
             string json = "Closing room...";
             byte[] closeRoomJson = JsonSerializer.SerializeMessage((byte)CLOSE_ROOM_REQUEST_CODE, json);
 

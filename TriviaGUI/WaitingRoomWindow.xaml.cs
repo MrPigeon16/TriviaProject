@@ -7,6 +7,8 @@ using System.Collections.Generic;
 using System.Threading;
 using Newtonsoft.Json.Linq;
 using System.Windows.Media;
+using System;
+using System.Linq;
 
 namespace TriviaGUI
 {
@@ -21,7 +23,7 @@ namespace TriviaGUI
         {
             this.communicator = comm;
             this.menu = previousMenu;
-            InitializeComponent(); 
+            InitializeComponent();
             LoadRooms();
 
             refreshThread = new Thread(refreshingData);
@@ -31,26 +33,61 @@ namespace TriviaGUI
 
         private void LoadRooms()
         {
+            var selectedRoomId = (RoomsListBox.SelectedItem as RoomData)?.ID;
+
             var rooms = getAllRoom();
-            if (rooms != null)
+            if (rooms == null || rooms.Count == 0)
             {
                 RoomsListBox.ItemsSource = null;
-                RoomsListBox.ItemsSource = rooms;
+                PlayersListBox.ItemsSource = null;
+                return;
+            }
+
+            RoomsListBox.ItemsSource = rooms;
+
+            if (selectedRoomId.HasValue)
+            {
+                var roomToSelect = rooms.FirstOrDefault(r => r.ID == selectedRoomId.Value);
+                if (roomToSelect != null)
+                {
+                    RoomsListBox.SelectedItem = roomToSelect;
+                    UpdatePlayerList(roomToSelect.ID);
+                }
+                else
+                {
+                    PlayersListBox.ItemsSource = null;
+                }
+            }
+            else
+            {
+                PlayersListBox.ItemsSource = null;
+            }
+        }
+
+
+        private void UpdatePlayerList(int roomId)
+        {
+            var playerResponse = GetPlayersInRoom(roomId);
+            if (playerResponse?.Players != null)
+            {
+                PlayersListBox.ItemsSource = null;
+                PlayersListBox.ItemsSource = playerResponse.Players;
+            }
+        }
+
+        private void UpdatePlayerListIfSameRoom(int previousRoomId)
+        {
+            if (RoomsListBox.SelectedItem is RoomData currentRoom && currentRoom.ID == previousRoomId)
+            {
+                UpdatePlayerList(currentRoom.ID);
             }
         }
 
         private void RoomsListBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
-            PlayersListBox.Items.Clear();
-
             if (RoomsListBox.SelectedItem is RoomData selectedRoom)
             {
-                var playerResponse = GetPlayersInRoom(selectedRoom.ID);
-                if (playerResponse?.Players != null)
-                {
-                    foreach (var player in playerResponse.Players)
-                        PlayersListBox.Items.Add(player);
-                }
+                UpdatePlayerList(selectedRoom.ID);
             }
         }
 
@@ -65,7 +102,7 @@ namespace TriviaGUI
         {
             if (RoomsListBox.SelectedItem is RoomData selectedRoom)
             {
-                StopRefreshingThread(); // Stop thread before any network operations
+                StopRefreshingThread();
 
                 byte[] joinRoomMessage = JsonSerializer.SerializeMessage((byte)JOIN_ROOM_REQUEST_CODE, selectedRoom.ID.ToString());
                 communicator.Send(joinRoomMessage);
@@ -76,19 +113,18 @@ namespace TriviaGUI
 
                 if (joinResponse.Status == (int)SUCCESS)
                 {
-                    //byte[] joinRoomMessage1 = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, selectedRoom.ID.ToString());
-                    //communicator.Send(joinRoomMessage1);
-                    //byte[] responseBytes1 = communicator.Receive();
-                    //string json = new JsonDeserializer(responseBytes1).JsonContent;
-                    //var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
+                    byte[] joinRoomMessage1 = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, selectedRoom.ID.ToString());
+                    communicator.Send(joinRoomMessage1);
+                    byte[] responseBytes1 = communicator.Receive();
+                    string json = new JsonDeserializer(responseBytes1).JsonContent;
+                    var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
 
                     PlayerJoinRoomWaiting playerJoinRoomWaiting = new PlayerJoinRoomWaiting(
                         communicator,
                         menu,
                         selectedRoom.Name,
-                        selectedRoom.NumOfQustionInGame,                        //selectedRoom.NumOfQustionInGame
+                        selectedRoom.NumOfQustionInGame,
                         selectedRoom.TimePerQustion
-                       
                     );
 
                     playerJoinRoomWaiting.Show();
@@ -133,7 +169,6 @@ namespace TriviaGUI
 
                 byte[] responseBytes = communicator.Receive();
                 string json = new JsonDeserializer(responseBytes).JsonContent;
-
                 return JsonConvert.DeserializeObject<GetPlayersInRoomResponse>(json);
             }
             catch
@@ -156,7 +191,7 @@ namespace TriviaGUI
             isRunning = false;
             if (refreshThread != null && refreshThread.IsAlive)
             {
-                refreshThread.Join(); // Wait for thread to exit before proceeding
+                refreshThread.Join();
             }
         }
     }

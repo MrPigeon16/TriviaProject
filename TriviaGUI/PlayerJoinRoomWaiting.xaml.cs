@@ -58,7 +58,7 @@ namespace TriviaGUI
         {
             try
             {
-                 byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, "");
+                byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, "");
                 communicator.Send(message);
 
                 byte[] responseBytes = communicator.Receive();
@@ -77,8 +77,25 @@ namespace TriviaGUI
 
         private void LeaveRoomBtn(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("You left the room.");
-            this.Close();
+            StopRefreshingThread();
+
+            byte[] leaveRoomMessage = JsonSerializer.SerializeMessage((byte)LEAVE_ROOM_REQUEST_CODE, roomName);
+            communicator.Send(leaveRoomMessage);
+            byte[] responseBytes = communicator.Receive();
+            var deserializer = new JsonDeserializer(responseBytes);
+            LeaveRoomResponse leaveResponse = deserializer.DeserializeContent<LeaveRoomResponse>();
+            if (leaveResponse.Status == (int)SUCCESS)
+            {
+                this.Close();
+                menu.Show();
+            }
+            else
+            {
+                MessageBox.Show("Failed to leave the room.", "Leave Room Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
+                this.Close();
+            }
+
+
         }
 
         public void UpdateParticipants(List<string> newParticipants)

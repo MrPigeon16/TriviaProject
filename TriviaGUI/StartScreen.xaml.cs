@@ -8,17 +8,23 @@ namespace TriviaGUI
 
         public StartScreen()
         {
-            InitializeComponent();
+            
             communicator = new Communicator();
             try
             {
-                communicator.Connect();
+                InitializeComponent();
+                if (!(communicator.Connect()))
+                {
+                    Application.Current.Shutdown();
+                }
+
             }
             catch (System.Net.Sockets.SocketException ex)
             {
-                MessageBox.Show($"Connection error: {ex.Message}", "Connection Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 Application.Current.Shutdown();
+                MessageBox.Show($"Connection error: {ex.Message}", "Connection Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+
         }
 
         private void ClickLoginBtn(object sender, RoutedEventArgs e)

@@ -58,7 +58,7 @@ namespace TriviaGUI
         {
             try
             {
-                 byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, "");
+                byte[] message = JsonSerializer.SerializeMessage((byte)GET_ROOM_STATE_REQUEST_CODE, "");
                 communicator.Send(message);
 
                 byte[] responseBytes = communicator.Receive();

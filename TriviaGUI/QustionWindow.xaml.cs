@@ -168,7 +168,9 @@ namespace TriviaGUI
                         tempAns = btn.Content.ToString();
                         flag = false;
                         correctAnsId = getStateResponse.correctAnswer;
-                        MessageBox.Show("You Chose: " + btn.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                        
+                        //chnage that shit quick af, cause it's annoying as shit :)
+                        //MessageBox.Show("You Chose: " + btn.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
 
                     }
                     else
@@ -228,7 +230,7 @@ namespace TriviaGUI
                     AnswerBtn2.Background = wrongBrush;
                     AnswerBtn3.Background = wrongBrush;
                     AnswerBtn4.Background = wrongBrush;
-                    MessageBox.Show("The correct answer is: " + AnswerBtn1.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                    //MessageBox.Show("The correct answer is: " + AnswerBtn1.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
                     break;
 
                 case 1:
@@ -236,7 +238,7 @@ namespace TriviaGUI
                     AnswerBtn2.Background = correctBrush;
                     AnswerBtn3.Background = wrongBrush;
                     AnswerBtn4.Background = wrongBrush;
-                    MessageBox.Show("The correct answer is: " + AnswerBtn2.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                    //MessageBox.Show("The correct answer is: " + AnswerBtn2.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
                     break;
 
                 case 2:
@@ -244,7 +246,7 @@ namespace TriviaGUI
                     AnswerBtn2.Background = wrongBrush;
                     AnswerBtn3.Background = correctBrush;
                     AnswerBtn4.Background = wrongBrush;
-                    MessageBox.Show("The correct answer is: " + AnswerBtn3.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                    //MessageBox.Show("The correct answer is: " + AnswerBtn3.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
                     break;
 
                 case 3:
@@ -252,7 +254,7 @@ namespace TriviaGUI
                     AnswerBtn2.Background = wrongBrush;
                     AnswerBtn3.Background = wrongBrush;
                     AnswerBtn4.Background = correctBrush;
-                    MessageBox.Show("The correct answer is: " + AnswerBtn4.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                    //MessageBox.Show("The correct answer is: " + AnswerBtn4.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
                     break;
             }
         }

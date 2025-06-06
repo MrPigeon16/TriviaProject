@@ -23,26 +23,32 @@ bool MenuRequestHandler::isRequestRelevant(RequestInfo req) const
 
 RequestResult MenuRequestHandler::handleRequest(RequestInfo info)
 {
-	int code = info.messageCode;
-	switch (code)
+	if (isRequestRelevant(info))
 	{
-	case LOGOUT_REQUEST_CODE || EXIT_CLIENT_REQUEST_CODE:
-		return Logout(info);
-	case GET_ROOMS_REQUEST_CODE:
-		return getRooms(info);
-	case GET_USERS_IN_ROOM_REQUEST_CODE:
-		return getPlayersInRoom(info);
-	case GET_HIGHSCORE_REQUEST_CODE:
-		return getHighScore(info);
-	case GET_PERSONAL_STATISTICS_REQUEST_CODE:
-		return getPersonalStats(info);
-	case JOIN_ROOM_REQUEST_CODE:
-		return joinRoom(info);
-	case CREATE_ROOM_REQUEST_CODE:
-		return createRoom(info);
-	default:
-		cout << "ERROR: MenuRequestHandler::handleRequest bad code" << endl;
-		return RequestResult();
+		switch (info.messageCode)
+		{
+		case LOGOUT_REQUEST_CODE:
+			return Logout(info);
+		case GET_ROOMS_REQUEST_CODE:
+			return getRooms(info);
+		case GET_USERS_IN_ROOM_REQUEST_CODE:
+			return getPlayersInRoom(info);
+		case GET_HIGHSCORE_REQUEST_CODE:
+			return getHighScore(info);
+		case GET_PERSONAL_STATISTICS_REQUEST_CODE:
+			return getPersonalStats(info);
+		case JOIN_ROOM_REQUEST_CODE:
+			return joinRoom(info);
+		case CREATE_ROOM_REQUEST_CODE:
+			return createRoom(info);
+		default:
+			cout << "ERROR: MenuRequestHandler::handleRequest bad code" << endl;
+			return RequestResult();
+		}
+	}
+	else
+	{
+		throw "MenuRequestHandler: not relvent code";
 	}
 }
 

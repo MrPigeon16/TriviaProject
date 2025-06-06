@@ -94,6 +94,11 @@ namespace TriviaGUI
         public int Status { get; set; }
     }
 
+    public class LeaveRoomResponse
+    {
+        public int Status { get; set; }
+    }
+
 
     public class GetRoomsResponse
     {

@@ -25,6 +25,7 @@ void Room::removeUser(LoggedUser user)
 		if (it_user->getUsername() == user.getUsername())
 		{
 			this->m_users.erase(it_user);
+			return; // Make sure it's stops the loop
 		}
 	}
 	throw "No such user exits :(\n";

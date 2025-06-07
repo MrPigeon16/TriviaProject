@@ -263,7 +263,7 @@ int SqliteDatabase::getPlayersScore(string name)
 vector<string> SqliteDatabase::getHighScores()
 {
 	char* errMessage = nullptr;
-	string tempStr = "SELECT HIGH_SCORE FROM STATISTICS ORDER BY HIG_SCORE DESC LIMIT 5;";
+	string tempStr = "SELECT HIGH_SCORE FROM STATISTICS ORDER BY HIGH_SCORE DESC LIMIT 5;";
 	cout << tempStr << endl;
 	const char* sqlStatistic = tempStr.c_str();
 

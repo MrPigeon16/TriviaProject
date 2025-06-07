@@ -126,7 +126,13 @@ RequestResult GameRequestHandler::leaveGame(RequestInfo info)
 	RequestResult reqRes;
 	LeaveGameResponse leaveGameRes;
 
+	m_gameManager.submitGameStatsToDB(m_game, m_user);
 	m_game.removePlayer(m_user);
+	if (m_game.getGameData().size() == 0)
+	{
+		m_gameManager.deleteGame(m_game.getGameId());
+	}
+
 	leaveGameRes.status = 1;
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(leaveGameRes);

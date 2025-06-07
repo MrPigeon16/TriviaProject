@@ -20,8 +20,7 @@ public:
 	Game& createGame(Room& room);
 	Game& getGame(int gameId);
 	void deleteGame(int gameId);
-
-	
+	void submitGameStatsToDB(Game& game, LoggedUser user);
 
 private:
 	//Wanted to use templtes :), now you can use it for any dataStruct
@@ -29,7 +28,7 @@ private:
 	bool contains(const dataContainor& container, const T& value);
 
 
-	void submitGameStatsToDB(Game game);
+	
 	unsigned int generateGameID();
 	map<int, Game> m_games;
 	IDatabase* m_database;

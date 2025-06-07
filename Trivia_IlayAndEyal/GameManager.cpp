@@ -36,11 +36,14 @@ void GameManager::deleteGame(int gameId)
     m_games.erase(gameId);
 }
 
-void GameManager::submitGameStatsToDB(Game game)
+void GameManager::submitGameStatsToDB(Game& game, LoggedUser user)
 {
     for (auto pair : game.getGameData())
     {
-        m_database->submitGameStatistics(pair.second, pair.first);
+        if (user.getUsername() == pair.first.getUsername())
+        {
+            m_database->submitGameStatistics(pair.second, pair.first);
+        }
     }
 }
 

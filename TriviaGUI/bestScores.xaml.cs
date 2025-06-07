@@ -16,7 +16,7 @@ namespace TriviaGUI
             InitializeComponent();
             this.menu = menuWindow;
 
-            byte[] message = JsonSerializer.SerializeMessage((byte)GET_GAME_RESULT_REQUEST_CODE, "");
+            byte[] message = JsonSerializer.SerializeMessage((byte)GET_HIGHSCORE_REQUEST_CODE, "");
             communicator.Send(message);
 
             byte[] response = communicator.Receive();

@@ -113,8 +113,27 @@ namespace TriviaGUI
             GetStateRoomResponse roomState = getRoomState();
             participants = roomState.Players;
             //hasGameBegun = roomState.HasGameBegun;
-            if(r)
-            if(roomState.HasGameBegun)
+            if(roomState.Status == -1)
+            {
+                StopRefreshingThread();
+
+                byte[] leaveRoomMessage = JsonSerializer.SerializeMessage((byte)LEAVE_ROOM_REQUEST_CODE, roomName);
+                communicator.Send(leaveRoomMessage);
+                byte[] responseBytes = communicator.Receive();
+                var deserializer = new JsonDeserializer(responseBytes);
+                LeaveRoomResponse leaveResponse = deserializer.DeserializeContent<LeaveRoomResponse>();
+                if (leaveResponse.Status == (int)SUCCESS)
+                {
+                    this.Close();
+                    menu.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Failed to leave the room.", "Leave Room Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    this.Close();
+                }
+            }
+            else if(roomState.HasGameBegun)
             {
                 
                 QustionWindow qustionWindow = new QustionWindow(communicator, menu, participants.Count, questionCount, timeLimitPerQuestion);

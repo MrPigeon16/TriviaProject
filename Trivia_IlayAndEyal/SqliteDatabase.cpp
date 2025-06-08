@@ -135,7 +135,7 @@ bool SqliteDatabase::open()
 		//if the data base doesnt exist then we create it here 
 		const char* sqlStatistics = R"(CREATE TABLE IF NOT EXISTS STATISTICS( 
 		USER TEXT PRIMARY KEY,
-		AVG_TURN_TIME INTEGER NOT NULL,
+		AVG_TURN_TIME REAL NOT NULL,
 		CORRECT_ANS_NUM INTEGER NOT NULL,
 		TOTAL_ANS_NUM INTEGER NOT NULL,
 		GAMES_PLAYED INTEGER NOT NULL,
@@ -145,16 +145,6 @@ bool SqliteDatabase::open()
 		if (res != SQLITE_OK)
 		{
 			cout << "BAD3: " << errMessage << endl;
-			return false;
-		}
-
-		//if the data base doesnt exist then we create it here 
-		const char* sqlGame = R"(CREATE TABLE IF NOT EXISTS GAMES( 
-		GAME_ID INT PRIMARY KEY;)";//might need to add more fields here i dont know
-		res = sqlite3_exec(dbPtr, sqlGame, nullptr, nullptr, &errMessage);
-		if (res != SQLITE_OK)
-		{
-			cout << "BAD4: " << errMessage << endl;
 			return false;
 		}
 	}
@@ -284,7 +274,7 @@ int SqliteDatabase::getPlayersScore(string name)
 vector<string> SqliteDatabase::getHighScores()
 {
 	char* errMessage = nullptr;
-	string tempStr = "SELECT HIGH_SCORE FROM STATISTICS ORDER BY HIGH_SCORE DESC LIMIT 5;";
+	string tempStr = "SELECT * FROM STATISTICS ORDER BY HIGH_SCORE DESC LIMIT 5;";
 	cout << tempStr << endl;
 	const char* sqlStatistic = tempStr.c_str();
 
@@ -310,9 +300,9 @@ int SqliteDatabase::submitGameStatistics(GameData metadata, LoggedUser user)
 	correctAnsCount += metadata.correctAnswerCount;
 	numOfPlayedGames++;
 	totalAnsNum += metadata.correctAnswerCount + metadata.wrongAnswerCount;
-	if (playerHighScore < ((15 - metadata.avgAnswerTime / 2) * ((metadata.correctAnswerCount / (metadata.correctAnswerCount + metadata.wrongAnswerCount)) * 100)))
+	if (playerHighScore < (15 - metadata.avgAnswerTime / 2) * (((float)metadata.correctAnswerCount / ((float)metadata.correctAnswerCount + (float)metadata.wrongAnswerCount)) * 100))
 	{
-		playerHighScore = (15 - metadata.avgAnswerTime / 2) * ((metadata.correctAnswerCount / (metadata.correctAnswerCount + metadata.wrongAnswerCount)) * 100);
+		playerHighScore = (15 - metadata.avgAnswerTime / 2) * (((float)metadata.correctAnswerCount / ((float)metadata.correctAnswerCount + (float)metadata.wrongAnswerCount)) * 100);
 	}
 
 	if (avgAnswerTime == 0)

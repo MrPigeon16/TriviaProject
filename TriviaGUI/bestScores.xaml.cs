@@ -3,6 +3,7 @@ using System.Windows;
 using static TriviaGUI.respondsCodes.resCodes;
 using static TriviaGUI.requestCodes.reqCodes;
 using System;
+using System.Windows.Controls;
 namespace TriviaGUI
 
 
@@ -21,17 +22,16 @@ namespace TriviaGUI
 
             byte[] response = communicator.Receive();
             var deserializer = new JsonDeserializer(response);
-            GetGameResultRespone gameResult = deserializer.DeserializeContent<GetGameResultRespone>();
+            GetHighScoreResponse gameResult = deserializer.DeserializeContent<GetHighScoreResponse>();
 
-            int counter = 1;
-            var bestPlayers = new List<Player>();
+            int counter = 0;
 
-            foreach (PlayerResult player in gameResult.results)
+            foreach (string player in gameResult.Statistics)
             {
-                bestPlayers.Add(new Player { Rank = counter, Username = player.userName, Score = (int)Math.Round((15 - player.averageAnswerTime / 2) * (((float)player.correctAnsCount / ((float)player.correctAnsCount + (float)player.wrongAnsCount)) * 100)) });
+                ((TextBlock)RankList.Children[counter]).Text = (counter + 1).ToString() + ". " + player;
+                counter++;
             }
 
-            BestPlayersListView.ItemsSource = bestPlayers;
         }
         
 
@@ -40,13 +40,5 @@ namespace TriviaGUI
             menu.Show();
             this.Close();
         }
-
-        public class Player
-        {
-            public int Rank { get; set; }
-            public string Username { get; set; }
-            public int Score { get; set; }
-        }
     }
-
 }

@@ -51,13 +51,21 @@ int GetSingleNumber(void* data, int argc, char** argv, char** azColName)
 
 int GetHighScores(void* data, int argc, char** argv, char** azColName)
 {
-    std::vector<string>* questionList = static_cast<std::vector<string>*>(data);
+    std::vector<string>* scoreList = static_cast<std::vector<string>*>(data);
+    string name, score;
     for (int i = 0; i < argc; i++)
     {
-        if (string(azColName[i]) == "HIGH_SCORE") {
-            questionList->push_back(argv[0]);
+        if (string(azColName[i]) == "HIGH_SCORE") 
+        {
+            score = argv[i];
+        }
+        else if (string(azColName[i]) == "USER")
+        {
+            name = argv[i];
         }
     }
+
+    scoreList->push_back(name + ": " + score);
     return 0;
 }
 

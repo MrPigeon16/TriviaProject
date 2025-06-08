@@ -23,7 +23,6 @@ namespace TriviaGUI
         private bool flag = true;
         private Menu menu;
         private string tempAns;
-        private int correctAnsId = -1;
         private Brush[] originalButtonBackgrounds;
         private bool hasAnswered = false;
         private DateTime questionStartTime;
@@ -58,10 +57,26 @@ namespace TriviaGUI
             if (questionCount == 0)
             {
                 MessageBox.Show("Finished Questions", "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
-                BestScores bestScoreWindow = new BestScores(communicator, menu);
 
-                bestScoreWindow.Show();
-                this.Hide();
+                //need to add game score
+
+                byte[] message = JsonSerializer.SerializeMessage((byte)LEAVE_GAME_REQUEST_CODE, "");
+                communicator.Send(message);
+
+                byte[] responseBytes = communicator.Receive();
+                var deserializer = new JsonDeserializer(responseBytes);
+                LeaveGameResponse getStateResponse = deserializer.DeserializeContent<LeaveGameResponse>();
+
+                if (getStateResponse.Status != 0)
+                {
+                    menu.Show();
+                    this.Hide();
+                }
+                else
+                {
+                    MessageBox.Show("Error Leave3 Game response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                
             }
             else
             {
@@ -95,7 +110,6 @@ namespace TriviaGUI
                     }
                     hasAnswered = false;
                     CountdownText.Text = "Done!";
-                    HighlightAnsRes();
                     _timer.Stop();
                     AskNextQuestion();
                 }
@@ -167,10 +181,7 @@ namespace TriviaGUI
                         SubmitAnswerResponse getStateResponse = deserializer.DeserializeContent<SubmitAnswerResponse>();
                         tempAns = btn.Content.ToString();
                         flag = false;
-                        correctAnsId = getStateResponse.correctAnswer;
-                        
-                        //chnage that shit quick af, cause it's annoying as shit :)
-                        //MessageBox.Show("You Chose: " + btn.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                        HighlightAnsRes(getStateResponse.correctAnswer);
 
                     }
                     else
@@ -203,10 +214,9 @@ namespace TriviaGUI
             var deserializer = new JsonDeserializer(responseBytes);
             SubmitAnswerResponse getStateResponse = deserializer.DeserializeContent<SubmitAnswerResponse>();
             flag = false;
-            correctAnsId = getStateResponse.correctAnswer;
         }
 
-        private void HighlightAnsRes()
+        private void HighlightAnsRes(int correctAnsId)
         {
             // Reset all button backgrounds first
             Brush normal1 = new SolidColorBrush(Color.FromRgb(230, 57, 70));  // #E63946

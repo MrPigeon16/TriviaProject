@@ -32,7 +32,7 @@
         <UniformGrid Grid.Row="2" Rows="2" Columns="2" Margin="10">
             <Button x:Name="AnswerBtn1" Background="#E63946" Foreground="White" FontSize="24" FontWeight="Bold"
                     Margin="10" BorderThickness="0" Click="Answer_Click"/>
-            <Button x:Name="AnswerBtn2" Background="#F1FA3C" Foreground="Black" FontSize="24" FontWeight="Bold"
+            <Button x:Name="AnswerBtn2" Background="#F1FA3C" Foreground="White" FontSize="24" FontWeight="Bold"
                     Margin="10" BorderThickness="0" Click="Answer_Click"/>
             <Button x:Name="AnswerBtn3" Background="#2A9D8F" Foreground="White" FontSize="24" FontWeight="Bold"
                     Margin="10" BorderThickness="0" Click="Answer_Click"/>

@@ -113,6 +113,7 @@ namespace TriviaGUI
             GetStateRoomResponse roomState = getRoomState();
             participants = roomState.Players;
             //hasGameBegun = roomState.HasGameBegun;
+            if(r)
             if(roomState.HasGameBegun)
             {
                 

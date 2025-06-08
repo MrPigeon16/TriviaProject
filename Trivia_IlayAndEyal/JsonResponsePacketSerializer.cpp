@@ -68,14 +68,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetH
 {
 	json j;
 	j["status"] = getHighScoreRes.status;
-	j["userStatistics"] = json::array();
-	for (string statistic : getHighScoreRes.statistics)
-	{
-		json jsonStatistic;
-		jsonStatistic["statistic"] = statistic;
-		j["userStatistics"].push_back(jsonStatistic);
-		
-	}
+	j["statistics"] = getHighScoreRes.statistics;
 	return messageCreator(GET_HIGHSCORE_RESPONSE_CODE, j);
 	
 }
@@ -84,14 +77,7 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetP
 {
 	json j;
 	j["status"] = getPersonalStatsRes.status;
-	j["userStatistics"] = json::array();
-	for (string statistic : getPersonalStatsRes.statistics)
-	{
-		json jsonStatistic;
-		jsonStatistic["statistic"] = statistic;
-		j["userStatistics"].push_back(jsonStatistic);
-
-	}
+	j["statistics"] = getPersonalStatsRes.statistics;
 	return messageCreator(GET_PERSONAL_STATS_RESPONSE_CODE, j);
 	
 }

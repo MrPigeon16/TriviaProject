@@ -154,6 +154,11 @@ public class StartGameResponse
     public int Status { get; set; }
 }
 
+public class LeaveGameResponse
+{
+    public int Status { get; set; }
+}
+
 public class GetQuestionResponse
 {
     public int Status { get; set; }

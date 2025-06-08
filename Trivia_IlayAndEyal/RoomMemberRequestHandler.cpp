@@ -62,6 +62,10 @@ RequestResult RoomMemberRequestHandler::leaveRoom(RequestInfo info)
 	LeaveRoomResponse leaveRoomsRes;
 
 	m_room.removeUser(m_user);
+	if (this->m_room.getUsers().size() == 0)
+	{
+		m_roomManager.deleteRoom(m_room.getRoomData().id);
+	}
 	leaveRoomsRes.status = 1;
 
 
@@ -80,8 +84,20 @@ RequestResult RoomMemberRequestHandler::GetRoomState(RequestInfo info)
 
 	GetRoomStateRes.questionCount = m_room.getRoomData().numOfQustionInGame; //  this might need to be questions left count but im not sure
 	GetRoomStateRes.players = m_room.getAllUsers();
-	GetRoomStateRes.hasGameBegun = m_room.getRoomData().status;//i am going to use this as an indication of if game started but im pretty sure we need part 4 for this
-	GetRoomStateRes.status = 1;
+	//status = 0 - game hasnt started
+	//status = -1 - room closing
+	//status = anyhting else game started
+	if (m_room.getRoomData().status == -1)
+	{
+		GetRoomStateRes.status = -1;
+		GetRoomStateRes.hasGameBegun = 0;
+	}
+	else
+	{
+		GetRoomStateRes.hasGameBegun = m_room.getRoomData().status;//i am going to use this as an indication of if game started but im pretty sure we need part 4 for this
+		GetRoomStateRes.status = 1;
+	}
+
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(GetRoomStateRes);
 

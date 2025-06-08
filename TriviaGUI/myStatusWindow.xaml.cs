@@ -23,10 +23,15 @@ namespace TriviaGUI
             var response = new JsonDeserializer(reponse);
             GetPersonalStatsResponse stats = response.DeserializeContent<GetPersonalStatsResponse>();
 
-            //GamesText.Text = $"Number of Games: {gamesPlayed}";
-            //RightAnswersText.Text = $"Number of Right Answers: {correctAnswers}";
-            //WrongAnswersText.Text = $"Number of Wrong Answers: {wrongAnswers}";
-            //AvgTimeText.Text = $"Average Time per Answer: {avgTimePerAnswer:F2} sec";
+            int correct = int.Parse(stats.Statistics[1]);
+            int total = int.Parse(stats.Statistics[2]);
+            int wrong = total - correct;
+
+
+            GamesText.Text = $"Number of Games: {stats.Statistics[3]}";
+            RightAnswersText.Text = $"Number of Right Answers: {stats.Statistics[1]}";
+            WrongAnswersText.Text = $"Number of Wrong Answers: {wrong}";
+            AvgTimeText.Text = $"Average Time per Answer: {stats.Statistics[0]}";
         }
 
 

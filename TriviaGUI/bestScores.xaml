@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TriviaGUI"
         mc:Ignorable="d"
-        Title="Best Scores" Height="450" Width="800" Background="#1E1E2D">
+        Title="Best Scores" Height="450" Width="400" Background="#1E1E2D">
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -20,17 +20,13 @@
                    HorizontalAlignment="Center"
                    Grid.Row="0" Margin="0,0,0,20"/>
 
-        <!-- List of best players -->
-        <ListView x:Name="BestPlayersListView" Grid.Row="1" Background="#2E2E3E" Foreground="White"
-                  BorderBrush="#FFD700" BorderThickness="2" FontSize="18">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Rank" Width="60" DisplayMemberBinding="{Binding Rank}" />
-                    <GridViewColumn Header="Username" Width="200" DisplayMemberBinding="{Binding Username}" />
-                    <GridViewColumn Header="Score" Width="150" DisplayMemberBinding="{Binding Score}" />
-                </GridView>
-            </ListView.View>
-        </ListView>
+        <StackPanel x:Name="RankList" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,10">
+            <TextBlock x:Name="Player1" Text="1. n/a" Foreground="White" FontSize="30" Margin="5"/>
+            <TextBlock x:Name="Player2" Text="2. n/a" Foreground="White" FontSize="30" Margin="5"/>
+            <TextBlock x:Name="Player3" Text="3. n/a" Foreground="White" FontSize="30" Margin="5"/>
+            <TextBlock x:Name="Player4" Text="4. n/a" Foreground="White" FontSize="30" Margin="5"/>
+            <TextBlock x:Name="Player5" Text="5. n/a" Foreground="White" FontSize="30" Margin="5"/>
+        </StackPanel>
 
         <!-- Back Button -->
         <Button Content="Back" Grid.Row="2" Width="150" Height="40" 

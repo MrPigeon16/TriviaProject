@@ -62,8 +62,6 @@ namespace TriviaGUI
                 communicator.Send(message);
 
                 byte[] responseBytes = communicator.Receive();
-                //string json = new JsonDeserializer(responseBytes).JsonContent;
-                //var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
                 var deserializer = new JsonDeserializer(responseBytes);
                 GetStateRoomResponse getStateResponse = deserializer.DeserializeContent<GetStateRoomResponse>();
                 return getStateResponse;
@@ -76,6 +74,66 @@ namespace TriviaGUI
         }
 
         private void LeaveRoomBtn(object sender, RoutedEventArgs e)
+        {
+
+            leaveRoom(roomName);
+
+        }
+
+        public void UpdateParticipants(List<string> newParticipants)
+        {
+            participants = newParticipants;
+            UsersListBox.Items.Clear();
+            foreach (string user in participants)
+            {
+                UsersListBox.Items.Add(user);
+            }
+        }
+
+        private void LoadRoomState()
+        {
+            GetStateRoomResponse roomState = getRoomState();
+            participants = roomState.players;
+            //hasGameBegun = roomState.HasGameBegun;
+            if(roomState.status == (int)ROOM_IS_CLOSING)
+            {
+                StopRefreshingThread();
+                this.Close();
+                menu.Show();
+            }
+            else if(roomState.hasGameBegun)
+            {
+                
+                QustionWindow qustionWindow = new QustionWindow(communicator, menu, participants.Count, questionCount, timeLimitPerQuestion);
+
+                qustionWindow.Show();
+                this.Hide();
+                StopRefreshingThread();
+            }
+            else if(roomState.players != null)
+            {
+                UpdateParticipants(roomState.players);
+            }
+        }
+
+        private void refreshingData()
+        {
+            while (isRunning)
+            {
+                Dispatcher.Invoke(() => LoadRoomState());
+                Thread.Sleep(1000);
+            }
+        }
+
+        private void StopRefreshingThread()
+        {
+            isRunning = false;
+            if (refreshThread != null && refreshThread.IsAlive)
+            {
+                refreshThread = null;
+            }
+        }
+        private void leaveRoom(string roomName)
         {
             StopRefreshingThread();
 
@@ -93,76 +151,6 @@ namespace TriviaGUI
             {
                 MessageBox.Show("Failed to leave the room.", "Leave Room Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
                 this.Close();
-            }
-
-
-        }
-
-        public void UpdateParticipants(List<string> newParticipants)
-        {
-            participants = newParticipants;
-            UsersListBox.Items.Clear();
-            foreach (string user in participants)
-            {
-                UsersListBox.Items.Add(user);
-            }
-        }
-
-        private void LoadRoomState()
-        {
-            GetStateRoomResponse roomState = getRoomState();
-            participants = roomState.Players;
-            //hasGameBegun = roomState.HasGameBegun;
-            if(roomState.Status == -1)
-            {
-                StopRefreshingThread();
-
-                byte[] leaveRoomMessage = JsonSerializer.SerializeMessage((byte)LEAVE_ROOM_REQUEST_CODE, roomName);
-                communicator.Send(leaveRoomMessage);
-                byte[] responseBytes = communicator.Receive();
-                var deserializer = new JsonDeserializer(responseBytes);
-                LeaveRoomResponse leaveResponse = deserializer.DeserializeContent<LeaveRoomResponse>();
-                if (leaveResponse.Status == (int)SUCCESS)
-                {
-                    this.Close();
-                    menu.Show();
-                }
-                else
-                {
-                    MessageBox.Show("Failed to leave the room.", "Leave Room Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    this.Close();
-                }
-            }
-            else if(roomState.HasGameBegun)
-            {
-                
-                QustionWindow qustionWindow = new QustionWindow(communicator, menu, participants.Count, questionCount, timeLimitPerQuestion);
-
-                qustionWindow.Show();
-                this.Hide();
-                StopRefreshingThread();
-            }
-            else if(roomState.Players != null)
-            {
-                UpdateParticipants(roomState.Players);
-            }
-        }
-
-        private void refreshingData()
-        {
-            while (isRunning)
-            {
-                Dispatcher.Invoke(() => LoadRoomState());
-                Thread.Sleep(3000);
-            }
-        }
-
-        private void StopRefreshingThread()
-        {
-            isRunning = false;
-            if (refreshThread != null && refreshThread.IsAlive)
-            {
-                refreshThread = null;
             }
         }
     }

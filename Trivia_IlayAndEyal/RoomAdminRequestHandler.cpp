@@ -44,10 +44,9 @@ RequestResult RoomAdminRequestHandler::closeRoom(RequestInfo info)
 	RequestResult reqRes;
 	CloseRoomResponse closeRoomRes;
 	
-	this->m_room.removeUser(this->m_user);
-	m_room.changeState(-1); //here im changing the 
+	//delete the room!
+	this->m_roomManager.deleteRoom(this->m_room.getRoomData().id);
 	closeRoomRes.status = 1;
-
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(closeRoomRes);
 	reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(m_user);
 

@@ -12,6 +12,7 @@ namespace TriviaGUI
         {
             FAIL,
             SUCCESS,
+            ROOM_IS_CLOSING,
             LOGIN_RESPONSE_CODE = 100,
             SIGNUP_RESPONSE_CODE,
             ERROER_RESPONSE_CODE,

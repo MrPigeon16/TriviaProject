@@ -25,6 +25,7 @@ class Question;
 #define ROOM_ACTIVE 1
 #define ROOM_INACTIVE 0
 #define CODE_LENGTH_LEN 4
+#define ROOM_IS_CLOSING 2
 
 
 enum reqCodes

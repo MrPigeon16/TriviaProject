@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
+
 namespace TriviaGUI
 {
+
+    
 
     public class Message
     {
@@ -140,10 +143,10 @@ namespace TriviaGUI
 
     public class GetStateRoomResponse
     {
-        public int Status { get; set; }
-        public int QuestionCount { get; set; }
-        public List<string> Players { get; set; }
-        public bool HasGameBegun { get; set; }
+        public int status { get; set; } // 0 - open, 1 - in progress, 2 - closed
+        public int questionCount { get; set; }
+        public List<string> players { get; set; }
+        public bool hasGameBegun { get; set; }
 
     }
 

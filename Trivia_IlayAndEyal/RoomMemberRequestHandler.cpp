@@ -47,15 +47,10 @@ RequestResult RoomMemberRequestHandler::handleRequest(RequestInfo info)
 		return RequestResult();
 	}
 
-	
+
 }
 
-/*
-RequestResult RoomMemberRequestHandler::StartGame(RequestInfo info)
-{
-	return RequestResult();
-}
-*/
+
 RequestResult RoomMemberRequestHandler::leaveRoom(RequestInfo info)
 {
 	RequestResult reqRes;
@@ -76,40 +71,49 @@ RequestResult RoomMemberRequestHandler::leaveRoom(RequestInfo info)
 	return reqRes;
 }
 
+	
+
+
+/*
+RequestResult RoomMemberRequestHandler::StartGame(RequestInfo info)
+{
+	return RequestResult();
+}
+*/
 RequestResult RoomMemberRequestHandler::GetRoomState(RequestInfo info)
 {
 	RequestResult reqRes;
 	GetRoomStateResponse GetRoomStateRes;
 
-
-	GetRoomStateRes.questionCount = m_room.getRoomData().numOfQustionInGame; //  this might need to be questions left count but im not sure
-	GetRoomStateRes.players = m_room.getAllUsers();
-	//status = 0 - game hasnt started
-	//status = -1 - room closing
-	//status = anyhting else game started
-	if (m_room.getRoomData().status == -1)
+	if (this->m_roomManager.roomExits(this->m_room.m_metadata.id))
 	{
-		GetRoomStateRes.status = -1;
-		GetRoomStateRes.hasGameBegun = 0;
-	}
-	else
-	{
-		GetRoomStateRes.hasGameBegun = m_room.getRoomData().status;//i am going to use this as an indication of if game started but im pretty sure we need part 4 for this
+		GetRoomStateRes.questionCount = m_room.getRoomData().numOfQustionInGame;
+		GetRoomStateRes.players = m_room.getAllUsers();
+		GetRoomStateRes.hasGameBegun = this->m_roomManager.getRoomState(this->m_room.getRoomData().id);
 		GetRoomStateRes.status = 1;
-	}
 
+		reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(GetRoomStateRes);
 
-	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(GetRoomStateRes);
-
-	if (m_room.getRoomData().status)
-	{
-		reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_handlerFactory.getGameManager().getGame(m_room.getRoomData().status));
+		if (GetRoomStateRes.hasGameBegun)
+		{
+			reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(
+				m_user, m_handlerFactory.getGameManager().getGame(m_room.getRoomData().id));
+		}
+		else
+		{
+			reqRes.newNextHandler = this->m_handlerFactory.createRoomMemberRequestHandler(m_user, m_room);
+		}
 	}
 	else
 	{
-		reqRes.newNextHandler = m_handlerFactory.createRoomMemberRequestHandler(m_user, m_room);
+		GetRoomStateRes.status = ROOM_IS_CLOSING;
+		GetRoomStateRes.questionCount = 0;
+		GetRoomStateRes.players = {};
+		GetRoomStateRes.hasGameBegun = false;
+
+		reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(GetRoomStateRes);
+		reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(m_user);
 	}
-	
 
 	return reqRes;
 }

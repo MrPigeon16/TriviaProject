@@ -103,12 +103,11 @@ namespace TriviaGUI
             }
             else if(roomState.hasGameBegun)
             {
-                
+                StopRefreshingThread();
                 QustionWindow qustionWindow = new QustionWindow(communicator, menu, participants.Count, questionCount, timeLimitPerQuestion);
 
                 qustionWindow.Show();
                 this.Hide();
-                StopRefreshingThread();
             }
             else if(roomState.players != null)
             {

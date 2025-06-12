@@ -96,8 +96,9 @@ RequestResult RoomMemberRequestHandler::GetRoomState(RequestInfo info)
 
 		if (GetRoomStateRes.hasGameBegun)
 		{
-			reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(
-				m_user, m_handlerFactory.getGameManager().getGame(m_room.getRoomData().id));
+			reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_handlerFactory.getGameManager().getGame(m_room.getRoomData().status));
+
+
 		}
 		else
 		{

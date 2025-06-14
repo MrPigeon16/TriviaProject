@@ -13,7 +13,7 @@ LoginRequestHandler::~LoginRequestHandler()
 bool LoginRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
-	if (code == LOGIN_REQUEST_CODE || code == SIGN_UP_REQUEST_CODE)
+	if (code == LOGIN_REQUEST_CODE || code == SIGN_UP_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -29,6 +29,10 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 	else if (info.messageCode == SIGN_UP_REQUEST_CODE)
 	{
 		return signup(info);
+	}
+	else if (info.messageCode == EXIT_CLIENT_REQUEST_CODE)
+	{
+		exit();
 	}
 	else
 	{
@@ -92,3 +96,9 @@ RequestResult LoginRequestHandler::signup(RequestInfo info) const
 
 	return reqRes;
 }
+
+void LoginRequestHandler::exit() const
+{
+	throw "Player exiting";
+}
+

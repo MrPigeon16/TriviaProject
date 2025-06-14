@@ -75,14 +75,8 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			vector<unsigned char> buff(msgContent.begin(), msgContent.end());
 			
 			
-			if (msgCode == EXIT_CLIENT_REQUEST_CODE)
-			{
-				cout << "[Info] Player Exit" << endl;
-				this->m_requestHandler.getLoginManager().logout(msgContent);
-				RUNNING = false;
-			}
-			else
-			{
+
+
 				// Get current time_point from system clock
 				auto now = std::chrono::system_clock::now();
 				// Convert to time_t
@@ -100,7 +94,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 
 				delete this->m_clients[clientSocket];
 				this->m_clients[clientSocket] = reqRes.newNextHandler;
-			}
+			
 		}
 
 		closesocket(clientSocket);
@@ -109,6 +103,10 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 	{
 		closesocket(clientSocket);
 		cout << "ERROR, handleNewClient: " << e.what() << endl;
+	}
+	catch (...)
+	{
+		closesocket(clientSocket);
 	}
 }
 

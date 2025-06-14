@@ -47,7 +47,7 @@ namespace TriviaGUI
             }
             else
             {
-                MessageBox.Show("Login failed. Please check your username or password, or maybe this user doesn't exit", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                ErrorMessage.Text = "Login failed. Please check your username and password, or already connected";
             }
         }
 

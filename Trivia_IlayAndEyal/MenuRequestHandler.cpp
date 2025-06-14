@@ -14,7 +14,7 @@ bool MenuRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == LOGOUT_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE || code == GET_ROOMS_REQUEST_CODE || code == GET_USERS_IN_ROOM_REQUEST_CODE || code == GET_HIGHSCORE_REQUEST_CODE || code == GET_PERSONAL_STATISTICS_REQUEST_CODE|| code == JOIN_ROOM_REQUEST_CODE || code == CREATE_ROOM_REQUEST_CODE)
+	if (code == LOGOUT_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE || code == GET_ROOMS_REQUEST_CODE || code == GET_USERS_IN_ROOM_REQUEST_CODE || code == GET_HIGHSCORE_REQUEST_CODE || code == GET_PERSONAL_STATISTICS_REQUEST_CODE|| code == JOIN_ROOM_REQUEST_CODE || code == CREATE_ROOM_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -41,6 +41,8 @@ RequestResult MenuRequestHandler::handleRequest(RequestInfo info)
 			return joinRoom(info);
 		case CREATE_ROOM_REQUEST_CODE:
 			return createRoom(info);
+		case EXIT_CLIENT_REQUEST_CODE:
+			exit();
 		default:
 			cout << "ERROR: MenuRequestHandler::handleRequest bad code" << endl;
 			return RequestResult();
@@ -160,4 +162,10 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	reqRes.newNextHandler = m_handlerFactory.createRoomAdminRequestHandler(m_user, newRoom);
 
 	return reqRes;
+}
+
+void MenuRequestHandler::exit()
+{
+	this->m_handlerFactory.getLoginManager().logout(this->m_user.getUsername());
+	throw "User exit";
 }

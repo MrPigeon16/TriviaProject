@@ -32,7 +32,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 	}
 	else if (info.messageCode == EXIT_CLIENT_REQUEST_CODE)
 	{
-		exit();
+		throw "Player exiting";
 	}
 	else
 	{
@@ -95,10 +95,5 @@ RequestResult LoginRequestHandler::signup(RequestInfo info) const
 	reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(newUser);
 
 	return reqRes;
-}
-
-void LoginRequestHandler::exit() const
-{
-	throw "Player exiting";
 }
 

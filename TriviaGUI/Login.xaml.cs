@@ -47,7 +47,7 @@ namespace TriviaGUI
             }
             else
             {
-                ErrorMessage.Text = "Login failed. Please check your username and password, or already connected";
+                ErrorDisplay.Text = "Error: Login failed.\n Please check your username and password,\n\tor already connected";
             }
         }
 

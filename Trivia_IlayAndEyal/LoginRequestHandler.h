@@ -20,7 +20,7 @@ private:
 
 	RequestResult login(RequestInfo info) const;
 	RequestResult signup(RequestInfo info) const;
-	void exit() const;
+
 	
 
 	RequestHandlerFactory& m_handlerFactory;

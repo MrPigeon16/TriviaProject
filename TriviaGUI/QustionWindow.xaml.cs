@@ -5,16 +5,13 @@ using System.Windows.Threading;
 using static TriviaGUI.respondsCodes.resCodes;
 using static TriviaGUI.requestCodes.reqCodes;
 using Newtonsoft.Json;
-using System.Threading.Tasks;
 using System.Windows.Media;
-using Newtonsoft.Json.Linq;
-using System.Threading;
 
 namespace TriviaGUI
 {
     public partial class QustionWindow : Window
     {
-        private  Communicator communicator;
+        private Communicator communicator;
         private int timePerQuestion;
         private DispatcherTimer _timer;
         private int playerCount;
@@ -51,7 +48,6 @@ namespace TriviaGUI
             AskNextQuestion();
         }
 
-
         private void AskNextQuestion()
         {
             if (questionCount == 0)
@@ -76,7 +72,7 @@ namespace TriviaGUI
                 {
                     MessageBox.Show("Error Leave3 Game response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-                
+
             }
             else
             {
@@ -104,7 +100,7 @@ namespace TriviaGUI
 
                 if (currentTimeLeft <= 0)
                 {
-                    if(!hasAnswered)
+                    if (!hasAnswered)
                     {
                         NoAnswer();
                     }
@@ -163,9 +159,9 @@ namespace TriviaGUI
                         TimeSpan timeTaken = DateTime.Now - questionStartTime;
                         int ansTime = (int)timeTaken.TotalSeconds;
 
-                        int ansNum = int.Parse(btn.Name[btn.Name.Length - 1].ToString());
+                        // Changed here: no C# 8 index operator
+                        int ansNum = int.Parse(btn.Name.Substring(btn.Name.Length - 1));
                         ansNum--;
-
 
                         string json = JsonConvert.SerializeObject(new
                         {
@@ -240,7 +236,6 @@ namespace TriviaGUI
                     AnswerBtn2.Background = wrongBrush;
                     AnswerBtn3.Background = wrongBrush;
                     AnswerBtn4.Background = wrongBrush;
-                    //MessageBox.Show("The correct answer is: " + AnswerBtn1.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
                     break;
 
                 case 1:
@@ -248,7 +243,6 @@ namespace TriviaGUI
                     AnswerBtn2.Background = correctBrush;
                     AnswerBtn3.Background = wrongBrush;
                     AnswerBtn4.Background = wrongBrush;
-                    //MessageBox.Show("The correct answer is: " + AnswerBtn2.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
                     break;
 
                 case 2:
@@ -256,7 +250,6 @@ namespace TriviaGUI
                     AnswerBtn2.Background = wrongBrush;
                     AnswerBtn3.Background = correctBrush;
                     AnswerBtn4.Background = wrongBrush;
-                    //MessageBox.Show("The correct answer is: " + AnswerBtn3.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
                     break;
 
                 case 3:
@@ -264,19 +257,7 @@ namespace TriviaGUI
                     AnswerBtn2.Background = wrongBrush;
                     AnswerBtn3.Background = wrongBrush;
                     AnswerBtn4.Background = correctBrush;
-                    //MessageBox.Show("The correct answer is: " + AnswerBtn4.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
                     break;
-            }
-        }
-
-        // Optional: Shuffle helper
-        private void RandomizeArray(string[] array)
-        {
-            var rnd = new System.Random();
-            for (int i = array.Length - 1; i > 0; i--)
-            {
-                int j = rnd.Next(i + 1);
-                (array[i], array[j]) = (array[j], array[i]);
             }
         }
     }

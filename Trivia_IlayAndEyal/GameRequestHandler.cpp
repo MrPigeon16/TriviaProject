@@ -103,7 +103,10 @@ RequestResult GameRequestHandler::getGameResult(RequestInfo info)
 	if (q.getCorrectAnswerId() != -1 || !(m_game.hasEveryPlayerFinished()))
 	{
 		getGameResultRes.status = 0;
-		return reqRes;
+	}
+	else
+	{
+		getGameResultRes.status = 1;
 	}
 
 	vector<PlayerResults> results;
@@ -119,7 +122,6 @@ RequestResult GameRequestHandler::getGameResult(RequestInfo info)
 	}
 
 	getGameResultRes.results = results;
-	getGameResultRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(getGameResultRes);
 	reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_game);
 	return reqRes;

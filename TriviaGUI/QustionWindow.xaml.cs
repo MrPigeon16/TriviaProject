@@ -283,6 +283,9 @@ namespace TriviaGUI
         {
             byte[] leaveMsg = JsonSerializer.SerializeMessage((byte)LEAVE_GAME_REQUEST_CODE, "");
             communicator.Send(leaveMsg);
+            byte[] responseBytes = communicator.Receive();
+            var deserializer = new JsonDeserializer(responseBytes);
+            LeaveGameResponse getStateResponse = deserializer.DeserializeContent<LeaveGameResponse>();
             this.Close();
             menu.Show();
         }

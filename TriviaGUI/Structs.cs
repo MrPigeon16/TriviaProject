@@ -141,6 +141,12 @@ namespace TriviaGUI
         public int Status { get; set; }
     }
 
+    public class PlayerFinishedResponse
+    {
+        public int Status { get; set; }
+    }
+
+
     public class GetStateRoomResponse
     {
         public int status { get; set; } // 0 - open, 1 - in progress, 2 - closed

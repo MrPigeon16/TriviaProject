@@ -101,7 +101,7 @@ namespace TriviaGUI
                 this.Close();
                 menu.Show();
             }
-            else if(roomState.hasGameBegun)
+            else if(roomState.hasGameBegun && roomState.status == 1 )
             {
                 StopRefreshingThread();
                 QustionWindow qustionWindow = new QustionWindow(communicator, menu, participants.Count, questionCount, timeLimitPerQuestion);

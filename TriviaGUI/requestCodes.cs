@@ -31,6 +31,7 @@ namespace TriviaGUI
             EXIT_CLIENT_REQUEST_CODE,
             GET_GAME_RESULT_REQUEST_CODE,
             ADD_QUESTION_REQUEST_CODE,
+            PLAYER_FINISHED
 
 
         }

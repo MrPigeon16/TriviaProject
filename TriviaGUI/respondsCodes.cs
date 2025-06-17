@@ -32,6 +32,7 @@ namespace TriviaGUI
             SUBMIT_ANSWER_RESPONSE_CODE,
             GET_GAME_RESULT_RESPONSE_CODE,
             ADD_QUESTION_RESPONSE_CODE,
+            GAME_ENDED,
 
         }
     }

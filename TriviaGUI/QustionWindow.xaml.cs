@@ -55,6 +55,7 @@ namespace TriviaGUI
         {
             if (questionCount == 0)
             {
+                System.Threading.Thread.Sleep(1000);
                 byte[] finishedMessage = JsonSerializer.SerializeMessage((byte)PLAYER_FINISHED, "");
                 communicator.Send(finishedMessage);
                 byte[] nothing = communicator.Receive();

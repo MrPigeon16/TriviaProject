@@ -177,6 +177,13 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Leav
 	return messageCreator(LEAVE_GAME_RESPONSE_CODE, j);
 }
 
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const PlayerFinishedResponse playerFinishedResponse)
+{
+	json j;
+	j["status"] = playerFinishedResponse.status;
+	return messageCreator(PLAYER_FINISHED_CODE, j);
+}
+
 
 /*
 Function will create full message with padding and return a vector with it

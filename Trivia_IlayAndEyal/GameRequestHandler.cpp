@@ -97,7 +97,7 @@ RequestResult GameRequestHandler::getGameResult(RequestInfo info)
 
 	Question q = m_game.getQuestionForUser(m_user);
 	//if correct answer id != -1 then there are still questions left and the  game hasnt ended and we return 0
-	if (q.getCorrectAnswerId() != -1)
+	if (q.getCorrectAnswerId() != -1 || !(m_game.hasEveryPlayerFinished()))
 	{
 		getGameResultRes.status = 0;
 		return reqRes;
@@ -137,5 +137,18 @@ RequestResult GameRequestHandler::leaveGame(RequestInfo info)
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(leaveGameRes);
 	reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(m_user);
+	return reqRes;
+}
+
+RequestResult GameRequestHandler::playerFinished(RequestInfo info)
+{
+	RequestResult reqRes;
+	PlayerFinishedResponse playerFinishedRes;
+
+	m_game.playerFinished(m_user);
+	playerFinishedRes.status = 1;
+
+	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(playerFinishedRes);
+	reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_game);
 	return reqRes;
 }

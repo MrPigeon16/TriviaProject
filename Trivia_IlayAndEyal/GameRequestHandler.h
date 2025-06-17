@@ -22,6 +22,8 @@ private:
 	RequestResult submitAnswer(RequestInfo info);
 	RequestResult getGameResult(RequestInfo info);
 	RequestResult leaveGame(RequestInfo info);
+	RequestResult playerFinished(RequestInfo info);
+
 
 
 	//fields

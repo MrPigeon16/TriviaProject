@@ -7,6 +7,7 @@ using static TriviaGUI.requestCodes.reqCodes;
 using Newtonsoft.Json;
 using System.Windows.Media;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace TriviaGUI
 {
@@ -54,10 +55,10 @@ namespace TriviaGUI
         {
             if (questionCount == 0)
             {
-                MessageBox.Show("Finished Questions", "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
-
                 byte[] finishedMessage = JsonSerializer.SerializeMessage((byte)PLAYER_FINISHED, "");
                 communicator.Send(finishedMessage);
+                byte[] nothing = communicator.Receive();
+
 
                 new Thread(() =>
                 {
@@ -93,6 +94,7 @@ namespace TriviaGUI
             else
             {
                 flag = true;
+                hasAnswered = false; 
                 SetQuestion();
                 StartCountdown(timePerQuestion);
             }
@@ -119,11 +121,11 @@ namespace TriviaGUI
                     if (!hasAnswered)
                     {
                         NoAnswer();
+                        HighlightAnsRes(-1);
+                        _timer.Stop();
+                        Task.Delay(1500).ContinueWith(_ => Dispatcher.Invoke(AskNextQuestion));
                     }
-                    hasAnswered = false;
                     CountdownText.Text = "Done!";
-                    _timer.Stop();
-                    AskNextQuestion();
                 }
             };
 
@@ -152,6 +154,7 @@ namespace TriviaGUI
                 AnswerBtn2.Content = getStateResponse.Answers[1];
                 AnswerBtn3.Content = getStateResponse.Answers[2];
                 AnswerBtn4.Content = getStateResponse.Answers[3];
+
                 questionCount--;
             }
             catch
@@ -186,9 +189,19 @@ namespace TriviaGUI
                         byte[] responseBytes = communicator.Receive();
                         var deserializer = new JsonDeserializer(responseBytes);
                         SubmitAnswerResponse getStateResponse = deserializer.DeserializeContent<SubmitAnswerResponse>();
+
                         tempAns = btn.Content.ToString();
                         flag = false;
+
                         HighlightAnsRes(getStateResponse.correctAnswer);
+
+                        _timer.Stop();
+
+                        Dispatcher.InvokeAsync(async () =>
+                        {
+                            await Task.Delay(1500); // short delay before loading next question
+                            AskNextQuestion();
+                        });
                     }
                     else
                     {
@@ -217,41 +230,33 @@ namespace TriviaGUI
 
             byte[] responseBytes = communicator.Receive();
             var deserializer = new JsonDeserializer(responseBytes);
-            SubmitAnswerResponse getStateResponse = deserializer.DeserializeContent<SubmitAnswerResponse>();
+            deserializer.DeserializeContent<SubmitAnswerResponse>();
             flag = false;
         }
 
         private void HighlightAnsRes(int correctAnsId)
         {
-            Brush normal1 = new SolidColorBrush(Color.FromRgb(230, 57, 70));
-            Brush normal2 = new SolidColorBrush(Color.FromRgb(241, 250, 60));
-            Brush normal3 = new SolidColorBrush(Color.FromRgb(42, 157, 143));
-            Brush normal4 = new SolidColorBrush(Color.FromRgb(69, 123, 157));
+            Button[] buttons = { AnswerBtn1, AnswerBtn2, AnswerBtn3, AnswerBtn4 };
+            Brush correctBrush = new SolidColorBrush(Color.FromRgb(144, 190, 109)); // green
+            Brush wrongBrush = new SolidColorBrush(Color.FromRgb(240, 128, 128));  // red
 
-            AnswerBtn1.Background = normal1;
-            AnswerBtn2.Background = normal2;
-            AnswerBtn3.Background = normal3;
-            AnswerBtn4.Background = normal4;
-
-            Brush correctBrush = new SolidColorBrush(Color.FromRgb(144, 190, 109));
-            Brush wrongBrush = new SolidColorBrush(Color.FromRgb(240, 128, 128));
-
-            switch (correctAnsId)
+            for (int i = 0; i < buttons.Length; i++)
             {
-                case 0:
-                    AnswerBtn1.Background = correctBrush;
-                    break;
-                case 1:
-                    AnswerBtn2.Background = correctBrush;
-                    break;
-                case 2:
-                    AnswerBtn3.Background = correctBrush;
-                    break;
-                case 3:
-                    AnswerBtn4.Background = correctBrush;
-                    break;
+                if (i == correctAnsId)
+                {
+                    buttons[i].Background = correctBrush;
+                }
+                else if (buttons[i].Content.ToString() == tempAns)
+                {
+                    buttons[i].Background = wrongBrush;
+                }
+                else
+                {
+                    buttons[i].Background = originalButtonBackgrounds[i];
+                }
             }
         }
+
         private void ShowLeaderboard(GetGameResultRespone results)
         {
             QuestionText.Text = "Game Over! Here are the results:";
@@ -272,7 +277,7 @@ namespace TriviaGUI
                 LeaderboardList.Items.Add(item);
             }
         }
-        
+
         private void BackToMenuBtn_Click(object sender, RoutedEventArgs e)
         {
             byte[] leaveMsg = JsonSerializer.SerializeMessage((byte)LEAVE_GAME_REQUEST_CODE, "");

@@ -136,13 +136,22 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 	JoinRoomRequest joinRoomReq = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(info.messageContenct);
 	
-	Room& jroom = m_handlerFactory.getRoomManager().getRoom(joinRoomReq.roomId);
-	jroom.addUser(this->m_user);
+	unsigned int maxPlayers = this->m_handlerFactory.getRoomManager().getRoom(joinRoomReq.roomId).m_metadata.maxPlayers;
+	if (maxPlayers != this->m_handlerFactory.getRoomManager().getRoom(joinRoomReq.roomId).getUsers().size())
+	{
+		Room& jroom = m_handlerFactory.getRoomManager().getRoom(joinRoomReq.roomId);
+		jroom.addUser(this->m_user);
 
-	joinRoomRes.status = 1;
-	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(joinRoomRes);
-	reqRes.newNextHandler = this->m_handlerFactory.createRoomMemberRequestHandler(LoggedUser(this->m_user), jroom);
-
+		joinRoomRes.status = 1;
+		reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(joinRoomRes);
+		reqRes.newNextHandler = this->m_handlerFactory.createRoomMemberRequestHandler(LoggedUser(this->m_user), jroom);
+	}
+	else
+	{
+		joinRoomRes.status = 0;
+		reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(joinRoomRes);
+		reqRes.newNextHandler = this->m_handlerFactory.creatMenuRequestHandler(this->m_user);
+	}
 
 	return reqRes;
 }

@@ -269,7 +269,7 @@ namespace TriviaGUI
             AnswerBtn4.Visibility = Visibility.Collapsed;
 
             AnswerButtonsGrid.Visibility = Visibility.Collapsed;
-            LeaderboardPanel.Visibility = Visibility.Visible;
+            LeaderboardPanelBorder.Visibility = Visibility.Visible;
 
             LeaderboardList.Items.Clear();
             foreach (var player in results.results)

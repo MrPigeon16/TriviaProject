@@ -22,6 +22,14 @@
                    Foreground="#FFD700"
                    Margin="0,10,0,20"/>
 
+        <!-- Error message if Needed -->
+        <TextBlock x:Name="ErrorDisplay" 
+                   FontSize="24" FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Top"
+                   Foreground="#ed0202"
+                   Margin="0,55,0,0" Grid.Row="4"/>
+
         <!-- Username -->
         <StackPanel Grid.Row="1" Margin="20,0" Orientation="Vertical">
             <TextBlock Text="Username:" FontSize="25" Foreground="White"/>

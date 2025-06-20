@@ -124,18 +124,13 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetR
 	j["status"] = getRoomStateResponse.status;
 	j["questionCount"] = getRoomStateResponse.questionCount;
 	j["hasGameBegun"] = getRoomStateResponse.hasGameBegun;
-	//j["answerTimeout"] = getRoomStateResponse.answerTimeout;
-	j["players"] = getRoomStateResponse.players;
-	/*
 	j["players"] = json::array();
-	for (string player : getRoomStateResponse.players)
-	{
-		json jsonPlayer;
-		jsonPlayer["player"] = player;
-		j["players"].push_back(jsonPlayer);
 
+	for (const string& player : getRoomStateResponse.players)
+	{
+		j["players"].push_back(player);
 	}
-	*/
+
 	return messageCreator(GET_ROOM_STATE_RESPONSE_CODE, j);
 }
 
@@ -180,6 +175,13 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Leav
 	json j;
 	j["status"] = leaveGameResponse.status;
 	return messageCreator(LEAVE_GAME_RESPONSE_CODE, j);
+}
+
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const PlayerFinishedResponse playerFinishedResponse)
+{
+	json j;
+	j["status"] = playerFinishedResponse.status;
+	return messageCreator(PLAYER_FINISHED_CODE, j);
 }
 
 

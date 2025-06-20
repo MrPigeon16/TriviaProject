@@ -64,6 +64,24 @@ void Game::removePlayer(LoggedUser user)
 	m_players.erase(user);
 }
 
+void Game::playerFinished(LoggedUser user)
+{
+    m_players[user].playerFinished = 1;
+}
+
+bool Game::hasEveryPlayerFinished()
+{
+    for (auto& pair : m_players)
+    {
+        if (pair.second.playerFinished == 0)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 int Game::getGameId()
 {
 	return m_gameId;

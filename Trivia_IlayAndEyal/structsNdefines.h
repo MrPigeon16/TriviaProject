@@ -25,6 +25,7 @@ class Question;
 #define ROOM_ACTIVE 1
 #define ROOM_INACTIVE 0
 #define CODE_LENGTH_LEN 4
+#define ROOM_IS_CLOSING 2
 
 
 enum reqCodes
@@ -50,6 +51,7 @@ enum reqCodes
 	EXIT_CLIENT_REQUEST_CODE,
 	GET_GAME_RESULT_REQUEST_CODE,
 	ADD_QUESTION_REQUEST_CODE,
+	PLAYER_FINISHED_CODE
 	
 };
 
@@ -76,6 +78,7 @@ enum resCodes
 	SUBMIT_ANSWER_RESPONSE_CODE,
 	GET_GAME_RESULT_RESPONSE_CODE,
 	ADD_QUESTION_RESPONSE_CODE,
+	GAME_ENDED_CODE
 
 };
 
@@ -123,6 +126,7 @@ typedef struct GameData
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;
 	float avgAnswerTime;
+	int playerFinished;
 
 }GameData;
 
@@ -276,6 +280,12 @@ typedef struct GetGameResultResponse
 	vector<PlayerResults> results;
 
 } GetGameResultResponse;
+
+typedef struct PlayerFinishedResponse
+{
+	unsigned int status;
+
+} PlayerFinishedResponse;
 
 
 

@@ -65,6 +65,11 @@ Room& RoomManager::getRoom(int id)
     return this->m_rooms.at(id);
 }
 
+bool RoomManager::roomExits(int id)
+{
+    return contains(this->usedRoomID, id);
+}
+
 /*
     Function will generate a unique room ID, and add it to the usedRoomIdVector
 */

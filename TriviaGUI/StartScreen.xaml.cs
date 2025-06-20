@@ -1,4 +1,7 @@
 ﻿using System.Windows;
+using static TriviaGUI.respondsCodes.resCodes;
+using static TriviaGUI.requestCodes.reqCodes;
+
 
 namespace TriviaGUI
 {
@@ -43,6 +46,14 @@ namespace TriviaGUI
 
         private void ClickExitBtn(object sender, RoutedEventArgs e)
         {
+           
+            byte[] logoutJson = JsonSerializer.SerializeMessage((byte)EXIT_CLIENT_REQUEST_CODE, "");
+            communicator.Send(logoutJson);
+
+            //  When debug it not always kill the process, this will run when debug and make sure the debug process is killed
+            System.Diagnostics.Process.GetCurrentProcess().Kill();
+
+
             Application.Current.Shutdown();
         }
     }

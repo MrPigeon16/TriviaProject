@@ -50,7 +50,10 @@ namespace TriviaGUI
             }
             else
             {
-                MessageBox.Show("Signup failed. Please try again.", "Signup Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                SignupErrorDisplay.Text = " + " +
+                    "Error: Signup failed.\n" +
+                    "Please check your username, password, and email.\n" +
+                    "Or this username alread Exiting.";
             }
         }
 

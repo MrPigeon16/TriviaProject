@@ -72,22 +72,20 @@ namespace TriviaGUI
             }
             else
             {
-                MessageBox.Show("Login failed. Please check your username or password.", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
         }
 
         private void ClickExitBtn(object sender, RoutedEventArgs e)
         {
-            string json = username.ToString();
+            
 
-            byte[] logoutJson = JsonSerializer.SerializeMessage((byte)EXIT_CLIENT_REQUEST_CODE, json);
+            byte[] logoutJson = JsonSerializer.SerializeMessage((byte)EXIT_CLIENT_REQUEST_CODE, "");
             communicator.Send(logoutJson);
 
             //  When debug it not always kill the process, this will run when debug and make sure the debug process is killed
-            #if DEBUG
             System.Diagnostics.Process.GetCurrentProcess().Kill();
-            #endif
+
 
             Application.Current.Shutdown();
         

@@ -18,10 +18,13 @@ public:
 	unsigned int getRoomState(int id);
 	vector<RoomData> getRooms();
 	Room& getRoom(int id); 
-	
+	bool roomExits(int id);
+
 	//Wanted to use templtes :), now you can use it for any dataStruct
 	template <typename dataContainor, typename T>
 	bool contains(const dataContainor& container, const T& value);
+
+
 
 private:
 	

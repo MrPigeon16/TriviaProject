@@ -13,6 +13,8 @@ public:
 	Question getQuestionForUser(LoggedUser user);
 	void submitAnswer(LoggedUser user, int answer, float avgTime);
 	void removePlayer(LoggedUser user);
+	void playerFinished(LoggedUser user);
+	bool hasEveryPlayerFinished();
 	int getGameId();
 	map<LoggedUser, GameData> getGameData();
 	GameData getUserGameData(LoggedUser user);

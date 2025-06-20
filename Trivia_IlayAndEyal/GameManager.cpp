@@ -18,6 +18,7 @@ Game& GameManager::createGame(Room& room)
         gd.wrongAnswerCount = 0;
         gd.avgAnswerTime = 0;
         players[user] = gd;
+        gd.playerFinished = 0;
     }
 
 	int gameId = generateGameID();

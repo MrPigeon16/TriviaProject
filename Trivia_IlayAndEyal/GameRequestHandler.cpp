@@ -13,7 +13,7 @@ bool GameRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == LEAVE_GAME_REQUEST_CODE || code == GET_QUESTION_REQUEST_CODE || code == SUBMIT_ANSWER_REQUEST_CODE || code == GET_GAME_RESULT_REQUEST_CODE)
+	if (code == LEAVE_GAME_REQUEST_CODE || code == GET_QUESTION_REQUEST_CODE || code == SUBMIT_ANSWER_REQUEST_CODE || code == GET_GAME_RESULT_REQUEST_CODE || code == PLAYER_FINISHED_CODE ) 
 	{
 		return true;
 	}
@@ -33,6 +33,9 @@ RequestResult GameRequestHandler::handleRequest(RequestInfo info)
 		return submitAnswer(info);
 	case GET_GAME_RESULT_REQUEST_CODE:
 		return getGameResult(info);
+	case PLAYER_FINISHED_CODE:
+		return playerFinished(info);
+
 	default:
 		cout << "GameRequestHandler::handleRequest bad code" << endl;
 		return RequestResult();
@@ -97,10 +100,13 @@ RequestResult GameRequestHandler::getGameResult(RequestInfo info)
 
 	Question q = m_game.getQuestionForUser(m_user);
 	//if correct answer id != -1 then there are still questions left and the  game hasnt ended and we return 0
-	if (q.getCorrectAnswerId() != -1)
+	if (q.getCorrectAnswerId() != -1 || !(m_game.hasEveryPlayerFinished()))
 	{
 		getGameResultRes.status = 0;
-		return reqRes;
+	}
+	else
+	{
+		getGameResultRes.status = 1;
 	}
 
 	vector<PlayerResults> results;
@@ -116,8 +122,8 @@ RequestResult GameRequestHandler::getGameResult(RequestInfo info)
 	}
 
 	getGameResultRes.results = results;
-	getGameResultRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(getGameResultRes);
+	reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_game);
 	return reqRes;
 }
 
@@ -137,5 +143,18 @@ RequestResult GameRequestHandler::leaveGame(RequestInfo info)
 
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(leaveGameRes);
 	reqRes.newNextHandler = m_handlerFactory.creatMenuRequestHandler(m_user);
+	return reqRes;
+}
+
+RequestResult GameRequestHandler::playerFinished(RequestInfo info)
+{
+	RequestResult reqRes;
+	PlayerFinishedResponse playerFinishedRes;
+
+	m_game.playerFinished(m_user);
+	playerFinishedRes.status = 1;
+
+	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(playerFinishedRes);
+	reqRes.newNextHandler = m_handlerFactory.createGameRequestHandler(m_user, m_game);
 	return reqRes;
 }

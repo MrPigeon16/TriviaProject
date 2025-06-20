@@ -4,6 +4,6 @@
              xmlns:local="clr-namespace:TriviaGUI"
              StartupUri="StartScreen.xaml">
     <Application.Resources>
-         
+
     </Application.Resources>
 </Application>

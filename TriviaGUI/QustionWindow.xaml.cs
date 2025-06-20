@@ -5,16 +5,15 @@ using System.Windows.Threading;
 using static TriviaGUI.respondsCodes.resCodes;
 using static TriviaGUI.requestCodes.reqCodes;
 using Newtonsoft.Json;
-using System.Threading.Tasks;
 using System.Windows.Media;
-using Newtonsoft.Json.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace TriviaGUI
 {
     public partial class QustionWindow : Window
     {
-        private  Communicator communicator;
+        private Communicator communicator;
         private int timePerQuestion;
         private DispatcherTimer _timer;
         private int playerCount;
@@ -35,6 +34,7 @@ namespace TriviaGUI
             this.timePerQuestion = time_per_question;
             this.questionCount = number_questions;
             this.menu = previousMenu;
+
             originalButtonBackgrounds = new Brush[]
             {
                 AnswerBtn1.Background,
@@ -51,36 +51,51 @@ namespace TriviaGUI
             AskNextQuestion();
         }
 
-
         private void AskNextQuestion()
         {
             if (questionCount == 0)
             {
-                MessageBox.Show("Finished Questions", "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
+                System.Threading.Thread.Sleep(1000);
+                byte[] finishedMessage = JsonSerializer.SerializeMessage((byte)PLAYER_FINISHED, "");
+                communicator.Send(finishedMessage);
+                byte[] nothing = communicator.Receive();
 
-                //need to add game score
 
-                byte[] message = JsonSerializer.SerializeMessage((byte)LEAVE_GAME_REQUEST_CODE, "");
-                communicator.Send(message);
-
-                byte[] responseBytes = communicator.Receive();
-                var deserializer = new JsonDeserializer(responseBytes);
-                LeaveGameResponse getStateResponse = deserializer.DeserializeContent<LeaveGameResponse>();
-
-                if (getStateResponse.Status != 0)
+                new Thread(() =>
                 {
-                    menu.Show();
-                    this.Hide();
-                }
-                else
-                {
-                    MessageBox.Show("Error Leave3 Game response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                
+                    bool receivedResults = false;
+                    GetGameResultRespone gameResult = null;
+
+                    while (!receivedResults)
+                    {
+                        byte[] msg = JsonSerializer.SerializeMessage((byte)GET_GAME_RESULT_REQUEST_CODE, "");
+                        communicator.Send(msg);
+                        byte[] responseBytes = communicator.Receive();
+                        string json = new JsonDeserializer(responseBytes).JsonContent;
+                        var data = JsonConvert.DeserializeObject<GetGameResultRespone>(json);
+
+                        if (data.Status == 1)
+                        {
+                            receivedResults = true;
+                            gameResult = data;
+                        }
+                        else
+                        {
+                            Thread.Sleep(3000);
+                        }
+                    }
+
+                    Dispatcher.Invoke(() =>
+                    {
+                        ShowLeaderboard(gameResult);
+                    });
+
+                }).Start();
             }
             else
             {
                 flag = true;
+                hasAnswered = false; 
                 SetQuestion();
                 StartCountdown(timePerQuestion);
             }
@@ -104,16 +119,15 @@ namespace TriviaGUI
 
                 if (currentTimeLeft <= 0)
                 {
-                    if(!hasAnswered)
+                    if (!hasAnswered)
                     {
                         NoAnswer();
+                        HighlightAnsRes(-1);
+                        _timer.Stop();
+                        Task.Delay(1500).ContinueWith(_ => Dispatcher.Invoke(AskNextQuestion));
                     }
-                    hasAnswered = false;
                     CountdownText.Text = "Done!";
-                    _timer.Stop();
-                    AskNextQuestion();
                 }
-
             };
 
             _timer.Start();
@@ -132,7 +146,6 @@ namespace TriviaGUI
 
                 QuestionText.Text = getStateResponse.Question;
 
-                //reseting the backgrounds after changing color for answer
                 AnswerBtn1.Background = originalButtonBackgrounds[0];
                 AnswerBtn2.Background = originalButtonBackgrounds[1];
                 AnswerBtn3.Background = originalButtonBackgrounds[2];
@@ -142,13 +155,13 @@ namespace TriviaGUI
                 AnswerBtn2.Content = getStateResponse.Answers[1];
                 AnswerBtn3.Content = getStateResponse.Answers[2];
                 AnswerBtn4.Content = getStateResponse.Answers[3];
+
                 questionCount--;
             }
             catch
             {
-                MessageBox.Show("Error parsing room list response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Error parsing question response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-
         }
 
         private void Answer_Click(object sender, RoutedEventArgs e)
@@ -163,9 +176,7 @@ namespace TriviaGUI
                         TimeSpan timeTaken = DateTime.Now - questionStartTime;
                         int ansTime = (int)timeTaken.TotalSeconds;
 
-                        int ansNum = int.Parse(btn.Name[btn.Name.Length - 1].ToString());
-                        ansNum--;
-
+                        int ansNum = int.Parse(btn.Name.Substring(btn.Name.Length - 1)) - 1;
 
                         string json = JsonConvert.SerializeObject(new
                         {
@@ -179,10 +190,19 @@ namespace TriviaGUI
                         byte[] responseBytes = communicator.Receive();
                         var deserializer = new JsonDeserializer(responseBytes);
                         SubmitAnswerResponse getStateResponse = deserializer.DeserializeContent<SubmitAnswerResponse>();
+
                         tempAns = btn.Content.ToString();
                         flag = false;
+
                         HighlightAnsRes(getStateResponse.correctAnswer);
 
+                        _timer.Stop();
+
+                        Dispatcher.InvokeAsync(async () =>
+                        {
+                            await Task.Delay(1500); // short delay before loading next question
+                            AskNextQuestion();
+                        });
                     }
                     else
                     {
@@ -191,14 +211,13 @@ namespace TriviaGUI
                 }
                 catch
                 {
-                    MessageBox.Show("Error parsing room list response.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Error submitting answer.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
 
         private void NoAnswer()
         {
-
             int ansNum = 5;
 
             string json = JsonConvert.SerializeObject(new
@@ -212,72 +231,63 @@ namespace TriviaGUI
 
             byte[] responseBytes = communicator.Receive();
             var deserializer = new JsonDeserializer(responseBytes);
-            SubmitAnswerResponse getStateResponse = deserializer.DeserializeContent<SubmitAnswerResponse>();
+            deserializer.DeserializeContent<SubmitAnswerResponse>();
             flag = false;
         }
 
         private void HighlightAnsRes(int correctAnsId)
         {
-            // Reset all button backgrounds first
-            Brush normal1 = new SolidColorBrush(Color.FromRgb(230, 57, 70));  // #E63946
-            Brush normal2 = new SolidColorBrush(Color.FromRgb(241, 250, 60)); // #F1FA3C
-            Brush normal3 = new SolidColorBrush(Color.FromRgb(42, 157, 143)); // #2A9D8F
-            Brush normal4 = new SolidColorBrush(Color.FromRgb(69, 123, 157)); // #457B9D
+            Button[] buttons = { AnswerBtn1, AnswerBtn2, AnswerBtn3, AnswerBtn4 };
+            Brush correctBrush = new SolidColorBrush(Color.FromRgb(144, 190, 109)); // green
+            Brush wrongBrush = new SolidColorBrush(Color.FromRgb(240, 128, 128));  // red
 
-            AnswerBtn1.Background = normal1;
-            AnswerBtn2.Background = normal2;
-            AnswerBtn3.Background = normal3;
-            AnswerBtn4.Background = normal4;
-
-            // Soft colors for result
-            Brush correctBrush = new SolidColorBrush(Color.FromRgb(144, 190, 109));  // Soft green
-            Brush wrongBrush = new SolidColorBrush(Color.FromRgb(240, 128, 128));  // Soft red
-
-            switch (correctAnsId)
+            for (int i = 0; i < buttons.Length; i++)
             {
-                case 0:
-                    AnswerBtn1.Background = correctBrush;
-                    AnswerBtn2.Background = wrongBrush;
-                    AnswerBtn3.Background = wrongBrush;
-                    AnswerBtn4.Background = wrongBrush;
-                    //MessageBox.Show("The correct answer is: " + AnswerBtn1.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
-                    break;
-
-                case 1:
-                    AnswerBtn1.Background = wrongBrush;
-                    AnswerBtn2.Background = correctBrush;
-                    AnswerBtn3.Background = wrongBrush;
-                    AnswerBtn4.Background = wrongBrush;
-                    //MessageBox.Show("The correct answer is: " + AnswerBtn2.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
-                    break;
-
-                case 2:
-                    AnswerBtn1.Background = wrongBrush;
-                    AnswerBtn2.Background = wrongBrush;
-                    AnswerBtn3.Background = correctBrush;
-                    AnswerBtn4.Background = wrongBrush;
-                    //MessageBox.Show("The correct answer is: " + AnswerBtn3.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
-                    break;
-
-                case 3:
-                    AnswerBtn1.Background = wrongBrush;
-                    AnswerBtn2.Background = wrongBrush;
-                    AnswerBtn3.Background = wrongBrush;
-                    AnswerBtn4.Background = correctBrush;
-                    //MessageBox.Show("The correct answer is: " + AnswerBtn4.Content, "Trivia", MessageBoxButton.OK, MessageBoxImage.Information);
-                    break;
+                if (i == correctAnsId)
+                {
+                    buttons[i].Background = correctBrush;
+                }
+                else if (buttons[i].Content.ToString() == tempAns)
+                {
+                    buttons[i].Background = wrongBrush;
+                }
+                else
+                {
+                    buttons[i].Background = originalButtonBackgrounds[i];
+                }
             }
         }
 
-        // Optional: Shuffle helper
-        private void RandomizeArray(string[] array)
+        private void ShowLeaderboard(GetGameResultRespone results)
         {
-            var rnd = new System.Random();
-            for (int i = array.Length - 1; i > 0; i--)
+            QuestionText.Text = "Game Over! Here are the results:";
+            CountdownText.Text = "";
+
+            AnswerBtn1.Visibility = Visibility.Collapsed;
+            AnswerBtn2.Visibility = Visibility.Collapsed;
+            AnswerBtn3.Visibility = Visibility.Collapsed;
+            AnswerBtn4.Visibility = Visibility.Collapsed;
+
+            AnswerButtonsGrid.Visibility = Visibility.Collapsed;
+            LeaderboardPanelBorder.Visibility = Visibility.Visible;
+
+            LeaderboardList.Items.Clear();
+            foreach (var player in results.results)
             {
-                int j = rnd.Next(i + 1);
-                (array[i], array[j]) = (array[j], array[i]);
+                string item = $"{player.userName} - {player.correctAnsCount},  {player.wrongAnsCount},  Avg: {player.averageAnswerTime:F2}s";
+                LeaderboardList.Items.Add(item);
             }
+        }
+
+        private void BackToMenuBtn_Click(object sender, RoutedEventArgs e)
+        {
+            byte[] leaveMsg = JsonSerializer.SerializeMessage((byte)LEAVE_GAME_REQUEST_CODE, "");
+            communicator.Send(leaveMsg);
+            byte[] responseBytes = communicator.Receive();
+            var deserializer = new JsonDeserializer(responseBytes);
+            LeaveGameResponse getStateResponse = deserializer.DeserializeContent<LeaveGameResponse>();
+            this.Close();
+            menu.Show();
         }
     }
 }

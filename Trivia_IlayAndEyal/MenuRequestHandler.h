@@ -25,6 +25,7 @@ private:
 	RequestResult getHighScore(RequestInfo info);
 	RequestResult joinRoom(RequestInfo info);
 	RequestResult createRoom(RequestInfo info);
+	void exit();
 
 
 	RequestHandlerFactory& m_handlerFactory;

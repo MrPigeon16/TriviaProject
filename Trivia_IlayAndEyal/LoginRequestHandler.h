@@ -21,6 +21,8 @@ private:
 	RequestResult login(RequestInfo info) const;
 	RequestResult signup(RequestInfo info) const;
 
+	
+
 	RequestHandlerFactory& m_handlerFactory;
 	LoginManager& m_loginManager;
 };

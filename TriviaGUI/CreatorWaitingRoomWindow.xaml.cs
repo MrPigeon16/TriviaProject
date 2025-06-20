@@ -14,6 +14,7 @@ using System.Windows.Shapes;
 using static TriviaGUI.respondsCodes.resCodes;
 using static TriviaGUI.requestCodes.reqCodes;
 using System.Threading;
+using Newtonsoft.Json;
 namespace TriviaGUI
 {
     /// <summary>
@@ -105,11 +106,14 @@ namespace TriviaGUI
                     communicator.Send(message);
 
                     byte[] responseBytes = communicator.Receive();
-                    //string json = new JsonDeserializer(responseBytes).JsonContent;
-                    //var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
-                    var deserializer = new JsonDeserializer(responseBytes);
-                    GetStateRoomResponse getStateResponse = deserializer.DeserializeContent<GetStateRoomResponse>();
-
+                    string json = new JsonDeserializer(responseBytes).JsonContent;
+                    var data = JsonConvert.DeserializeObject<GetStateRoomResponse>(json);
+                    GetStateRoomResponse getStateResponse = new GetStateRoomResponse();
+                    getStateResponse.players = data.players;
+                    getStateResponse.status = data.status;  
+                    getStateResponse.questionCount = data.questionCount;
+                    getStateResponse.hasGameBegun = data.hasGameBegun;
+    
                     return getStateResponse;
                 }
                 return null;
@@ -136,10 +140,10 @@ namespace TriviaGUI
             if(isRunning)
             {
                 GetStateRoomResponse roomState = getRoomState();
-                participants = roomState.Players;
-                if (roomState.Players != null)
+                participants = roomState.players;
+                if (roomState.players != null)
                 {
-                    UpdateParticipants(roomState.Players);
+                    UpdateParticipants(roomState.players);
                 }
             }
         }

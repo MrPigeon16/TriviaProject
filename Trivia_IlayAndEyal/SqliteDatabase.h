@@ -34,8 +34,9 @@ public:
 	vector<string> getHighScores() override;
 	int submitGameStatistics(GameData metadata, LoggedUser user) override;
 	bool doesTableExist(string name) override;
-	bool keyBeenUsed(string key) override;
-	bool addKeyToDB(string key) override;
+	
+	//bool keyBeenUsed(string key) override;
+	//bool addKeyToDB(string key) override;
 	//vector<int> getGameIds() override;
 	//void removeGame(int gameId) override;
 

@@ -1,13 +1,13 @@
 #pragma once
 #include <iostream>
-#include "CryptoAlgorithm.h"
+#include "ICryptoAlgorithm.h"
 #include "structsNdefines.h"
 #include <vector>
 #include <fstream>
-
+#define PATH "D:\\magshimim\\trivia_illay\\holdBinFile\\key.bin"
 
 using namespace std;
-class OTPCryptoAlgorithm : public CryptoAlgorithm
+class OTPCryptoAlgorithm : public ICryptoAlgorithm
 {
 public:
 	
@@ -17,5 +17,5 @@ public:
 
 private:
 	vector<char>readBinFile(int amountOfBytes);
-
+	void createNewBinFile();
 };

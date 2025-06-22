@@ -14,7 +14,7 @@
 #include <thread>
 #include <chrono>
 #include <string>
-
+#include "ICryptoAlgorithm.h"
 #pragma comment(lib, "ws2_32.lib")
 #define SERVER_PORT 1234
 
@@ -30,6 +30,9 @@ public:
 	void handleNewClient(SOCKET clientSocket);
 	//i dont lnow what this is for :)
 	void bindAndListen(int port);
+	
+	
+
 
 private:
 
@@ -41,6 +44,8 @@ private:
 	int findLowNumber(int number);
 	std::string getMsgContect(SOCKET socket,const int messageLen);
 
+
+	ICryptoAlgorithm* m_cryptoAlgorithm;
 	WSAInitializer wsaInit;
 	RequestHandlerFactory& m_requestHandler;
 	std::map<SOCKET, IRequestHandler*> m_clients;

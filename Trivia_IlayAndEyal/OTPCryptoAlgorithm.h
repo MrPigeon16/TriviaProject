@@ -17,5 +17,5 @@ public:
 
 private:
 	vector<char>readBinFile(int amountOfBytes);
-	void createNewBinFile();
+	bool createNewBinFile();
 };

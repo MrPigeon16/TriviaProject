@@ -2,7 +2,7 @@
 #include <iostream>
 #include "structsNdefines.h"
 
-class CryptoAlgorithm
+class ICryptoAlgorithm
 {
 public:
 	virtual std::string encrypt(std::string message) = 0;

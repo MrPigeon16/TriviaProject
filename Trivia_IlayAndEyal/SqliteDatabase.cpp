@@ -360,44 +360,48 @@ bool SqliteDatabase::doesTableExist(string name)
 	return false;
 }
 
-bool SqliteDatabase::keyBeenUsed(string key)
-{
-	int rval = 0;
-	char* errMessage = nullptr;
-	string tempStr = "SELECT 1 FROM used_encryption_keys WHERE key = '" + key + "' LIMIT 1;";
-	const char* sqlKeys = tempStr.c_str();
 
-	int keyExists = 0;
-	int* keyExistsPtr = &keyExists;
-
-	int res = sqlite3_exec(dbPtr, sqlKeys, GetSingleNumber, keyExistsPtr, &errMessage);
-	if (res != SQLITE_OK)
-	{
-		cout << "BAD keyBeenUsed: " << errMessage << endl;
-		sqlite3_free(errMessage);
-		return false;
-	}
-
-	return keyExists != 0;
-}
-
-bool SqliteDatabase::addKeyToDB(string key)
-{
-
-	int rval = false;
-	char* errMessage = nullptr;
-	string tempStr = "INSERT INTO used_encryption_keys (key) VALUES ('" + key + "');";
-	const char* sqlKeys = tempStr.c_str();
-
-	int res = sqlite3_exec(dbPtr, sqlKeys, nullptr, nullptr, &errMessage);
-	if (res != SQLITE_OK)
-	{
-		cout << "BAD adding of key to DB: " << errMessage << endl;
-		return rval;
-	}
-
-	return true;
-}
+/*
+NOT IN USE
+*/
+//bool SqliteDatabase::keyBeenUsed(string key)
+//{
+//	int rval = 0;
+//	char* errMessage = nullptr;
+//	string tempStr = "SELECT 1 FROM used_encryption_keys WHERE key = '" + key + "' LIMIT 1;";
+//	const char* sqlKeys = tempStr.c_str();
+//
+//	int keyExists = 0;
+//	int* keyExistsPtr = &keyExists;
+//
+//	int res = sqlite3_exec(dbPtr, sqlKeys, GetSingleNumber, keyExistsPtr, &errMessage);
+//	if (res != SQLITE_OK)
+//	{
+//		cout << "BAD keyBeenUsed: " << errMessage << endl;
+//		sqlite3_free(errMessage);
+//		return false;
+//	}
+//
+//	return keyExists != 0;
+//}
+//
+//bool SqliteDatabase::addKeyToDB(string key)
+//{
+//
+//	int rval = false;
+//	char* errMessage = nullptr;
+//	string tempStr = "INSERT INTO used_encryption_keys (key) VALUES ('" + key + "');";
+//	const char* sqlKeys = tempStr.c_str();
+//
+//	int res = sqlite3_exec(dbPtr, sqlKeys, nullptr, nullptr, &errMessage);
+//	if (res != SQLITE_OK)
+//	{
+//		cout << "BAD adding of key to DB: " << errMessage << endl;
+//		return rval;
+//	}
+//
+//	return true;
+//}
 
 
 

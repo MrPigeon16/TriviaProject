@@ -18,21 +18,12 @@ std::string OTPCryptoAlgorithm::encrypt(std::string message)
 
 std::string OTPCryptoAlgorithm::decrypt(std::string message)
 {
-	int messageLen = message.length();
-	const char* charMessage = message.c_str();
-	vector<char> key = readBinFile(messageLen);
-	vector<char> encryptedMessage(messageLen);
-
-	for (int i = 0; i < messageLen; i++)
-	{
-		encryptedMessage[i] = charMessage[i] ^ key[i];
-	}
-	
+	string message = encrypt(message);
 	if (!(createNewBinFile()))
 	{
 		throw "Cannot create new bin file";
 	}
-	return string(encryptedMessage.begin(), encryptedMessage.end());
+	return message;
 	
 }
 

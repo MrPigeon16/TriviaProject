@@ -43,7 +43,7 @@ private:
 	int getMsgLength(SOCKET soc);
 	int findLowNumber(int number);
 	std::string getMsgContect(SOCKET socket,const int messageLen);
-
+	std::string getEncryptedMessage(SOCKET socket, int size);
 
 	ICryptoAlgorithm* m_cryptoAlgorithm;
 	WSAInitializer wsaInit;

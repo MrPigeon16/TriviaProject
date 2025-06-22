@@ -68,7 +68,14 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		std::srand(static_cast<unsigned int>(std::time(nullptr)));
 		while(RUNNING)
 		{ 
+
+
 			//get all socket info
+			
+			int encryptedMsgSize = 128;
+			std::string encryptedData = getEncryptedMessage(clientSocket, encryptedMsgSize);
+			char* data = recvInfoFromSocket(clientSocket, 128);
+
 			int msgCode = getMsgCode(clientSocket);
 			int msgLength = getMsgLength(clientSocket);
 			std::string msgContent = getMsgContect(clientSocket, msgLength);
@@ -90,8 +97,11 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 
 
 				reqRes = this->m_clients[clientSocket]->handleRequest(reqInfo);
-				this->m_cryptoAlgorithm->encrypt(string(reqRes.buffer.begin(), reqRes.buffer.end()));
+				//string newBuffer = this->m_cryptoAlgorithm->encrypt(string(reqRes.buffer.begin(), reqRes.buffer.end()));
 				send(clientSocket, (const char*)reqRes.buffer.data(), reqRes.buffer.size(), 0);
+
+				
+				//send(clientSocket, newBuffer.c_str(), newBuffer.length(), 0);
 
 				delete this->m_clients[clientSocket];
 				this->m_clients[clientSocket] = reqRes.newNextHandler;
@@ -136,6 +146,15 @@ void Communicator::bindAndListen(int port)
 std::string Communicator::getMsgContect(SOCKET socket, const int messageLen)
 {
 	return std::string(recvInfoFromSocket(socket, messageLen));
+}
+
+std::string Communicator::getEncryptedMessage(SOCKET socket, int size)
+{
+	char* buffer = recvInfoFromSocket(socket, size);
+	std::string result(buffer, size);
+	delete[] buffer;
+	return result;
+	                                                                                                     
 }
 
 

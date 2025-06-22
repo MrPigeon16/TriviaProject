@@ -176,7 +176,7 @@
     <ClInclude Include="GameRequestHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CryptoAlgorithm.h">
+    <ClInclude Include="ICryptoAlgorithm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="OTPCryptoAlgorithm.h">

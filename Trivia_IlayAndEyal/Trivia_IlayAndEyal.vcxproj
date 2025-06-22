@@ -155,7 +155,7 @@
     <ClCompile Include="SqliteDatabase.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="CryptoAlgorithm.h" />
+    <ClInclude Include="ICryptoAlgorithm.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="GameRequestHandler.h" />

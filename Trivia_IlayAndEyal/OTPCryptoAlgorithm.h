@@ -5,6 +5,8 @@
 #include <vector>
 #include <fstream>
 
+
+using namespace std;
 class OTPCryptoAlgorithm : public CryptoAlgorithm
 {
 public:
@@ -14,6 +16,6 @@ public:
 
 
 private:
-	vector<unsigned char>readBinFile(int amountOfBytes);
+	vector<char>readBinFile(int amountOfBytes);
 
 };

@@ -65,6 +65,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AddQuestion.xaml.cs">
+      <DependentUpon>AddQuestion.xaml</DependentUpon>
+    </Compile>
     <Compile Include="bestScores.xaml.cs">
       <DependentUpon>bestScores.xaml</DependentUpon>
     </Compile>
@@ -93,6 +96,10 @@
     <Compile Include="WaitingRoomWindow.xaml.cs">
       <DependentUpon>WaitingRoomWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="AddQuestion.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="bestScores.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

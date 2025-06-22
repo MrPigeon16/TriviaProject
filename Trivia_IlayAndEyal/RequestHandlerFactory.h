@@ -39,6 +39,7 @@ public:
 	RoomManager& getRoomManager();
 	GameManager& getGameManager();
 	StatisticsManager& getStatisticsManager();
+	void addQuestion(string question, string ans1, string ans2, string ans3, string correctAns);
 
 private:
 

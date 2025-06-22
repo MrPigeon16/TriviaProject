@@ -32,6 +32,7 @@ public:
 	static vector<unsigned char> serializeResponse(const GetRoomStateResponse getRoomStateResponse);
 	static vector<unsigned char> serializeResponse(const GetGameResultResponse getGameResultResponse);
 	static vector<unsigned char> serializeResponse(const SubmitAnswersResponse submitAnswersResponse);
+	static vector<unsigned char> serializeResponse(const SubmitQuestionResponse submitQuestionResponse);
 	static vector<unsigned char> serializeResponse(const GetQuestionResponse getQuestionResponse);
 	static vector<unsigned char> serializeResponse(const LeaveGameResponse leaveGameResponse);
 	static vector<unsigned char> serializeResponse(const PlayerFinishedResponse leaveGameResponse);

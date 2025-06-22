@@ -159,6 +159,13 @@ vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const Subm
 	return messageCreator(SUBMIT_ANSWER_RESPONSE_CODE, j);
 }
 
+vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const SubmitQuestionResponse submitQuestionResponse)
+{
+	json j;
+	j["status"] = submitQuestionResponse.status;
+	return messageCreator(ADD_QUESTION_RESPONSE_CODE, j);
+}
+
 vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetQuestionResponse getQuestionResponse)
 {
 	json j;

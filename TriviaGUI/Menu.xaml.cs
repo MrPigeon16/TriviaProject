@@ -76,6 +76,14 @@ namespace TriviaGUI
 
         }
 
+        private void ClickAddQuestionBtn(object sender, RoutedEventArgs e)
+        {
+            AddQuestion addQuestionWindow = new AddQuestion(communicator, this);
+            addQuestionWindow.Show();
+            this.Hide();
+
+        }
+
         private void ClickExitBtn(object sender, RoutedEventArgs e)
         {
             

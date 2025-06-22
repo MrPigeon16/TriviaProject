@@ -97,3 +97,18 @@ SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerReques
 
 	return submitAnswerReq;
 }
+
+SubmitQuestionRequest JsonRequestPacketDeserializer::deserializeSubmitQuestionRequest(const vector<unsigned char> buffer)
+{
+	json j;
+	SubmitQuestionRequest submitQuestionReq;
+	string vectorData(buffer.begin(), buffer.end());
+	json parseding = json::parse(vectorData); //create the json format to create the struct
+	submitQuestionReq.question = parseding["question"];
+	submitQuestionReq.ans1 = parseding["ans1"];
+	submitQuestionReq.ans2 = parseding["ans2"];
+	submitQuestionReq.ans3 = parseding["ans3"];
+	submitQuestionReq.correctAns = parseding["correctAns"];
+
+	return submitQuestionReq;
+}

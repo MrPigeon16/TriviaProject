@@ -58,3 +58,8 @@ StatisticsManager& RequestHandlerFactory::getStatisticsManager()
 {
 	return  m_statisticsManager;
 }
+
+void RequestHandlerFactory::addQuestion(string question, string ans1, string ans2, string ans3, string correctAns)
+{
+	m_database->AddQuestion(question, ans1, ans2, ans3, correctAns);
+}

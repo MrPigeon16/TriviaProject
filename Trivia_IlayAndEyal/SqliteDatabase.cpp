@@ -360,6 +360,29 @@ bool SqliteDatabase::doesTableExist(string name)
 	return false;
 }
 
+int SqliteDatabase::AddQuestion(string question, string ans1, string ans2, string ans3, string correctAns)
+{
+	int rval = 0;
+	char* errMessage = nullptr;
+	string tempStr = "INSERT INTO QUESTIONS VALUES('" 
+		+ question + "', '"
+		+ ans1 + "', '"
+		+ ans2 + "', '"
+		+ ans3 + "', '"
+		+ correctAns + "');";
+	const char* sqlUsers = tempStr.c_str();
+
+	int res = sqlite3_exec(dbPtr, sqlUsers, nullptr, nullptr, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		cout << "BAD createInsertQuestions: " << errMessage << endl;
+		return rval;
+	}
+
+	rval = 1;
+	return rval;
+}
+
 
 //dont delete this for now
 

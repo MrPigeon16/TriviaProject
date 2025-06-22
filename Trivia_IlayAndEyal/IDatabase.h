@@ -27,6 +27,7 @@ public:
 	virtual vector<string> getHighScores() = 0;
 	virtual int submitGameStatistics(GameData metadata, LoggedUser user) = 0;
 	virtual bool doesTableExist(string name) = 0;
+	virtual int AddQuestion(string question, string ans1, string ans2, string ans3, string correctAns) = 0;
 	//virtual vector<int> getGameIds() = 0;
 	//virtual void removeGame(int gameId) = 0;
 

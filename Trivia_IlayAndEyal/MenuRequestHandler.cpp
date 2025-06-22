@@ -14,7 +14,7 @@ bool MenuRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == LOGOUT_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE || code == GET_ROOMS_REQUEST_CODE || code == GET_USERS_IN_ROOM_REQUEST_CODE || code == GET_HIGHSCORE_REQUEST_CODE || code == GET_PERSONAL_STATISTICS_REQUEST_CODE|| code == JOIN_ROOM_REQUEST_CODE || code == CREATE_ROOM_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE)
+	if (code == LOGOUT_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE || code == GET_ROOMS_REQUEST_CODE || code == GET_USERS_IN_ROOM_REQUEST_CODE || code == GET_HIGHSCORE_REQUEST_CODE || code == GET_PERSONAL_STATISTICS_REQUEST_CODE|| code == JOIN_ROOM_REQUEST_CODE || code == CREATE_ROOM_REQUEST_CODE || code == EXIT_CLIENT_REQUEST_CODE || code == ADD_QUESTION_REQUEST_CODE)
 	{
 		return true;
 	}
@@ -41,6 +41,8 @@ RequestResult MenuRequestHandler::handleRequest(RequestInfo info)
 			return joinRoom(info);
 		case CREATE_ROOM_REQUEST_CODE:
 			return createRoom(info);
+		case ADD_QUESTION_REQUEST_CODE:
+			return addQuestion(info);
 		case EXIT_CLIENT_REQUEST_CODE:
 			exit();
 		default:
@@ -169,6 +171,21 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	createRoomRes.status = 1;
 	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(createRoomRes);
 	reqRes.newNextHandler = m_handlerFactory.createRoomAdminRequestHandler(m_user, newRoom);
+
+	return reqRes;
+}
+
+RequestResult MenuRequestHandler::addQuestion(RequestInfo info)
+{
+	RequestResult reqRes;
+	SubmitQuestionResponse submitQuestionRes;
+
+	SubmitQuestionRequest submitQuestionReq = JsonRequestPacketDeserializer::deserializeSubmitQuestionRequest(info.messageContenct);
+	m_handlerFactory.addQuestion(submitQuestionReq.question, submitQuestionReq.ans1, submitQuestionReq.ans2, submitQuestionReq.ans3, submitQuestionReq.correctAns);
+
+	submitQuestionRes.status = 1;
+	reqRes.buffer = JsonResponsePacketSerializer::serializeResponse(submitQuestionRes);
+	reqRes.newNextHandler = this->m_handlerFactory.creatMenuRequestHandler(this->m_user);
 
 	return reqRes;
 }

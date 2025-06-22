@@ -27,6 +27,15 @@ namespace TriviaGUI
         public float avgAnsTime { get; set; }
     }
 
+    public class SubmitQuestionRequest
+    {
+        public string question { get; set; }
+        public string ans1 { get; set; }
+        public string ans2 { get; set; }
+        public string ans3 { get; set; }
+        public string correctAns { get; set; }
+
+    }
 
     public class SignupRequest
     {
@@ -192,4 +201,9 @@ public class SubmitAnswerResponse
 {
     public int Status { get; set; }
     public int correctAnswer { get; set; }
+}
+
+public class SubmitQuestionResponse
+{
+    public int Status { get; set; }
 }

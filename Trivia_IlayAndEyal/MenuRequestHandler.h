@@ -25,6 +25,7 @@ private:
 	RequestResult getHighScore(RequestInfo info);
 	RequestResult joinRoom(RequestInfo info);
 	RequestResult createRoom(RequestInfo info);
+	RequestResult addQuestion(RequestInfo info);
 	void exit();
 
 

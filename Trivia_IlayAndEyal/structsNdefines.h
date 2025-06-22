@@ -51,7 +51,8 @@ enum reqCodes
 	EXIT_CLIENT_REQUEST_CODE,
 	GET_GAME_RESULT_REQUEST_CODE,
 	ADD_QUESTION_REQUEST_CODE,
-	PLAYER_FINISHED_CODE
+	PLAYER_FINISHED_CODE,
+	
 	
 };
 
@@ -78,7 +79,8 @@ enum resCodes
 	SUBMIT_ANSWER_RESPONSE_CODE,
 	GET_GAME_RESULT_RESPONSE_CODE,
 	ADD_QUESTION_RESPONSE_CODE,
-	GAME_ENDED_CODE
+	GAME_ENDED_CODE,
+	
 
 };
 
@@ -273,6 +275,12 @@ typedef struct SubmitAnswersResponse
 
 } SubmitAnswersResponse;
 
+typedef struct SubmitQuestionResponse
+{
+	unsigned int status;
+
+} SubmitQuestionResponse;
+
 
 typedef struct GetGameResultResponse
 {
@@ -339,6 +347,16 @@ typedef struct SubmitAnswerRequest
 	float avgAnsTime;
 
 } SubmitAnswerRequest;
+
+typedef struct SubmitQuestionRequest
+{
+	string question;
+	string ans1;
+	string ans2;
+	string ans3;
+	string correctAns;
+
+} SubmitQuestionRequest;
 
 
 

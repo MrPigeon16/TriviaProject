@@ -90,12 +90,11 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 
 
 				reqRes = this->m_clients[clientSocket]->handleRequest(reqInfo);
-				for (auto i: reqRes.buffer)
+				for (int i = 0; i < reqRes.buffer.size(); i++)
 				{
-					cout << i;
+					cout << (unsigned char)reqRes.buffer[i];
 				}
 				cout << "\n";
-
 				send(clientSocket, (const char*)reqRes.buffer.data(), reqRes.buffer.size(), 0);
 
 				delete this->m_clients[clientSocket];

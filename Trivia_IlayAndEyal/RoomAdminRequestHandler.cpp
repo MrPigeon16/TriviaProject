@@ -13,7 +13,8 @@ bool RoomAdminRequestHandler::isRequestRelevant(RequestInfo req) const
 {
 	int code = req.messageCode;
 	//need to add checks waiting for codes
-	if (code == START_GAME_REQUEST_CODE || code == CLOSE_ROOM_REQUEST_CODE || code == GET_ROOM_STATE_REQUEST_CODE)
+	if (code == START_GAME_REQUEST_CODE || code == CLOSE_ROOM_REQUEST_CODE 
+		|| code == GET_ROOM_STATE_REQUEST_CODE)
 	{
 		return true;
 	}

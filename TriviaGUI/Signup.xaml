@@ -1,0 +1,70 @@
+﻿<Window x:Class="TriviaGUI.SignupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TriviaGUI"
+        mc:Ignorable="d"
+        Title="SignupWindow" Height="600" Width="900" Background="#1E1E2D">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100" />
+            <!-- Title -->
+            <RowDefinition Height="Auto" />
+            <!-- Username -->
+            <RowDefinition Height="Auto" />
+            <!-- Password -->
+            <RowDefinition Height="Auto" />
+            <!-- Email -->
+            <RowDefinition Height="Auto" />
+            <!-- Buttons -->
+            <RowDefinition Height="Auto" />
+            <!-- Error Display -->
+            <RowDefinition Height="*" />
+            <!-- Spacer -->
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Signup" 
+                   FontSize="50" FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Foreground="#FFD700"
+                   Margin="0,10,0,20" Grid.Row="0"/>
+
+        <StackPanel Grid.Row="1" Margin="20,0" Orientation="Vertical">
+            <TextBlock Text="Username:" FontSize="25" Foreground="White"/>
+            <TextBox Name="UsernameBox" FontSize="18" Padding="5"
+                     Background="#3A3A5A" Foreground="White" TabIndex="0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="20,10,20,0" Orientation="Vertical">
+            <TextBlock Text="Password:" FontSize="25" Foreground="White"/>
+            <PasswordBox Name="PasswordBox" FontSize="18" Padding="5"
+                         Background="#3A3A5A" Foreground="White" TabIndex="1"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="20,10,20,0" Orientation="Vertical">
+            <TextBlock Text="Email:" FontSize="25" Foreground="White"/>
+            <TextBox Name="EmailBox" FontSize="18" Padding="5"
+                     Background="#3A3A5A" Foreground="White" TabIndex="2"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button x:Name="SignupBtn" Content="Signup" FontSize="30" Width="250" 
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                    Click="ClickSignupBtn" Margin="0,0,20,0" TabIndex="3"/>
+
+            <Button x:Name="BackBtn" Content="Back" FontSize="30" Width="250" 
+                    Background="#3A3A5A" Foreground="White" BorderBrush="#FFD700" BorderThickness="2"
+                    Click="ClickBackBtn" TabIndex="4"/>
+        </StackPanel>
+
+        <TextBlock x:Name="SignupErrorDisplay" 
+                   Grid.Row="5"
+                   FontSize="24" FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Top"
+                   Foreground="#ed0202"
+                   Margin="0,10,0,0"/>
+    </Grid>
+</Window>

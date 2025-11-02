@@ -1,0 +1,143 @@
+﻿<Window x:Class="TriviaGUI.QustionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TriviaGUI"
+        mc:Ignorable="d"
+        Title="Trivia Game" Height="500" Width="850"
+        Background="#1E1E2D"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Rounded Button Style -->
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="12"
+                                Padding="10"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="60"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Question Text -->
+        <Border Grid.Row="0"
+                Background="#2E2E3E"
+                CornerRadius="12"
+                Padding="20"
+                Margin="0,10,0,10">
+            <TextBlock x:Name="QuestionText"
+                       Text="Question goes here"
+                       FontSize="28"
+                       FontWeight="SemiBold"
+                       Foreground="White"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Countdown Text -->
+        <TextBlock x:Name="CountdownText"
+                   Text="Time Left: 0"
+                   Grid.Row="1"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="#FFDC3C"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,15"/>
+
+        <!-- Answer Buttons Grid -->
+        <UniformGrid x:Name="AnswerButtonsGrid"
+                     Grid.Row="2"
+                     Rows="2"
+                     Columns="2"
+                     Margin="0,10"
+                     HorizontalAlignment="Stretch"
+                     VerticalAlignment="Stretch">
+            <Button x:Name="AnswerBtn1"
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Background="#E63946"
+                    Foreground="White"
+                    Click="Answer_Click"
+                    Margin="10"/>
+            <Button x:Name="AnswerBtn2"
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Background="#F1FA3C"
+                    Foreground="Black"
+                    Click="Answer_Click"
+                    Margin="10"/>
+            <Button x:Name="AnswerBtn3"
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Background="#2A9D8F"
+                    Foreground="White"
+                    Click="Answer_Click"
+                    Margin="10"/>
+            <Button x:Name="AnswerBtn4"
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Background="#457B9D"
+                    Foreground="White"
+                    Click="Answer_Click"
+                    Margin="10"/>
+        </UniformGrid>
+
+        <!-- Leaderboard Panel wrapped in Border -->
+        <Border x:Name="LeaderboardPanelBorder"
+                Grid.Row="2"
+                Visibility="Collapsed"
+                Background="#292940"
+                Margin="20"
+                CornerRadius="12">
+            <StackPanel x:Name="LeaderboardPanel"
+                        Orientation="Vertical"
+                        Margin="20">
+                <TextBlock Text="🏆 Leaderboard"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,15"/>
+                <ListBox x:Name="LeaderboardList"
+                         Background="#2F2F44"
+                         BorderThickness="0"
+                         Foreground="White"
+                         FontSize="18"
+                         Padding="10"
+                         Margin="0,0,0,20"
+                         MaxHeight="200"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                <Button x:Name="BackToMenuBtn"
+                        Content="⏪ Back to Menu"
+                        Width="220"
+                        Height="45"
+                        FontSize="18"
+                        Click="BackToMenuBtn_Click"
+                        Background="#4CAF50"
+                        Foreground="White"
+                        HorizontalAlignment="Center"
+                        BorderThickness="0"
+                        Style="{StaticResource RoundedButtonStyle}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

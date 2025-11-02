@@ -5,15 +5,15 @@
 class Server
 {
 public:
-	Server();
+	Server(IDatabase* database);
 	~Server();
 
 	void run();
 
 private:
 
+	RequestHandlerFactory m_handlerFactory;
 	Communicator m_communicator;
-	//m_handlerFactory
-	//m_database
+	IDatabase* m_database;
 };
 

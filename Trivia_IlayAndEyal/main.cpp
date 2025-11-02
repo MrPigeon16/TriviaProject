@@ -1,13 +1,16 @@
-#pragma comment (lib, "ws2_32.lib")
-
+#include "SqliteDatabase.h"
 #include "Server.h"
+#pragma comment(lib, "ws2_32.lib")
 
 
 
-int main()
+int main(void)
 {
-	WSAInitializer wsaInit;
-	Server s;
+
+	SqliteDatabase db;
+	db.open();
+	Server s(&db);
 	s.run();
+
 	return 0;
 }
